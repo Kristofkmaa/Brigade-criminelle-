@@ -2996,10 +2996,14 @@ DECO3D.souvenirs=[
 var DOGBO=null;
 const DOGB=[['berger','Berger',0,'#d9ac72','#3a2a20','#f3e2c6'],['dalmatien','Dalmatien',150,'#f6f4f0','#22201e','#ffffff'],['carlin','Carlin',150,'#dcc08e','#2e2622','#ecd6ae'],['golden','Golden retriever',150,'#d9a352','#b07a36','#f2d6a0'],['husky','Husky',180,'#8e939c','#3e434c','#f4f4f2']];
 const dogBr=()=>DOGBO||(prof&&prof.dogb)||'berger';
-const dogOwn=k=>k==='berger'||(prof.dogown||[]).includes(k);
-function vDogShop(){if(!(prof.deco||[]).includes('chien'))return '';const c=prof.cash||0,cur=dogBr();
- return `<div class="lbl">🐕 Race de votre chien</div><div class="doc inl"><div class="seag">${DOGB.map(([k,n,p])=>{const o=dogOwn(k);return `<button class="seac ${o?'own':''} ${cur===k?'dsel':''}" data-a="dogb" data-v="${k}" aria-label="${n}"><span class="th"><img data-th="g:${k}" alt=""></span><span>${cur===k?'✓ '+n:o?n:eur(p)}</span></button>`}).join('')}</div><p style="font-size:12.5px;color:#7a5f42;margin:8px 0 0">Touchez une race achetée pour l’adopter dans votre bureau.</p></div>`}
-function dogAct(k){const b=DOGB.find(x=>x[0]===k);if(!b)return;if(!dogOwn(k)){if((prof.cash||0)<b[2]){toast(`Il vous manque ${eur(b[2]-(prof.cash||0))}`);return}prof.cash-=b[2];(prof.dogown=prof.dogown||[]).push(k);snd('ok');toast(`${b[1]} adopté · solde ${eur(prof.cash)}`)}else snd('pin');prof.dogb=k;save();keepScr(()=>openShop())}
+const hasDog=()=>(prof.deco||[]).includes('chien');
+const dogList=()=>hasDog()?(prof.dogown&&prof.dogown.length?prof.dogown:['berger']):[];
+const dogOwn=k=>dogList().includes(k);
+const dogAdopt=()=>{const d=DECO.find(x=>x[0]==='chien');return d?d[2]:400};
+function vDogShop(){const c=prof.cash||0,cur=dogBr(),hd=hasDog(),ad=dogAdopt();
+ return `<div class="lbl">🐕 ${hd?'Race de votre chien':'Adopter un chien de la brigade'}</div><div class="doc inl">${hd?'':`<p style="font-size:13px;color:#5a4330;margin:0 0 10px">Choisissez sa race : il se couche sous votre bureau et vous suit au commissariat. ${eur(ad)} l’adoption, quelle que soit la race.</p>`}<div class="seag">${DOGB.map(([k,n,p])=>{const o=dogOwn(k);return `<button class="seac ${o?'own':''} ${hd&&cur===k?'dsel':''}" data-a="dogb" data-v="${k}" aria-label="${n}"><span class="th"><img data-th="g:${k}" alt=""></span><span>${hd&&cur===k?'✓ '+n:o?n:hd?eur(p):eur(ad)}</span></button>`}).join('')}</div>${hd?'<p style="font-size:12.5px;color:#7a5f42;margin:8px 0 0">Touchez une race achetée pour la remettre. Les autres races s’achètent une fois.</p>':''}</div>`}
+function dogAct(k){const b=DOGB.find(x=>x[0]===k);if(!b)return;const hd=hasDog();
+ if(!dogOwn(k)){const pr=hd?b[2]:dogAdopt();if((prof.cash||0)<pr){toast(`Il vous manque ${eur(pr-(prof.cash||0))}`);return}prof.cash-=pr;if(!hd){(prof.deco=prof.deco||[]).push('chien');prof.dogown=[k]}else{prof.dogown=dogList().slice();prof.dogown.push(k)}snd('ok');toast(`${hd?b[1]+' adopté':'Votre '+b[1].toLowerCase()+' a rejoint la brigade'} · solde ${eur(prof.cash)}`)}else snd('pin');prof.dogb=k;save();keepScr(()=>openShop())}
 
 function decoHub(T,sc,M,box,pot,obs,W){W=Object.assign({north:-7.8,horX:.6,medX:5.4,east:11.8,cartZ:1,west:-11.6,dossZ:-5,trophy:[-11.4,2.38,4.4]},W||{});let __k=null,__n=sc.children.length;const __G=[];const __fl=()=>{if(__k&&__k!=='chien'&&__k!=='chat'&&hasD(__k)&&sc.children.length>__n)__G.push([__k,sc.children.slice(__n)]);__k=null;__n=sc.children.length};const h=k=>{__fl();__k=k;__n=sc.children.length;return hasD(k)},o={};
  if(h('machine')){const tw=new T.Mesh(new T.BoxGeometry(.6,.2,.45),M('#3b4a44'));tw.position.set(3.1,.95,1);tw.castShadow=true;sc.add(tw);const pp=new T.Mesh(new T.BoxGeometry(.4,.22,.02),M('#f8f1e3'));pp.position.set(3.1,1.12,.85);sc.add(pp)}
