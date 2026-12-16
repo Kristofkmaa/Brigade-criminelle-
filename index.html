@@ -891,6 +891,29 @@ body.hubv .fabwd{display:none!important}
 .irb .card.ah{padding:10px 12px;margin-bottom:10px}
 .irb .act{position:static!important;padding:0!important;margin:12px 0 0;background:none!important;box-shadow:none!important}
 body.irv .hhint,body.irv .hview,body.irv .hdc{display:none!important}
+
+.pes{max-height:86vh;overflow:auto}
+.peg{margin:10px 0 0;border-radius:14px;background:#f6efe0;padding:4px 8px 8px}
+.peg.on{background:#fbe9c9;box-shadow:inset 0 0 0 2px #e0b25a}
+.pegt{list-style:none;font-weight:800;font-size:14px;padding:8px 4px;cursor:pointer;display:flex;align-items:center;gap:6px;color:#4a3828}
+.pegt::-webkit-details-marker{display:none}
+details.peg>summary.pegt::after{content:'▾';margin-left:auto;opacity:.6}details.peg[open]>summary.pegt::after{content:'▴'}
+.pegt em{font-style:normal;background:#4a3828;color:#fff;border-radius:10px;padding:1px 7px;font-size:12px}
+.pev{display:flex;align-items:center;gap:10px;width:100%;text-align:left;background:#fffdf7;border:1px solid #e4d6bc;border-radius:12px;padding:8px 10px;margin:6px 0 0;font:inherit;color:inherit}
+.pev.used{opacity:.5}
+.pei{flex:none;width:46px;height:46px;border-radius:10px;background:#efe5d2;display:grid;place-items:center;font-size:24px;overflow:hidden}
+.pei img{width:100%;height:100%;object-fit:cover}
+.pex{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.pex b{font-size:14px;line-height:1.25}
+.pex small{font-size:12.5px;color:#7a6650;line-height:1.3}
+.pen{flex:none;font-size:11px;font-weight:800;color:#8a6a44;background:#f1e5cc;border-radius:8px;padding:3px 6px}
+.pev.used .pen{background:#dbe8d2;color:#3f6a32}
+.verd{border-radius:16px;padding:14px 16px;margin:0 0 12px;background:#efe5d2;border:2px solid #d8c4a0}
+.verd small{display:block;font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;opacity:.7}
+.verd b{display:block;font-size:19px;line-height:1.25;margin-top:4px}
+.verd.ok{background:#e2efd9;border-color:#8fb57a;color:#2f5422}
+.verd.no{background:#f4dcd6;border-color:#d59a8c;color:#7a2c1e}
+.pcall{background:#e9f0f7;border:1px solid #b9cbe0}.pcall p{margin:6px 0 0}.pcall strong{font-size:20px;letter-spacing:.15em}
 </style>
 <div id="app"><div class="page"><h1 style="font-size:40px;margin-top:30vh">Brigade criminelle</h1><p style="color:#6b7684">Ouverture du bureau…</p></div></div>
 <div class="ov" id="ov"></div>
@@ -1480,7 +1503,7 @@ function layout(bd){bd=bd||ui.bd||'a';
   K.order.forEach((sid,i)=>{const x=36+i*244;if(!st.aud[sid])return;add({id:'s_'+sid,k:'sus',sid,x,y:60,w:192,h:300,rot:[-2,1.5,-1,2][i]});add({id:'n_'+sid,k:'note',sid,x:x+122,y:38,w:124,h:118,rot:7})});
   let n=0;evs.filter(e=>!anc(e)&&K.Ev[e].cat!=='TÉM').forEach(e=>{const k=evKind(e),[w,h]=evSize(k),id='e_'+e;const c=n%4,rw=Math.floor(n/4);if(!P2[id])n++;add({id,k:'ev',ek:k,eid:e,x:30+c*244+(244-w)/2,y:420+rw*218,w,h,rot:((c+rw)%2?1.6:-1.3)})});
   const ty=420+Math.ceil(n/4)*218+(n?20:0);
-  add({id:'t_map',k:'tool',x:34,y:ty,w:300,h:220,rot:-1.5,go:['ter','map'],lab:'Plan de Vallorne'});
+  add({id:'t_map',k:'tool',x:34,y:ty,w:300,h:220,rot:-1.5,go:['ter','rec'],lab:'Plan · trajets'});
   add({id:'t_cam',k:'tool',x:360,y:ty+16,w:280,h:214,rot:1.2,go:['ter','cam'],lab:'Vidéosurveillance'});
   add({id:'t_tel',k:'tool',x:680,y:ty,w:270,h:240,rot:-1,go:['lab','pin'],lab:''});
   ['S1','S2',...K.extra].forEach((s,i)=>{if(!scVis(s))return;const c=i%4,rw=Math.floor(i/4);add({id:'x_'+s,k:'scel',s,x:30+c*244,y:ty+262+rw*300,w:s==='S4'?190:222,h:s==='S4'?290:262,rot:[-2,1.8,-2.5,1.2][c]})});
@@ -1630,12 +1653,12 @@ function openItem(id){
  if(id==='title'){const inv=st.found.map(e=>`<tr><td>P${pNo(e)}</td><td>${esc(K.Ev[e].t)}</td><td>${CATL[K.Ev[e].cat]}</td></tr>`).join('');
   return openDoc('Bordereau de procédure',{title:'Bordereau de procédure',sub:`${esc(K.title)} · ${K.TY.lab} · niveau ${DIFF[st.diff].l.toLowerCase()}`,body:fields([['Faits',`Nuit du ${K.date}`],['Lieu',esc(K.S.n)],['Auditions',`${Object.keys(st.aud).length} sur ${K.order.length}`],['Pièces',st.found.length],['Pénalités',st.pen+' pts']])+sec('Inventaire des pièces')+`<table class="tb"><tr><th>N°</th><th>Pièce</th><th>Nature</th></tr>${inv}</table>`},`<button class="btn" data-a="go" data-v="clo">Rédiger la synthèse</button>`)}
  if(id==='victim'){const lab=K.type==='vol'?'Fiche de l’objet volé':K.type==='sabotage'?'Fiche de l’équipement':K.type==='disparition'?'Fiche de personne disparue':'Fiche victime';
-  const flds=K.type==='vol'?[['Désignation','« Le Golfe de Porto »'],['Auteur','Ange Santini (1898)'],['Technique','Huile sur toile, 92 × 73 cm'],['Valeur','1,2 M€ (assurance)'],['Propriétaire',esc(K.S.n)]]:K.type==='sabotage'?[['Équipement','Ligne d’embouteillage n° 2'],['Site',esc(K.S.n)],['Préjudice','340 000 €'],['Responsable',esc(v.name)]]:[['Identité',esc(v.name)],['Âge',v.age+' ans'],['Qualité',esc(K.TY.vrole(v))],['Lieu',esc(K.S.n)]];
-  return openDoc(lab,{title:lab,body:`<div class="ph1">${victimArt()}</div>`+fields(flds)+sec('Résumé des faits')+ps([esc(K.Ev.saisine.x)])})}
+  const flds=K.type==='vol'?[['Désignation','« Le Golfe de Porto »'],['Auteur','Ange Santini (1898)'],['Technique','Huile sur toile, 92 × 73 cm'],['Valeur','1,2 M€ (assurance)'],['Propriétaire',esc(K.S.n)]]:K.type==='sabotage'?[['Équipement','Ligne d’embouteillage n° 2'],['Site',esc(K.S.n)],['Préjudice','340 000 €'],['Responsable',esc(v.name)]]:[['Identité',esc(v.name)],['Âge',v.age+' ans'],['Qualité',esc(K.TY.vrole(v))],['Lieu',esc(K.S.n)],...(noVic()?[]:[['Ligne',vPh()]])];
+  return openDoc(lab,{title:lab,body:`<div class="ph1">${victimArt()}</div>`+fields(flds)+sec('Résumé des faits')+ps([esc(K.Ev.saisine.x)])},noVic()||['vol','sabotage'].includes(K.type)?'':st.fad?'<button class="btn g" data-a="fadv">Voir les relevés d’appels</button>':'<button class="btn" data-a="fad">📞 Demander les relevés d’appels</button>')}
  if(id.startsWith('d_')){const d=id.slice(2);return openDoc(fullDoc(d).title,fullDoc(d))}
  if(id.startsWith('n_')){const s=sOf(id.slice(2));return openDoc('Extrait d’audition',{title:'Extrait de procès-verbal d’audition',sub:esc(s.name),body:`<div class="qa"><div class="q">Question</div><div class="r">${esc(st.aud[s.id].lines[0][0])}</div><div class="q">Réponse</div><div class="r">${esc(st.aud[s.id].lines[0][1])}</div></div>`},`<button class="btn" data-a="audgo" data-v="${s.id}">Reprendre l’audition</button>`)}
  if(id.startsWith('s_')){const s=sOf(id.slice(2)),a=audState(s),att=st.found.filter(e=>whoOf(e)===s.id);
-  return openDoc('Fiche de renseignements',{title:'Fiche de renseignements',sub:'Personne entendue dans la procédure',body:`<div class="idg"><div class="ph2">${face(s,{num:K.no+' · '+(K.order.indexOf(s.id)+1)})}${a?`<div class="stp ${a[1]}">${a[0]}</div>`:''}</div><div>${fields([['Nom',esc(s.name.split(' ').slice(1).join(' ').toUpperCase())],['Prénom',esc(first(s))],['Âge',s.age+' ans'],['Qualité',`${esc(s.rel)} de ${esc(v.name)}`]])}</div></div>`+sec('Signalement')+fields([['Taille',fH(s.h)+' m'],['Pointure',String(s.shoe)],['Signe particulier',esc(s.tr)],['Déplacement',s.car?`${esc(s.car.model)} ${esc(s.car.col)}, immatriculé${s.mode==='scooter'?'':'e'} ${s.car.plate}`:MODES[s.mode].l],['Ligne',s.phone],s.badge?['Domicile',`${P('residence').n}, badge n° ${s.badge}`]:null])+sec('Éléments d’environnement')+ps([esc(K.mot[s.mot].a(s,v))])+(st.aud[s.id]?sec('Déclarations')+ps([esc(st.aud[s.id].lines[0][1])]):'')+(att.length?sec('Pièces rattachées')+`<table class="tb">${att.map(e=>`<tr><td>P${pNo(e)}</td><td>${esc(K.Ev[e].t)}</td></tr>`).join('')}</table>`:'')},`<button class="btn" data-a="audgo" data-v="${s.id}">${st.aud[s.id]?'Reprendre l’audition':'Procéder à l’audition'}</button>`)}
+  return openDoc('Fiche de renseignements',{title:'Fiche de renseignements',sub:'Personne entendue dans la procédure',body:`<div class="idg"><div class="ph2">${face(s,{num:K.no+' · '+(K.order.indexOf(s.id)+1)})}${a?`<div class="stp ${a[1]}">${a[0]}</div>`:''}</div><div>${fields([['Nom',esc(s.name.split(' ').slice(1).join(' ').toUpperCase())],['Prénom',esc(first(s))],['Âge',s.age+' ans'],['Qualité',`${esc(s.rel)} de ${esc(v.name)}`]])}</div></div>`+sec('Signalement')+fields([['Taille',fH(s.h)+' m'],['Pointure',String(s.shoe)],['Signe particulier',esc(s.tr)],['Déplacement',s.car?`${esc(s.car.model)} ${esc(s.car.col)}, immatriculé${s.mode==='scooter'?'':'e'} ${s.car.plate}`:MODES[s.mode].l],['Ligne',s.phone],s.badge?['Domicile',`${P('residence').n}, badge n° ${s.badge}`]:null])+(st.aud[s.id]&&s.ali&&s.ali.p&&K.Ev['trajet_'+s.ali.p]?sec('Trajet de son alibi jusqu’à la scène')+ps([esc(K.Ev['trajet_'+s.ali.p].t+' : '+K.Ev['trajet_'+s.ali.p].x)]):'')+sec('Éléments d’environnement')+ps([esc(K.mot[s.mot].a(s,v))])+(st.aud[s.id]?sec('Déclarations')+ps([esc(st.aud[s.id].lines[0][1])]):'')+(att.length?sec('Pièces rattachées')+`<table class="tb">${att.map(e=>`<tr><td>P${pNo(e)}</td><td>${esc(K.Ev[e].t)}</td></tr>`).join('')}</table>`:'')},`<button class="btn" data-a="audgo" data-v="${s.id}">${st.aud[s.id]?'Reprendre l’audition':'Procéder à l’audition'}</button>`)}
  if(id.startsWith('e_'))return K.Ev[id.slice(2)]?openEv(id.slice(2)):0;
 }
 function openEv(eid){
@@ -1797,7 +1820,7 @@ function exAct(px,py,start){const E=EX;if(!E)return;const tool=ui.tool,k=E.k;E.c
  if(tool==='swab'){if(!start){exDraw();return}if(!st.ex[E.uvK]){toast('Repérez d’abord la zone à prélever avec la lampe UV');return}
   if(E.stain&&Math.hypot(px-E.stain.x,py-E.stain.y)<E.stain.r*1.8){if(!st.ex[E.bioK]){st.ex[E.bioK]=true;autoLab(E.s==='S5'?'dna2':'dna');save();rerender()}}else toast('Aucune trace biologique à cet endroit')}
 }
-function openPhone(re){if(st.pin.open){const w=ui.drOpen;openDroid('V',re&&w==='V');return}ui.phOpen=1;ui.exOpen=null;
+function openPhone(re){if(noVic()&&!st.pin.open){st.pin.open=true;fSil('smsI1');fSil('vocal');save()}if(st.pin.open){const w=ui.drOpen;openDroid('V',re&&w==='V');return}ui.phOpen=1;ui.exOpen=null;
  ov(`<div class="bar"><button class="ib dk" data-a="x" aria-label="Fermer"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button><div class="bt"><b>Exploitation du scellé n° 7</b><span>${esc(K.TY.dev(K.V))}</span></div></div><div class="scr"><div class="doc ${re?'na':''}"><div class="tagp">SCELLÉ N° 7</div><div class="lh">${EMB}<div class="o">POLICE TECHNIQUE ET SCIENTIFIQUE<br><span>Exploitation téléphonique</span></div><div class="ref">Procédure n° ${K.no}</div></div><h2>${esc(K.TY.dev(K.V))}</h2><div class="sub">${esc(K.TY.devW)}</div>${vPin()}${st.pin.open?`<button class="btn g" style="margin-top:10px" data-a="labgo" data-v="pin">Retrouver l’exploitation au labo →</button>`:''}</div></div>`);
 }
 function keepScr(f){const a=$('#ov .scr'),y=a?a.scrollTop:0;f();const b=$('#ov .scr');if(b&&y){b.scrollTop=y;requestAnimationFrame(()=>{const c=$('#ov .scr');if(c)c.scrollTop=y})}}
@@ -2198,7 +2221,7 @@ function sceneTap(e,b){const svg=b.querySelector('svg');if(!svg)return;const r=s
  const cand=[...scItems().map(s=>[s,SCPOS[k][s]]),...DECOY[k].map((d,i)=>['d'+i,[d[0],d[1]]])];let best=null,bd=1e9;cand.forEach(([id,p])=>{const dd=Math.hypot(p[0]-x,p[1]-y);if(dd<bd){bd=dd;best=id}});
  if(bd>34){ui.scSel=null;toast('Rien de notable à cet endroit');snd('bad');render();return}
  st.scn=st.scn||[];if(!st.scn.includes(best))st.scn.push(best);ui.scSel=best;snd(best.startsWith('S')?'shot':'paper');save();render()}
-function scTake(s){st.coll=st.coll||[];if(!st.coll.includes(s)){st.coll.push(s);toast(`Indice placé sous scellé n° ${s==='S2'?'2-3':s.slice(1)}`);snd('pin')}save();render()}
+function scTake(s){st.coll=st.coll||[];if(!st.coll.includes(s)){st.coll.push(s);toast(`Indice placé sous scellé n° ${s==='S2'?'2-3':s.slice(1)}`);snd('pin')}save();render();if(st.phase==='scene'&&scItems().every(x=>st.coll.includes(x))&&!ui.scAuto){ui.scAuto=1;setTimeout(()=>{toast(`Scène terminée · ${st.coll.length} indice${st.coll.length>1?'s':''} sous scellés`);snd('ok')},700);setTimeout(()=>{ui.scAuto=0;if(st.phase==='scene'){closeOv();scClose()}},2300)}}
 function scClose(){const miss=scItems().filter(s=>!(st.coll||[]).includes(s));
  const go=()=>{if(miss.length){miss.forEach(s=>st.coll.push(s));if(!own('ij'))pen(15*miss.length,`${miss.length} indice${miss.length>1?'s':''} relevé${miss.length>1?'s':''} par l’Identité judiciaire à votre place`);else toast(`L’Identité judiciaire a relevé ${miss.length} indice${miss.length>1?'s':''} manqué${miss.length>1?'s':''}`)}
   st.phase='labo';st.seenX=['S1','S2',...K.extra.filter(s=>!SCLATE[s])];ui.tab='hub';ui.bd='p';ui.scSel=null;save();render(false);setTimeout(()=>toast('Étape 2 · Labo : rejoignez le tableau d’enquête pour analyser les scellés'),300)};
@@ -2777,7 +2800,7 @@ function decorAct(a,v){if(a==='dcx'){if(DC&&DC.pk==='h'){hubDecor(false);return}
  else if(a==='dcshow'){if(prof.place&&prof.place[DC.pk])delete prof.place[DC.pk][v];save();if(DC.pk==='o'){OFC.key=null;decorOpen()}else{const pv=DC.prevView;hubDecor(false);HUB.key='!';hubMount();hubDecor(true);DC.prevView=pv}}}
 /* ---------- écran d'ouverture : dossier fermé ---------- */
 try{(()=>{const d=document.createElement('div');d.id='intro';const n=String(4000+((prof.arch||[]).length)).padStart(5,'0');
- d.innerHTML=`<div class="ifold"><div class="iback"><div class="ipaper"><b>PROCÈS-VERBAL</b><i></i><i></i><i style="width:70%"></i><i></i><i style="width:55%"></i></div></div><div class="ifront"><div class="iver">Mise à jour n° 79</div><div class="itab">AFFAIRES EN COURS</div><small>POLICE JUDICIAIRE · VALLORNE</small><h1>Brigade<br>criminelle</h1><div class="istamp">CONFIDENTIEL</div><div class="ilabel">Dossier n° VAL-${n}<br><span>${(RANKS.filter(r=>(prof.xp||0)>=r[0]).pop()||[0,'Inspecteur'])[1]}</span></div><div class="iclip"></div></div></div><div class="ihint">Touchez le dossier pour l’ouvrir</div>`;
+ d.innerHTML=`<div class="ifold"><div class="iback"><div class="ipaper"><b>PROCÈS-VERBAL</b><i></i><i></i><i style="width:70%"></i><i></i><i style="width:55%"></i></div></div><div class="ifront"><div class="iver">Mise à jour n° 80</div><div class="itab">AFFAIRES EN COURS</div><small>POLICE JUDICIAIRE · VALLORNE</small><h1>Brigade<br>criminelle</h1><div class="istamp">CONFIDENTIEL</div><div class="ilabel">Dossier n° VAL-${n}<br><span>${(RANKS.filter(r=>(prof.xp||0)>=r[0]).pop()||[0,'Inspecteur'])[1]}</span></div><div class="iclip"></div></div></div><div class="ihint">Touchez le dossier pour l’ouvrir</div>`;
  document.body.appendChild(d);let done=false;d.addEventListener('click',()=>{if(done)return;done=true;try{snd('pin')}catch(e){}d.classList.add('open');setTimeout(()=>d.classList.add('gone'),1150);setTimeout(()=>d.remove(),1700)})})()}catch(e){}
 
 /* ---------- miniatures des articles ---------- */
@@ -3130,6 +3153,7 @@ const hubWalk=(x,z)=>(hubInMain(x,z)||hubInR2(x,z)||hubInDoor(x,z))&&!hubBlocked
 function hubJoy(w){const act=document.createElement('button');act.className='hact';act.style.display='none';w.appendChild(act);HUB.actB=act;act.onclick=()=>{const n=HUB.near;if(!n)return;if(n[0]==='p')hubPerson(n[1]);else hsGo(n[1])}}
 function hubFJ(e,cv){const H=HUB;if(!H)return;const w=cv.parentNode,rr=w.getBoundingClientRect();if(!H.fj){const d=document.createElement('div');d.className='hjoy';d.innerHTML='<i></i>';d.style.left=(H.px-rr.left)+'px';d.style.top=(H.py-rr.top)+'px';w.appendChild(d);H.fj=d}
  const R=52;let dx=e.clientX-H.px,dy=e.clientY-H.py;const m=Math.hypot(dx,dy);if(m>R){dx*=R/m;dy*=R/m}H.fj.firstChild.style.transform=`translate(${dx}px,${dy}px)`;H.joy=[dx/R,dy/R];H.target=null;H.pend=null;if(H.ring)H.ring.visible=false}
+function hubTurn(s){const H=HUB;if(!H)return;if(H.yaw==null)H.yaw=H.P.rotation.y;const a0=H.yaw,a1=a0+s*Math.PI/4,t0=performance.now();H.dragYaw=1;const st=()=>{if(!HUB||HUB!==H)return;const k=Math.min(1,(performance.now()-t0)/260),e=1-Math.pow(1-k,3);H.yaw=a0+(a1-a0)*e;if(k<1)requestAnimationFrame(st);else setTimeout(()=>{if(HUB===H)H.dragYaw=0},900)};st()}
 function hubFJend(){const H=HUB;if(!H)return;if(H.fj){H.fj.remove();H.fj=null}H.joy=null;H.jz=false}
 function hubJoyStep(H,P,dt){const j=H.joy;if(!j)return false;const mg=Math.min(1,Math.hypot(j[0],j[1]));if(mg<.15)return false;const f=new THREE.Vector3();H.cam.getWorldDirection(f);f.y=0;f.normalize();const rx=-f.z,rz=f.x;let mx=f.x*(-j[1])+rx*j[0],mz=f.z*(-j[1])+rz*j[0];const ml=Math.hypot(mx,mz)||1;mx/=ml;mz/=ml;const sp=4.2*mg*dt;
  const nx=P.position.x+mx*sp,nz=P.position.z+mz*sp;if(hubWalk(nx,nz)){P.position.x=nx;P.position.z=nz}else if(hubWalk(nx,P.position.z))P.position.x=nx;else if(hubWalk(P.position.x,nz))P.position.z=nz;
@@ -3171,6 +3195,38 @@ function irPanel(){const who=ui.wit?K.wits.find(w=>w.id===ui.wit):ui.aud?sOf(ui.
  return `<div class="irp ${ui.irFold?'fold':''}"><div class="irh"><button class="irt" data-a="irfold"><span>${ui.irFold?'▴':'▾'}</span><b>${esc(who.name)}</b><em>${ui.irFold?'Déplier la feuille':'Replier'}</em></button><button class="irx" data-a="irexit">Faire sortir</button></div><div class="irb">${vAud()}</div></div>`}
 function irCam(H,P,dt){P.visible=false;const pt=H.W<H.H,want=new THREE.Vector3(ui.irFold?13.4:14.1,ui.irFold?1.5:1.3,-2);H.cam.position.lerp(want,Math.min(1,dt*5));H.cam.lookAt(17.3,ui.irFold?1.05:(pt?-.12:.6),-2);const fv=pt?(ui.irFold?62:58):48;if(H.cam.fov!==fv){H.cam.fov=fv;H.cam.updateProjectionMatrix()}
  const C=H.irCH;if(C){const id=ui.aud,a=id&&st.aud[id];const tg=a?(a.stage===2?.5:a.stage===1?.25:a.clear?-.08:a.ass>70?-.12:0):0;C.head.rotation.x+=(tg-C.head.rotation.x)*Math.min(1,dt*3);C.head.rotation.y=Math.sin(H.t*.7)*.12;C.body.position.y=Math.sin(H.t*1.6)*.006}}
+
+/* ---------- v80 : victime, relevés, preuves lisibles, verdicts ---------- */
+function noVic(){return ['vol','incendie','sabotage'].includes(K.type)}
+function fSil(id){if(!K.Ev[id]||has(id))return false;st.found.push(id);(ui.fresh=ui.fresh||[]).push(id);return true}
+function vPh(){const r=R(K.seed+5151);return '06 '+[0,0,0,0].map(()=>String(10+Math.floor(r()*90))).join(' ')}
+function pinProche(){const r=R(K.seed+4242),v=K.V,ln=v.name.split(' ').slice(1).join(' ');const o=pick(r,[['sa sœur','f',1],['son frère','h',1],['sa mère','f',1],['son meilleur ami','h',0],['sa meilleure amie','f',0]]);const fn=pick(r,o[1]==='h'?PH:PF);return {rel:o[0],name:fn+' '+(o[2]?ln:pick(r,NOMS))}}
+function pinCard(){if(noVic())return '';const pn=st.pin,p=pinProche();
+ return pn.code?`<div class="card pcall"><b>📞 ${esc(p.name)}, ${esc(p.rel)} ${deV()}</b><p>« Son code ? C’est <strong>${K.pin}</strong>. ${G(K.V,'Il','Elle')} mettait toujours le même partout… »</p></div>`:`<button class="btn" data-a="pincall" style="margin-top:6px">📞 Appeler ${esc(p.rel)} ${deV()} pour le code</button>`}
+function pinCall(){st.pin.code=1;tick(20);try{snd('ring')}catch(e){}save();rerender()}
+function trAuto(id){const s=sOf(id),p=s&&s.ali&&s.ali.p;if(p)fSil('trajet_'+p)}
+function fadAct(){tick(20);const n=['vocal','smsI1'].filter(x=>fSil(x));st.fad=1;save();snd('paper');toast(n.length?`Relevés reçus · ${n.length} pièce${n.length>1?'s':''} versée${n.length>1?'s':''} au dossier`:'Relevés reçus de l’opérateur');openFad()}
+function openFad(){const T=K.T,d=K.date,r=R(K.seed+77),num=()=>'06 '+[0,0,0,0].map(()=>String(10+Math.floor(r()*90))).join(' ');const fam=num(),fr=num();
+ const rows=[[d,hm(T-190),'Appel entrant',fam,'4 min 05 s'],[d,hm(T-74),'SMS reçu',fr,'—'],[d,hm(T-25),'Appel sortant',K.C.phone,'1 min 12 s'],[d,hm(T-22),'Message vocal reçu',K.C.phone,'0 min 07 s'],[d,hm(T+4),'SMS reçu',K.I1.phone,'—']];
+ openDoc('Relevés d’appels',{title:'Réquisition opérateur · relevés d’appels',sub:`Ligne ${vPh()} · ${esc(K.V.name)}`,body:ps(['L’opérateur transmet la liste des communications de la ligne pour la journée des faits. Les numéros inconnus se rapprochent des fiches des personnes entendues.'])+`<table class="tb"><tr><th>Heure</th><th>Type</th><th>Numéro</th><th>Durée</th></tr>${rows.map(x=>`<tr><td>${x[1]}</td><td>${x[2]}</td><td>${x[3]}</td><td>${x[4]}</td></tr>`).join('')}</table>`},`<button class="btn g" data-a="x">Fermer</button>`)}
+const EVI={PERQ:'🏠',PHOTO:'📷',DOC:'📄','TÉM':'👁️',BANQ:'💳',CCTV:'📹',CARTE:'🗺️',LABO:'🖐️',ADN:'🧬','TÉL':'📱',FRISE:'🕒'};
+const EVG=[['Objets et traces',['LABO','ADN','PERQ','PHOTO']],['Téléphone et banque',['TÉL','BANQ']],['Caméras',['CCTV']],['Trajets et horaires',['CARTE','FRISE']],['Procès-verbaux',['DOC','TÉM']]];
+function evLine(e){let t=String(e.x||'').replace(/\s+/g,' ');const i=t.search(/[.!?](\s|$)/);if(i>20&&i<110)t=t.slice(0,i+1);else if(t.length>110)t=t.slice(0,104).replace(/\s\S*$/,'')+'…';return t}
+function presSheet(id){const s=sOf(id),a=st.aud[id]||{},shown=a.pres||[],base=['saisine','constat','rapport','temoin','registre'];
+ const ids=st.found.filter(x=>K.Ev[x]),mine=ids.filter(x=>{try{return whoOf(x)===id}catch(e){return false}}),rest=ids.filter(x=>!mine.includes(x));const opts=[];
+ const card=x=>{const e=K.Ev[x],i=opts.length;opts.push({v:x});const u=shown.includes(x);let img='';try{const ph=/^S\d+$/.test(x)?evPhoto(x):null;if(ph)img=`<img src="${ph}" alt="">`}catch(_){}
+  return `<button class="pev ${u?'used':''}" data-a="pick" data-i="${i}"><span class="pei">${img||EVI[e.cat]||'📌'}</span><span class="pex"><b>${esc(e.t)}</b><small>${esc(evLine(e))}</small></span><span class="pen">${u?'✓ montrée':'P'+pNo(x)}</span></button>`};
+ let h=`<div class="sh pes"><div class="grab"></div><h3>Montrer une pièce à ${esc(first(s))}</h3><p class="shs">Touchez la pièce à lui présenter</p>`;
+ if(mine.length)h+=`<div class="peg on"><div class="pegt">⭐ Concerne ${esc(first(s))} <em>${mine.length}</em></div>${mine.map(card).join('')}</div>`;
+ EVG.forEach(([l,c],gi)=>{const xs=rest.filter(x=>c.includes(K.Ev[x].cat)&&!base.includes(x));if(!xs.length)return;h+=`<details class="peg" ${!mine.length&&gi===0?'open':''}><summary class="pegt">${l} <em>${xs.length}</em></summary>${xs.map(card).join('')}</details>`});
+ const bx=rest.filter(x=>base.includes(x)||!EVG.some(g=>g[1].includes(K.Ev[x].cat)));if(bx.length)h+=`<details class="peg"><summary class="pegt">Dossier de départ <em>${bx.length}</em></summary>${bx.map(card).join('')}</details>`;
+ pickCb=v=>present(id,v);pickCb.opts=opts;ov(h+`<button class="btn g" data-a="x" style="margin-top:10px">Annuler</button></div>`)}
+function verd(ok,lab,txt){return `<div class="verd ${ok===1?'ok':ok===0?'no':'wt'}"><small>${lab}</small><b>${txt}</b></div>`}
+function dnaVerdict(cnt){const m=K.order.filter(id=>cnt(id)===0);return verd(m.length?1:0,'Verdict ADN',m.length?'Le profil correspond à '+esc(sOf(m[0]).name):'Aucune correspondance parmi les personnes entendues')}
+function fpVerdict(tr,R1){const f=st.fpc||{},m=K.order.filter(id=>f[tr+id]==='id'),done=K.order.filter(id=>f[tr+id]).length;
+ if(m.length){const r=R1(m[0]);return verd(r[1]==='b'?1:2,'Verdict · trace '+tr,(r[1]==='b'?'Empreinte de ':'Ressemble à ')+esc(sOf(m[0]).name)+(r[1]==='b'?'':' · non concluant'))}
+ if(done===K.order.length)return verd(0,'Verdict · trace '+tr,'Aucune correspondance parmi les personnes entendues');
+ return verd(2,'Trace '+tr,'Comparez-la aux suspects ci-dessous ('+done+'/'+K.order.length+')')}
 
 function decoHub(T,sc,M,box,pot,obs,W){W=Object.assign({north:-7.8,horX:.6,medX:5.4,east:11.8,cartZ:1,west:-11.6,dossZ:-5,trophy:[-11.4,2.38,4.4]},W||{});let __k=null,__n=sc.children.length;const __G=[];const __fl=()=>{if(__k&&__k!=='chien'&&__k!=='chat'&&hasD(__k)&&sc.children.length>__n)__G.push([__k,sc.children.slice(__n)]);__k=null;__n=sc.children.length};const h=k=>{__fl();__k=k;__n=sc.children.length;return hasD(k)},o={};
  if(h('machine')){const tw=new T.Mesh(new T.BoxGeometry(.6,.2,.45),M('#3b4a44'));tw.position.set(3.1,.95,1);tw.castShadow=true;sc.add(tw);const pp=new T.Mesh(new T.BoxGeometry(.4,.22,.02),M('#f8f1e3'));pp.position.set(3.1,1.12,.85);sc.add(pp)}
@@ -3454,7 +3510,7 @@ function hsGoal(){const p=phaseOf();if(p==='scene')return 'entree';if(p==='labo'
 function hsGo(id){if(hsLock(id)){toast(phaseOf()==='scene'?'Commencez par la scène de crime : la sortie est au fond':'Porte fermée : terminez d’abord les analyses');snd('bad');return}
  snd('door');if(id==='chef'){chef(false);return}
  const m={entree:phaseOf()==='scene'?'scene':'ter',interro:'aud',labo:'lab',tableau:'board',bureau:'office',frise:'chr',videos:'ter'}[id];
- if(id==='entree')ui.terr='map';if(id==='videos')ui.terr='cam';if(id==='interro'){irPick();return}ui.tab=m;render(false)}
+ if(id==='entree')ui.terr='rec';if(id==='videos')ui.terr='cam';if(id==='interro'){irPick();return}ui.tab=m;render(false)}
 function canvasTex(w,h,draw,rep){const c=document.createElement('canvas');c.width=w;c.height=h;draw(c.getContext('2d'),w,h);const t=new THREE.CanvasTexture(c);if(rep){t.wrapS=t.wrapT=THREE.RepeatWrapping;t.repeat.set(rep[0],rep[1])}t.anisotropy=4;t.encoding=THREE.sRGBEncoding;return t}
 function buildHub(){const T=THREE,sc=new T.Scene();
  const M=TM(T);
@@ -3519,14 +3575,14 @@ function hubMount(){const w=document.getElementById&&document.getElementById('hu
  if(!loadThree()){w.innerHTML='<div class="doc inl" style="margin:20px">La vue 3D n’a pas pu se charger sur cet appareil.</div>';return}
  if(!HUB){const T=THREE,r=new T.WebGLRenderer({antialias:true});r.setPixelRatio(Math.min(devicePixelRatio,2));r.shadowMap.enabled=true;r.shadowMap.type=T.PCFSoftShadowMap;r.outputEncoding=T.sRGBEncoding;
   const B=buildHub(),cam=new T.PerspectiveCamera(48,1,.1,80);HUB={r,cam,...B,target:null,pend:null,t:0,raf:0,ray:new T.Raycaster(),labels:{},key:''};
-  r.domElement.addEventListener('pointerup',e=>{if(HUB.drag>8)return;hubTap(e)});r.domElement.addEventListener('pointerdown',e=>{HUB.drag=0;HUB.px=e.clientX;HUB.py=e.clientY;const rr=r.domElement.getBoundingClientRect();HUB.jz=(e.clientX-rr.left)<rr.width*.55||(prof.hubView||'tps')!=='tps'});r.domElement.addEventListener('pointermove',e=>{if(e.buttons&&HUB.jz){HUB.drag=Math.hypot(e.clientX-HUB.px,e.clientY-HUB.py);if(HUB.drag>10)hubFJ(e,r.domElement);return}if(e.buttons){HUB.drag=Math.hypot(e.clientX-HUB.px,e.clientY-HUB.py);if((prof.hubView||'tps')==='tps'&&HUB.drag>8){HUB.yaw=(HUB.yaw||0)-(e.clientX-(HUB.lx??e.clientX))*.008;HUB.dragYaw=1}HUB.lx=e.clientX}});r.domElement.addEventListener('pointercancel',hubFJend);r.domElement.addEventListener('pointerup',()=>{hubFJend();HUB.lx=null;setTimeout(()=>{if(HUB)HUB.dragYaw=0},400)})}
+  r.domElement.addEventListener('pointerup',e=>{if(HUB.drag>8)return;hubTap(e)});r.domElement.addEventListener('pointerdown',e=>{if(ui.irOn)return;HUB.drag=0;HUB.px=e.clientX;HUB.py=e.clientY;HUB.pt0=performance.now();HUB.gm='';clearTimeout(HUB.hT);const ev={clientX:e.clientX,clientY:e.clientY};HUB.hT=setTimeout(()=>{if(HUB&&!HUB.gm){HUB.gm='joy';HUB.drag=99;hubFJ(HUB.lastE||ev,r.domElement)}},220)});r.domElement.addEventListener('pointermove',e=>{if(!e.buttons||!HUB.pt0)return;HUB.lastE={clientX:e.clientX,clientY:e.clientY};const d=Math.hypot(e.clientX-HUB.px,e.clientY-HUB.py);HUB.drag=Math.max(HUB.drag,d);if(HUB.gm==='joy'){hubFJ(e,r.domElement);return}if(!HUB.gm&&d>12){if(performance.now()-HUB.pt0<220&&(prof.hubView||'tps')==='tps')HUB.gm='swipe';else{HUB.gm='joy';HUB.drag=99;hubFJ(e,r.domElement)}}});const hEnd=e=>{clearTimeout(HUB.hT);if(HUB.gm==='swipe'&&e&&e.clientX!=null){const dx=e.clientX-HUB.px;if(Math.abs(dx)>35)hubTurn(dx>0?-1:1)}hubFJend();HUB.gm='';HUB.pt0=0;HUB.lastE=null};r.domElement.addEventListener('pointercancel',hEnd);r.domElement.addEventListener('pointerup',hEnd)}
  const k=JSON.stringify([moodNow(),bst(),prof.deco||[],prof.sown||[],seaShown(),wear(),cwear(),prof.cc||0,look0(),spriteMode()?curOutfit():0,K.seed,phaseOf(),(st.coll||[]).length,K.order.map(id=>st.aud[id]?st.aud[id].stage:-1),ui.irOn?ui.irSel:'']);if(HUB.key&&HUB.key!==k){const old=HUB;cancelAnimationFrame(old.raf);old.r.dispose();HUB=null;hubMount();if(HUB&&old.P&&old.key&&JSON.parse(old.key)[3]===K.seed){HUB.P.position.copy(old.P.position);HUB.P.rotation.y=old.P.rotation.y}return}HUB.key=k;
  w.appendChild(HUB.r.domElement);
  const lab=document.createElement('div');lab.className='hlabs';w.appendChild(lab);HUB.labels={};const g=hsGoal();
  HS.forEach(([id,l])=>{const d=document.createElement('button');d.className='hlab'+(hsLock(id)?' lk':'')+(g===id?' goal':'');d.innerHTML=(hsLock(id)?'🔒 ':'')+esc(l);d.onclick=()=>hubWalkTo(id);lab.appendChild(d);HUB.labels[id]=d});
  (HUB.PPL||[]).forEach(p=>{const d=document.createElement('button');d.className='hlab sm';d.textContent=p.name;d.onclick=()=>hubWalkTo(p.id);lab.appendChild(d);HUB.labels[p.id]=d});
  const vb=document.createElement('button');vb.className='hview';vb.textContent=(prof.hubView||'tps')==='tps'?'Vue de dessus':'Vue immersive';vb.onclick=()=>{prof.hubView=(prof.hubView||'tps')==='tps'?'top':'tps';save();vb.textContent=prof.hubView==='tps'?'Vue de dessus':'Vue immersive'};w.appendChild(vb);const db=document.createElement('button');db.className='hview hdecb';db.textContent='Décorer';db.onclick=()=>hubDecor(!ui.decorH);w.appendChild(db);if(ui.decorH&&DC){DC.sc=HUB.sc;DC.cam=HUB.cam;DC.dom=HUB.r.domElement;hubDecorPanel()}
- const hint=document.createElement('div');hint.className='hhint';hint.textContent=g?`Objectif : ${HS.find(h=>h[0]===g)[1]}`:'Glissez le doigt pour marcher · touchez le sol pour y aller';w.appendChild(hint);hubJoy(w);
+ const hint=document.createElement('div');hint.className='hhint';hint.textContent=g?`Objectif : ${HS.find(h=>h[0]===g)[1]}`:'Restez appuyé pour marcher · glissez vite pour tourner';w.appendChild(hint);hubJoy(w);
  if(g){const h=HS.find(x=>x[0]===g);HUB.mark.position.x=h[3][0];HUB.mark.position.z=h[3][1];HUB.mark.visible=true}else HUB.mark.visible=false;
  cancelAnimationFrame(HUB.raf);HUB.last=performance.now();hubLoop()}
 function hubResize(){const w=document.getElementById('hubw');if(!w||!HUB)return false;const W=w.clientWidth,H=w.clientHeight;if(HUB.W!==W||HUB.H!==H){HUB.W=W;HUB.H=H;HUB.r.setSize(W,H);HUB.cam.aspect=W/H;HUB.cam.fov=W<H?60:46;HUB.cam.updateProjectionMatrix()}return true}
@@ -3552,7 +3608,7 @@ function hubLoop(){const H=HUB;if(!H||!hubResize()){return}const now=performance
 
 /* ---------- rendu ---------- */
 const IC={board:'<rect x="3" y="4" width="18" height="15" rx="1.5"/><circle cx="8" cy="9" r="1.3"/><circle cx="16" cy="8" r="1.3"/><circle cx="12" cy="15" r="1.3"/><path d="M8 9l8-1-4 7z"/>',aud:'<circle cx="12" cy="8" r="4"/><path d="M4 21c1-4.5 4-7 8-7s7 2.5 8 7"/>',ter:'<path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2z"/><path d="M9 4v14M15 6v14"/>',lab:'<path d="M9 3h6M10 3v6l-5 10a1.5 1.5 0 0 0 1.3 2h11.4a1.5 1.5 0 0 0 1.3-2L14 9V3"/><path d="M7.5 15h9"/>',chr:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>'};
-const TABS=[['board','Tableau'],['aud','Auditions'],['ter','Terrain'],['lab','Labo'],['chr','Frise']];
+const TABS=[['board','Tableau'],['aud','Auditions'],['lab','Labo'],['chr','Frise']];
 function render(keep=true){
  const y=scrollY,bw=$('#bw');if(bw){ui.bx=bw.scrollLeft;ui.by=bw.scrollTop}
 
@@ -3614,7 +3670,7 @@ function openCases(){const L=offers();
 function openDay(){homeOv('Enquête du jour','La même affaire pour tout le monde',vDaily())}
 function openDos(){const ri=rankOf(prof.xp);homeOv('Mon dossier',RANKS[ri][1],`${vIdCard()}<div class="hmlist"><button data-a="wd"><i>👔</i><span><b>Vestiaire</b><small>Tenue, coiffure, couleurs</small></span></button><button data-a="hmed"><i>🏅</i><span><b>Distinctions</b><small>${prof.badges.length}/${BADGES.length} obtenues</small></span></button><button data-a="harch"><i>🗂️</i><span><b>Archives</b><small>${prof.arch.length} affaire${prof.arch.length>1?'s':''} classée${prof.arch.length>1?'s':''}</small></span></button></div>`)}
 function openSet(){ui.hs=1;const m={auto:'Auto (selon l’heure)',matin:'Matin',dore:'Fin de journée'}[prof.mood||'auto'];
- ov(`<div class="sh"><div class="grab"></div><h3>Réglages</h3><div class="hmlist"><button data-a="sndt"><i>${sndOn()?'🔊':'🔇'}</i><span><b>Son</b><small>${sndOn()?'Activé':'Coupé'}</small></span></button><button data-a="mood"><i>🌤️</i><span><b>Lumière du bureau</b><small>${m}</small></span></button><button data-a="devt"><i>🧪</i><span><b>Mode test</b><small>${prof.dev?'Activé · tout est débloqué':'Désactivé'}</small></span></button><button data-a="reset"><i>♻️</i><span><b>Recommencer ma carrière</b><small>Tout effacer et repartir à 500 €</small></span></button></div><p style="text-align:center;font:700 12px 'Courier Prime',monospace;color:#8b7a6c;margin:10px 0 0">Mise à jour n° 79</p><button class="btn g" data-a="x" style="margin-top:8px">Fermer</button></div>`)}
+ ov(`<div class="sh"><div class="grab"></div><h3>Réglages</h3><div class="hmlist"><button data-a="sndt"><i>${sndOn()?'🔊':'🔇'}</i><span><b>Son</b><small>${sndOn()?'Activé':'Coupé'}</small></span></button><button data-a="mood"><i>🌤️</i><span><b>Lumière du bureau</b><small>${m}</small></span></button><button data-a="devt"><i>🧪</i><span><b>Mode test</b><small>${prof.dev?'Activé · tout est débloqué':'Désactivé'}</small></span></button><button data-a="reset"><i>♻️</i><span><b>Recommencer ma carrière</b><small>Tout effacer et repartir à 500 €</small></span></button></div><p style="text-align:center;font:700 12px 'Courier Prime',monospace;color:#8b7a6c;margin:10px 0 0">Mise à jour n° 80</p><button class="btn g" data-a="x" style="margin-top:8px">Fermer</button></div>`)}
 function newCase(){
  if(!ui.nt||ui.nt==='random'||!TYPES[ui.nt])ui.nt=ALLT[0];if(!ui.nd)ui.nd='n';const T=ALLT.map(k=>[k,TYPES[k].lab]);
  ov(`<div class="sh"><div class="grab"></div><h3>Affaire sur mesure</h3><p class="lead" style="margin:-4px 0 10px">Choisissez le type d’affaire et la difficulté.</p><div class="lbl" style="margin-top:0">Type d’affaire</div><div class="hs wrapc">${T.map(([k,l])=>`<button class="chip ${ui.nt===k?'on':''}" data-a="nt" data-v="${k}">${l}</button>`).join('')}</div>
@@ -3690,7 +3746,7 @@ function openAud(id){
   const mo={C:'Nous avions nos différends, comme tout le monde. Cela ne fait pas de moi quelqu’un de dangereux.',I1:'Nos rapports étaient tendus, je ne vais pas vous le cacher. Mais de là à imaginer quoi que ce soit…',I2:'Je me doute de ce que contient votre dossier. Mais je n’ai rien fait.',I3:'Je sais ce que vous allez penser. Mais je n’ai rien à voir là-dedans.'}[s.role];
   (ui.fresh=ui.fresh||[]).push('s_'+id);if(s.role==='C')setTimeout(()=>{found('banqC','Réquisition bancaire reçue : paiement par carte de '+s.name);save()},400);if(s.role==='I2')setTimeout(()=>{found('banqI2','Réquisition bancaire reçue : paiement par carte de '+s.name);save()},400);
   st.aud[id]={stage:0,clear:false,ass:100,lines:[[`Pouvez-vous nous indiquer votre emploi du temps le ${K.date}, entre 20 heures et 23 heures ?`,base],[`Quelle était la nature de vos relations avec ${v.name} ?`,mo]]};chkOv();save()}
- revealCheck();save();ui.aud=id;ui.tab=ui.irOn?'hub':'aud';closeOv();render(false);
+ revealCheck();trAuto(id);save();ui.aud=id;ui.tab=ui.irOn?'hub':'aud';closeOv();render(false);
 }
 function present(id,eid){
  tick(30);const s=sOf(id),a=st.aud[id],e=K.Ev[eid];const q=`Nous vous présentons la pièce P${pNo(eid)} : ${e.t}. Qu’avez-vous à déclarer ?`;let r,p=0,msg='';
@@ -3718,7 +3774,7 @@ function present(id,eid){
 const CATC={PERQ:'#efe1d0',PHOTO:'#ebe0d5',DOC:'#efe5da','TÉM':'#efe5da',BANQ:'#f3e6cf',CCTV:'#ebe0d5',CARTE:'#ebe0d5',LABO:'#e9dfd8',ADN:'#e9dfd8','TÉL':'#e6e2d6',FRISE:'#f3ddd4'};
 
 /* ---------- terrain ---------- */
-function vTer(){return `<div class="seg"><button class="${ui.terr==='map'?'on':''}" data-a="terr" data-v="map">Carte</button><button class="${ui.terr==='cam'?'on':''}" data-a="terr" data-v="cam">Caméras</button><button class="${ui.terr==='rec'?'on':''}" data-a="terr" data-v="rec">Trajet</button></div>`+(ui.terr==='map'?vMap():ui.terr==='rec'?vRec():vCam())}
+function vTer(){return `<div class="seg"><button class="${ui.terr==='cam'?'on':''}" data-a="terr" data-v="cam">Caméras</button><button class="${ui.terr==='rec'?'on':''}" data-a="terr" data-v="rec">Trajet</button></div>`+(ui.terr==='rec'?vRec():vCam())}
 function mapSVG(mini){
  const rr=R(K.seed+5),ry=150+rr()*150,sel=mini?[]:ui.sel;
  let s=`<svg class="map" viewBox="0 0 700 450" ${mini?'style="border-radius:0;box-shadow:none;height:100%;width:100%" preserveAspectRatio="xMidYMid slice"':''} role="img" aria-label="Plan de la ville"><rect width="700" height="450" fill="#f1efe8"/>`;
@@ -3762,7 +3818,7 @@ function vFp(){
  if(labPend(ui.fpT))return chips+labCard(ui.fpT,'La trace '+ui.fpT);
  const tr=ui.fpT,s=ui.fpS?sOf(ui.fpS):null;
  const MT=x=>(tr==='P1'&&x.role==='I3')||(tr==='P4'&&x.role==='I1')||(!['P1','P4'].includes(tr)&&x.role==='C');const R1=id=>{const x=sOf(id);return MT(x)?(tr==='P1'?['Identification · 16 pts','b']:tr==='P3'?['Identification · 14 pts','b']:tr==='P4'?['Identification · 15 pts','b']:['Non concluant · 8 pts','m']):['Exclusion','r']};
- return chips+`<div class="card"><div class="k2">RAPPORT DACTYLOSCOPIQUE · TRACE ${tr}</div><p class="lead" style="margin:4px 0 12px">Relevée sur ${tr==='P1'?esc(K.TY.surf):tr==='P2'?esc(K.met.it):tr==='P4'?'la lettre anonyme':'le verso du ticket de stationnement'}, comparée aux empreintes des quatre personnes entendues. Seuil d’identification : 12 points.</p>
+ return chips+fpVerdict(tr,R1)+`<div class="card"><div class="k2">RAPPORT DACTYLOSCOPIQUE · TRACE ${tr}</div><p class="lead" style="margin:4px 0 12px">Relevée sur ${tr==='P1'?esc(K.TY.surf):tr==='P2'?esc(K.met.it):tr==='P4'?'la lettre anonyme':'le verso du ticket de stationnement'}, comparée aux empreintes des quatre personnes entendues. Seuil d’identification : 12 points.</p>
  ${K.order.map(id=>{const fr=(st.fpc||{})[tr+id];const[l,c]=fr==='id'?R1(id):fr==='ex'?['Exclusion','r']:['À comparer','m'];return `<button class="opt ${ui.fpS===id?'on':''}" data-a="fps" data-v="${id}"><span class="oi">${face(sOf(id),{num:''})}</span><span class="x"><b>${esc(sOf(id).name)}</b><small>Voir la comparaison</small></span><span class="pill ${c}">${l}</span></button>`}).join('')}</div>
  ${s&&!(st.fpc||{})[tr+s.id]?fpGame(tr,s,MT):s?`<div class="fpw"><figure>${tr==='P1'?fpSVG(K.I3.fp,K.I3.pat,false):tr==='P4'?fpSVG(K.I1.fp,K.I1.pat,false):fpSVG(K.C.fp,K.C.pat,tr==='P2')}Trace ${tr}</figure><figure>${fpSVG(s.fp,s.pat,false)}${esc(s.name)}</figure></div><div class="card"><span class="pill ${R1(s.id)[1]}">${R1(s.id)[0]}</span><p style="margin:10px 0 0">${MT(s)?esc(K.Ev['fp_'+tr].x):`Discordances majeures : la trace ${tr} n’appartient pas à ${esc(s.name)}.`}</p></div>`:''}`;
 }
@@ -3774,12 +3830,12 @@ function vDna(){
  const s=ui.dnaS?sOf(ui.dnaS):null;let mm=0,ok=0;const nx=prof.filter(Boolean).length;
  const cnt=id=>{const x=sOf(id);let m=0;prof.forEach((sc,j)=>{if(sc&&(sc[0]!==x.dna[j][0]||sc[1]!==x.dna[j][1]))m++});return m};
  const rows=LOCI.map(([n],j)=>{const sc=prof[j],sp=s?s.dna[j]:null;let cl='';if(s&&sc){if(sc[0]===sp[0]&&sc[1]===sp[1]){cl='m';ok++}else{cl='x';mm++}}return `<tr><td>${n}</td><td>${sc?sc.join('–'):'<span style="color:#aaa">dégradé</span>'}</td><td class="${cl}">${s?sp.join('–'):'—'}</td></tr>`}).join('');
- return chips+`<div class="card"><div class="k2">RAPPORT GÉNÉTIQUE · ${T==='S5'?'SCELLÉ N° 5':'SCELLÉ N° 3'}</div><p class="lead" style="margin:4px 0 12px">Profil extrait ${T==='S5'?'du mégot':'de '+esc(K.met.it)}, comparé aux prélèvements buccaux des quatre personnes entendues.</p>
+ return chips+dnaVerdict(cnt)+`<div class="card"><div class="k2">RAPPORT GÉNÉTIQUE · ${T==='S5'?'SCELLÉ N° 5':'SCELLÉ N° 3'}</div><p class="lead" style="margin:4px 0 12px">Profil extrait ${T==='S5'?'du mégot':'de '+esc(K.met.it)}, comparé aux prélèvements buccaux des quatre personnes entendues.</p>
  ${K.order.map(id=>{const m=cnt(id);return `<button class="opt ${ui.dnaS===id?'on':''}" data-a="dnas" data-v="${id}"><span class="oi">${face(sOf(id),{num:''})}</span><span class="x"><b>${esc(sOf(id).name)}</b><small>${m?m+' discordance'+(m>1?'s':''):nx+' marqueurs concordants'}</small></span><span class="pill ${m?'r':'b'}">${m?'Exclusion':'Concordance'}</span></button>`}).join('')}</div>
  ${s?`<div class="card" style="padding:8px 14px"><table class="dna"><thead><tr><th>Marqueur</th><th>Scellé</th><th>${esc(first(s))}</th></tr></thead><tbody>${rows}</tbody></table></div><div class="card"><p style="margin:0">${mm?`${mm} discordance${mm>1?'s':''} : ${esc(s.name)} n’est pas à l’origine de la trace.`:esc(K.Ev[evk].x)}</p></div>`:''}`;
 }
 function vPhones(){const ph=st.phones||{};
- return `<div class="card"><div class="k2">TÉLÉPHONES SOUS SCELLÉ</div><p class="lead" style="margin:4px 0 12px">Le téléphone de la victime se déverrouille avec le code. Ceux des suspects se saisissent en audition : remise volontaire, ou extraction après une garde à vue.</p>
+ return `<div class="card"><div class="k2">TÉLÉPHONES SOUS SCELLÉ</div><p class="lead" style="margin:4px 0 12px">${noVic()?'Le téléphone '+deV()+' a été remis déverrouillé.':'Le téléphone de la victime se déverrouille avec le code : un proche peut vous le donner.'} Ceux des suspects se saisissent en audition : remise volontaire, ou extraction après une garde à vue.</p>
  <button class="opt" data-a="phopen" data-v="V"><span class="oi" style="display:grid;place-items:center;font-size:22px;background:#efe5da">📱</span><span class="x"><b>${esc(K.TY.dev(K.V))}</b><small>Scellé n° 7</small></span><span class="pill ${st.pin.open?'b':'m'}">${st.pin.open?'Déverrouillé':'Verrouillé'}</span></button>
  ${K.order.map(id=>{const s=sOf(id),ok=ph[id];return `<button class="opt" ${ok?`data-a="phopen" data-v="${id}"`:`data-a="audgo" data-v="${id}"`}><span class="oi">${face(s,{num:''})}</span><span class="x"><b>Téléphone de ${esc(s.name)}</b><small>${ok?'Exploité · ouvrir l’appareil':'Non saisi · à demander en audition'}</small></span><span class="pill ${ok?'b':'m'}">${ok?'Saisi':'—'}</span></button>`}).join('')}</div>`}
 function vPin(){
@@ -3800,8 +3856,8 @@ function vPin(){
  const lk=pn.lock>now;
  return `<div class="phone"><div style="text-align:center;font-size:13px;color:#aab">${esc(TY.dev(K.V))}</div><div style="text-align:center;font-size:18px;font-weight:700;margin-top:6px">${lk?`Réessayez dans ${Math.ceil((pn.lock-now)/1000)} s`:'Saisissez le code'}</div><div class="dots">${[0,1,2,3].map(i=>`<i class="${ui.pin.length>i?'f':''}"></i>`).join('')}</div>
  <div class="pad">${[1,2,3,4,5,6,7,8,9,'',0,'⌫'].map(k=>k===''?'<span></span>':`<button data-a="key" data-v="${k}" ${lk?'disabled':''}>${k}</button>`).join('')}</div></div>
- <p style="text-align:center;color:var(--mute);font-size:14px">${pn.bad} essai${pn.bad>1?'s':''} raté${pn.bad>1?'s':''} · 3 erreurs = blocage 30 s · le code se déduit du dossier</p>
- ${pn.hint?`<div class="card"><b>Indice</b><p style="margin:6px 0 0;color:var(--mute)">${K.pinV==='enfant'?'Relisez la fiche « Entourage » : quel enfant, et dans quel ordre ?':'Relisez les constatations : la plaque d’entrée porte deux années. Une seule correspond à la prise de fonction.'}</p></div>`:st.diff==='d'?'':`<button class="btn g" data-a="hint">Demander un indice (−50 pts)</button>`}`;
+ <p style="text-align:center;color:var(--mute);font-size:14px">${pn.bad} essai${pn.bad>1?'s':''} raté${pn.bad>1?'s':''} · 3 erreurs = blocage 30 s · le code se déduit du dossier, ou demandez-le à un proche</p>
+ ${pinCard()}${pn.hint?`<div class="card"><b>Indice</b><p style="margin:6px 0 0;color:var(--mute)">${K.pinV==='enfant'?'Relisez la fiche « Entourage » : quel enfant, et dans quel ordre ?':'Relisez les constatations : la plaque d’entrée porte deux années. Une seule correspond à la prise de fonction.'}</p></div>`:st.diff==='d'?'':`<button class="btn g" data-a="hint">Demander un indice (−50 pts)</button>`}`;
 }
 function key(k){const pn=st.pin;if(pn.lock>Date.now())return;
  if(k==='⌫'){ui.pin=ui.pin.slice(0,-1);rerender();return}
@@ -3820,7 +3876,7 @@ function vChr(){
  K.order.forEach(id=>{if(st.aud[id]){const s=sOf(id);rows.push({t:s.ali.from,al:1,who:id});if(s.ali.to<K.T0+200)rows.push({t:s.ali.to,al:2,who:id})}});
  rows.sort((a,b)=>a.t-b.t);
  const nm=id=>id==='scene'?'Scène / témoins':sOf(id).name;
- return `<h2 class="h2">Chronologie</h2><p class="lead">Chaque découverte horodatée s’inscrit ici automatiquement. Les barres de couleur montrent où chacun déclare se trouver ; une présence ailleurs pendant un alibi ressort en rouge.</p>
+ return `<button class="btn g" data-a="torec" style="margin:0 0 12px">🗺️ Reconstituer le trajet d’une personne</button><h2 class="h2">Chronologie</h2><p class="lead">Chaque découverte horodatée s’inscrit ici automatiquement. Les barres de couleur montrent où chacun déclare se trouver ; une présence ailleurs pendant un alibi ressort en rouge.</p>
  <div class="legend">${lanes.map(l=>`<span><i style="background:${colOf(l)}"></i>${esc(l==='scene'?'Scène / témoins':first(sOf(l)))}</span>`).join('')}</div>
  ${has('overlap')?`<div class="card" style="border:2px solid var(--red)"><span class="pill r">CHEVAUCHEMENT</span><p style="margin:8px 0 0">${esc(K.Ev.overlap.x)}</p></div>`:''}
  ${rows.length?rows.map(r=>{const bad=r.e&&r.who!=='scene'&&r.e.pl&&act(r.who,r.t)&&r.e.pl!==sOf(r.who).ali.p;
@@ -3958,7 +4014,7 @@ document.addEventListener('click',e=>{
  else if(a==='zoom')setZ(Math.min(1.3,Math.max(.35,ui.z*(v==='+'?1.2:1/1.2))));
  else if(a==='audgo'){ui.wit=null;openAud(v)}
  else if(a==='audb'){ui.aud=null;ui.wit=null;render(false)}
- else if(a==='present')sheet('Confronter à une pièce',evOpts(),x=>present(ui.aud,x),'Inventaire des pièces versées au dossier');
+ else if(a==='present')presSheet(ui.aud);
  else if(a==='pres1'){const eid=v;closeOv();sheet('Confronter qui ?',suspOpts(),sid=>{openAud(sid);present(sid,eid)},'Choisissez la personne à confronter à la pièce P'+pNo(eid))}
  else if(a==='terr'){ui.terr=v;render()}
  else if(a==='msel')mapSel(v);
@@ -4023,6 +4079,10 @@ document.addEventListener('click',e=>{
  else if(a==='dnas'){ui.dnaS=v;render()}
  else if(a==='dnac'){const s=sOf(ui.dnaS);st.dna[s.id]=1;if(s.role==='C')found('dna');save();render()}
  else if(a==='key')key(v);
+ else if(a==='pincall')pinCall();
+ else if(a==='fad')fadAct();
+ else if(a==='fadv')openFad();
+ else if(a==='torec'){ui.tab='ter';ui.terr='rec';render(false)}
  else if(a==='hint'){st.pin.hint=true;pen(50,'indice');save();rerender()}
  else if(a==='attr')sheet(`Attribution de la ligne ${K.C.phone}`,suspOpts().map(o=>({...o,s:sOf(o.v).phone})),x=>{if(x===K.C.id){st.attrib=true;found('tel');if(K.TY.rdv)found('telrdv')}else pen(30,'mauvaise attribution');save();render();if(st.pin.open){ui.dr={who:'V',app:'msg',th:0};openDroid('V',true)}});
  else if(a==='place')place(v);
