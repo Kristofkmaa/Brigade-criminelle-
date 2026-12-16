@@ -914,6 +914,24 @@ details.peg>summary.pegt::after{content:'▾';margin-left:auto;opacity:.6}detail
 .verd.ok{background:#e2efd9;border-color:#8fb57a;color:#2f5422}
 .verd.no{background:#f4dcd6;border-color:#d59a8c;color:#7a2c1e}
 .pcall{background:#e9f0f7;border:1px solid #b9cbe0}.pcall p{margin:6px 0 0}.pcall strong{font-size:20px;letter-spacing:.15em}
+
+.irtone{display:flex;gap:6px;margin:0 0 10px}
+.irtone button{flex:1;border:1.5px solid #d8c4a0;background:#fffaf0;border-radius:12px;padding:7px 4px;font:inherit;color:#4a3828;display:flex;flex-direction:column;align-items:center;gap:1px}
+.irtone button b{font-size:13px}.irtone button small{font-size:10.5px;opacity:.7}
+.irtone button.on{background:#4a3828;color:#fff;border-color:#4a3828}
+.irpers{font-size:13px;color:#7a6650;margin:0 0 10px;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.irpers button{border:0;background:#e6eef7;color:#2f5c9a;border-radius:10px;padding:5px 9px;font:inherit;font-size:12.5px;font-weight:700;margin-left:auto}
+.irbub{position:fixed;left:12px;right:12px;bottom:calc(64px + var(--safe-b) + 100px);z-index:7;max-width:640px;margin:0 auto;background:#fffdf6;border-radius:18px;padding:12px 14px 10px;box-shadow:0 8px 24px #0005;border:2px solid #3b2a1c;animation:irbIn .25s ease}
+.irbub::after{content:'';position:absolute;top:-12px;right:38%;border:12px solid transparent;border-top:0;border-bottom-color:#3b2a1c}
+.irbub.col{background:#eef4fb;border-color:#2f5c9a}.irbub.col::after{border-bottom-color:#2f5c9a;left:24px;right:auto}
+.irwho{font-size:11.5px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:#8a6a44}.irbub.col .irwho{color:#2f5c9a}
+.irq{font-size:12.5px;color:#8a7a6c;font-style:italic;margin:3px 0 4px}
+.irr{font-size:15px;line-height:1.38;min-height:1.4em;max-height:8.3em;overflow:auto;color:#2e2218}
+.irbt{display:flex;gap:6px;margin-top:8px}.irbt button{border:0;border-radius:10px;padding:6px 10px;font:inherit;font-size:12.5px;font-weight:700;background:#efe4cc;color:#4a3828}
+@keyframes irbIn{from{opacity:0;transform:translateY(8px)}}
+.afil.nw{stroke-dasharray:1;stroke-dashoffset:1;animation:afil 1.4s ease forwards}
+@keyframes afil{to{stroke-dashoffset:0}}
+.atx.nw{animation:atx 1.6s ease}@keyframes atx{0%,60%{opacity:0}}
 </style>
 <div id="app"><div class="page"><h1 style="font-size:40px;margin-top:30vh">Brigade criminelle</h1><p style="color:#6b7684">Ouverture du bureau…</p></div></div>
 <div class="ov" id="ov"></div>
@@ -1519,9 +1537,10 @@ function strSVG(tmp){
  const sp=(a,b)=>{const d=Math.hypot(a[0]-b[0],a[1]-b[1]),mx=(a[0]+b[0])/2,my=(a[1]+b[1])/2+Math.min(60,d*.12+8);return `M${a[0].toFixed(1)},${a[1].toFixed(1)} Q${mx.toFixed(1)},${my.toFixed(1)} ${b[0].toFixed(1)},${b[1].toFixed(1)}`};
  let sh='',ln='';
  (st.links||[]).forEach(([a,b])=>{const A=by[a],B=by[b];if(!A||!B)return;const d=sp(pin(A),pin(B));sh+=`<path d="${d}" transform="translate(3,6)"/>`;ln+=`<path d="${d}"/>`});
+ const AU=autoLinks(by,sp,pin);
  if(tmp){const A=by[tmp[0]];if(A){const d=sp(pin(A),[tmp[1],tmp[2]]);sh+=`<path d="${d}" transform="translate(3,6)"/>`;ln+=`<path d="${d}" stroke-dasharray="2 0"/>`}}
  const pins=LAY.it.map((i,n)=>{const[x,y]=pin(i);return `<ellipse cx="${x+3}" cy="${y+5}" rx="7" ry="4" fill="#3b230f" opacity=".3"/><circle cx="${x}" cy="${y}" r="8.5" fill="${i.k==='note'?'url(#pny)':pinFill(i,n)}"/><circle cx="${x-2.5}" cy="${y-2.8}" r="2.4" fill="#fff" opacity=".55"/>`}).join('');
- return `<defs>${pinDefs()}<radialGradient id="pny" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#f1dcc6"/><stop offset=".55" stop-color="#c49a6c"/><stop offset="1" stop-color="#7a5638"/></radialGradient></defs><g fill="none" stroke="#3b230f" stroke-opacity=".28" stroke-width="3">${sh}</g><g fill="none" stroke="${FILC[bst().fil][0]}" stroke-width="${FILC[bst().fil][1]}" stroke-linecap="round">${ln}</g>${pins}`;
+ return `<defs>${pinDefs()}<radialGradient id="pny" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#f1dcc6"/><stop offset=".55" stop-color="#c49a6c"/><stop offset="1" stop-color="#7a5638"/></radialGradient></defs><g fill="none" stroke="#3b230f" stroke-opacity=".28" stroke-width="3">${sh}</g><g fill="none" stroke="${FILC[bst().fil][0]}" stroke-width="${FILC[bst().fil][1]}" stroke-linecap="round">${ln}</g>${AU}${pins}`;
 }
 function drawStr(tmp){const s=$('#strs');if(s)s.innerHTML=strSVG(tmp)}
 function vBoard(){
@@ -2800,7 +2819,7 @@ function decorAct(a,v){if(a==='dcx'){if(DC&&DC.pk==='h'){hubDecor(false);return}
  else if(a==='dcshow'){if(prof.place&&prof.place[DC.pk])delete prof.place[DC.pk][v];save();if(DC.pk==='o'){OFC.key=null;decorOpen()}else{const pv=DC.prevView;hubDecor(false);HUB.key='!';hubMount();hubDecor(true);DC.prevView=pv}}}
 /* ---------- écran d'ouverture : dossier fermé ---------- */
 try{(()=>{const d=document.createElement('div');d.id='intro';const n=String(4000+((prof.arch||[]).length)).padStart(5,'0');
- d.innerHTML=`<div class="ifold"><div class="iback"><div class="ipaper"><b>PROCÈS-VERBAL</b><i></i><i></i><i style="width:70%"></i><i></i><i style="width:55%"></i></div></div><div class="ifront"><div class="iver">Mise à jour n° 80</div><div class="itab">AFFAIRES EN COURS</div><small>POLICE JUDICIAIRE · VALLORNE</small><h1>Brigade<br>criminelle</h1><div class="istamp">CONFIDENTIEL</div><div class="ilabel">Dossier n° VAL-${n}<br><span>${(RANKS.filter(r=>(prof.xp||0)>=r[0]).pop()||[0,'Inspecteur'])[1]}</span></div><div class="iclip"></div></div></div><div class="ihint">Touchez le dossier pour l’ouvrir</div>`;
+ d.innerHTML=`<div class="ifold"><div class="iback"><div class="ipaper"><b>PROCÈS-VERBAL</b><i></i><i></i><i style="width:70%"></i><i></i><i style="width:55%"></i></div></div><div class="ifront"><div class="iver">Mise à jour n° 81</div><div class="itab">AFFAIRES EN COURS</div><small>POLICE JUDICIAIRE · VALLORNE</small><h1>Brigade<br>criminelle</h1><div class="istamp">CONFIDENTIEL</div><div class="ilabel">Dossier n° VAL-${n}<br><span>${(RANKS.filter(r=>(prof.xp||0)>=r[0]).pop()||[0,'Inspecteur'])[1]}</span></div><div class="iclip"></div></div></div><div class="ihint">Touchez le dossier pour l’ouvrir</div>`;
  document.body.appendChild(d);let done=false;d.addEventListener('click',()=>{if(done)return;done=true;try{snd('pin')}catch(e){}d.classList.add('open');setTimeout(()=>d.classList.add('gone'),1150);setTimeout(()=>d.remove(),1700)})})()}catch(e){}
 
 /* ---------- miniatures des articles ---------- */
@@ -3188,13 +3207,11 @@ function witExtra(){if(!K||K.witX)return;K.witX=1;const vf=first(K.V);K.wits.for
 function irPick(){if(phaseOf()!=='enq'){toast('Les auditions s’ouvriront après le labo');snd('bad');return}
  const o=[...K.order.map(id=>{const s=sOf(id),a=st.aud[id];return {v:'s:'+id,l:s.name,s:s.rel+' · '+(a?a.stage===2?'a avoué':a.clear?'hors de cause':a.stage===1?'alibi brisé':'déjà entendu'+E(s):'pas encore entendu'+E(s)),img:face(s,{num:K.no})}}),...K.wits.map(w=>({v:'w:'+w.id,l:w.name,s:w.role+' · témoin'+((st.wit[w.id]||[]).length?'':' · pas encore entendu'+E(w)),img:face(w,{warm:true})}))];
  sheet('Qui faire entrer ?',o,v=>irStart(v),'La personne s’assoit en face de vous dans la salle d’interrogatoire')}
-function irStart(id){if(phaseOf()!=='enq'){toast('Les auditions s’ouvriront après le labo');snd('bad');return}closeOv();snd('door');ui.irOn=true;ui.irSel=id;ui.irFold=false;ui.tab='hub';
+function irStart(id){ui.irPrev=null;ui.irBub=null;ui.irEv=null;ui.irFx=null;ui.irShot=null;if(phaseOf()!=='enq'){toast('Les auditions s’ouvriront après le labo');snd('bad');return}closeOv();snd('door');ui.irOn=true;ui.irSel=id;ui.irFold=false;ui.tab='hub';
  if(HUB&&HUB.P){HUB.P.position.set(14.2,0,-2);HUB.target=null}const[t,x]=id.split(':');if(t==='s'){openAud(x)}else{ui.wit=x;ui.aud=null;render(false)}}
 function irExit(){ui.irOn=false;ui.irSel=null;ui.aud=null;ui.wit=null;ui.irFold=false;snd('door');if(HUB&&HUB.P)HUB.P.visible=true;render(false)}
-function irPanel(){const who=ui.wit?K.wits.find(w=>w.id===ui.wit):ui.aud?sOf(ui.aud):null;if(!who)return '';
- return `<div class="irp ${ui.irFold?'fold':''}"><div class="irh"><button class="irt" data-a="irfold"><span>${ui.irFold?'▴':'▾'}</span><b>${esc(who.name)}</b><em>${ui.irFold?'Déplier la feuille':'Replier'}</em></button><button class="irx" data-a="irexit">Faire sortir</button></div><div class="irb">${vAud()}</div></div>`}
-function irCam(H,P,dt){P.visible=false;const pt=H.W<H.H,want=new THREE.Vector3(ui.irFold?13.4:14.1,ui.irFold?1.5:1.3,-2);H.cam.position.lerp(want,Math.min(1,dt*5));H.cam.lookAt(17.3,ui.irFold?1.05:(pt?-.12:.6),-2);const fv=pt?(ui.irFold?62:58):48;if(H.cam.fov!==fv){H.cam.fov=fv;H.cam.updateProjectionMatrix()}
- const C=H.irCH;if(C){const id=ui.aud,a=id&&st.aud[id];const tg=a?(a.stage===2?.5:a.stage===1?.25:a.clear?-.08:a.ass>70?-.12:0):0;C.head.rotation.x+=(tg-C.head.rotation.x)*Math.min(1,dt*3);C.head.rotation.y=Math.sin(H.t*.7)*.12;C.body.position.y=Math.sin(H.t*1.6)*.006}}
+function irPanel(){const who=ui.wit?K.wits.find(w=>w.id===ui.wit):ui.aud?sOf(ui.aud):null;if(!who)return '';irDetect();
+ return `<div class="irp ${ui.irFold?'fold':''}"><div class="irh"><button class="irt" data-a="irfold"><span>${ui.irFold?'▴':'▾'}</span><b>${esc(who.name)}</b><em>${ui.irFold?'Déplier la feuille':'Replier'}</em></button><button class="irx" data-a="irexit">Faire sortir</button></div><div class="irb">${irTone()}<div class="irpers">Caractère : <b>${persLab(who)}</b> · <button data-a="ircol">🪟 Demander au collègue</button></div>${vAud()}</div></div>`+irBubble()}
 
 /* ---------- v80 : victime, relevés, preuves lisibles, verdicts ---------- */
 function noVic(){return ['vol','incendie','sabotage'].includes(K.type)}
@@ -3227,6 +3244,83 @@ function fpVerdict(tr,R1){const f=st.fpc||{},m=K.order.filter(id=>f[tr+id]==='id
  if(m.length){const r=R1(m[0]);return verd(r[1]==='b'?1:2,'Verdict · trace '+tr,(r[1]==='b'?'Empreinte de ':'Ressemble à ')+esc(sOf(m[0]).name)+(r[1]==='b'?'':' · non concluant'))}
  if(done===K.order.length)return verd(0,'Verdict · trace '+tr,'Aucune correspondance parmi les personnes entendues');
  return verd(2,'Trace '+tr,'Comparez-la aux suspects ci-dessous ('+done+'/'+K.order.length+')')}
+
+/* ---------- v81 : interrogatoire « jeu » en 3D ---------- */
+const PERS=[['nerveux','Nerveu'],['arrogant','Arrogant'],['coopératif','Coopératif'],['froid','Froid'],['bavard','Bavard']];
+function persOf(p){return hash((p.name||'')+'|'+K.seed)%5}
+function persLab(p){const k=persOf(p),l=PERS[k][0];return k===0?(p.sex==='f'?'nerveuse':'nerveux'):k===2?'coopérati'+(p.sex==='f'?'ve':'f'):k===3?'froi'+(p.sex==='f'?'de':'d'):k===1?'arrogant'+(p.sex==='f'?'e':''):'bavard'+(p.sex==='f'?'e':'')}
+const VOX=[
+ [['Euh… ','Je… enfin, ','Écoutez… ','Attendez… ',''],['',' Je peux partir, là ?',' Je vous jure que c’est vrai.','']],
+ [['Franchement, ','Sérieusement ? ','Vous perdez votre temps. ',''],['',' Vous avez fini ?',' Mon avocat va adorer.','']],
+ [['Bien sûr. ','Oui, je vous explique. ','Aucun problème. ',''],['',' Si ça peut vous aider…',' Demandez-moi ce que vous voulez.','']],
+ [['','',''],['','',' C’est tout.']],
+ [['Alors, ','Ah, ça ! ','Bon, ',''],['',' Enfin, vous voyez ce que je veux dire.',' Ma voisine vous dirait pareil, d’ailleurs.','']]];
+const LOWW=/^(Je|J’|Non|Oui|On|Il|Elle|C’est|Ça|Pas|Vous|Rien|Ce|Ces|Une|Un|Le|La|Les|Mon|Ma|Mes|D’accord|Bon|Après|Quand|Si|Moi)\b/;
+function voice(p,t,i){if(!p||!t||t.length<3||/^[(…]/.test(t))return t;const k=persOf(p),V=VOX[k],r=R(hash(p.name+'#'+i)+K.seed);let pre=pick(r,V[0]),suf=pick(r,V[1]);
+ if(/c’est moi|J’avoue|pardon|Oui\. C’est moi/i.test(t)||t.length>230)suf='';if(/^(Euh|Je…|Écoutez|Attendez|Franchement|Sérieusement|Bien sûr|Oui, je|Aucun|Alors|Ah, ça|Bon,)/.test(t))pre='';
+ let b=t;if(pre&&/[, ]$/.test(pre)&&!/[.?!] $/.test(pre)&&LOWW.test(b))b=b.charAt(0).toLowerCase()+b.slice(1);
+ if(k===0&&r()<.5)b=b.replace(/\. /,'… ');return pre+b+suf}
+function irWho(){return ui.wit?K.wits.find(w=>w.id===ui.wit):ui.aud?sOf(ui.aud):null}
+function irLines(){if(ui.wit){const w=irWho();return (st.wit[w.id]||[]).map(i=>w.qs[i])}const a=ui.aud&&st.aud[ui.aud];return a?a.lines:[]}
+function irLie(s,a,i,q){return s&&s.role==='C'&&a&&a.stage<2&&(i===0||/dernière fois|déplacé|habillé|confirmer|emploi du temps/.test(q||''))}
+function irDetect(){const who=irWho();if(!who)return;const L=irLines(),n=L.length,key=(ui.wit?'w:':'s:')+who.id,a=ui.aud&&st.aud[ui.aud];
+ const pr=ui.irPrev;ui.irPrev={k:key,n,ass:a?a.ass:100,stage:a?a.stage:0,clear:a?!!a.clear:false};
+ if(!pr||pr.k!==key||n<=pr.n)return;const[q,r]=L[n-1],now=performance.now();
+ let fx='talk';if(a){if(a.stage===2&&pr.stage<2)fx='aveux';else if(a.clear&&!pr.clear)fx='relief';else if(pr.ass-a.ass>=10||a.stage>pr.stage)fx='hit';else if(irLie(who,a,n-1,q))fx='tell'}
+ ui.irBub={who:'p',q,r:voice(who,r,n-1),t:now};ui.irShot={k:'q',t:now};ui.irFx={k:fx,t:now+900};ui.irFold=true}
+function irTone(){const t=ui.irTone||'calme',b=(k,l,s)=>`<button class="${t===k?'on':''}" data-a="irtone" data-v="${k}"><b>${l}</b><small>${s}</small></button>`;
+ return ui.aud?`<div class="irtone">${b('calme','😐 Calme','normal')}${b('pression','😠 Pression','le fait craquer')}${b('bluff','🃏 Bluff','risqué')}</div>`:''}
+function toneFx(s,A){if(!ui.irOn)return;const t=ui.irTone||'calme';if(t==='pression'){tick(10);A.ass=Math.max(5,A.ass-(s.role==='C'?8:4))}
+ else if(t==='bluff'){if(s.role==='C'&&A.stage>=1&&A.ass<=60){A.ass=Math.max(5,A.ass-18);toast('🃏 Le bluff a porté')}else if(s.role==='C'){A.ass=Math.min(100,A.ass+15);toast(`🃏 Raté : ${first(s)} se ferme`)}else{A.ass=Math.min(100,A.ass+8);toast(`🃏 Bluff inutile : ${first(s)} n’a rien à cacher`)}}}
+function colHint(){const w=irWho();if(!w)return '';if(ui.wit)return 'C’est un témoin, pas un suspect. Pose-lui toutes tes questions : ses réponses partent au dossier.';
+ const s=w,a=st.aud[s.id],hv=l=>l.find(e=>has(e)),T=e=>'« '+K.Ev[e].t+' »',il=G(s,'il','elle'),Il=G(s,'Il','Elle');
+ const L=irLines(),li=L.length-1;if(ui.irFx&&ui.irFx.k==='tell'&&performance.now()-ui.irFx.t<20000)return `Tu as vu ? ${Il} a détourné le regard et s’est touché le visage. Ça sent le mensonge : trouve la pièce qui le contredit.`;
+ if(a.clear)return `${Il} est hors de cause. Fais entrer quelqu’un d’autre.`;
+ if(s.role==='C'){if(a.stage===2)return `On a les aveux. Demande-lui comment ${il} s’y est pris${E(s)}, pour le dossier.`;
+  if(a.stage===1){const e=hv(['dna','gantsADN',...Object.keys(PRL(s)||{})]);return e?`${Il} vacille. Montre-lui ${T(e)}, ou passe en mode Pression.`:`${Il} vacille, mais il nous manque une preuve scientifique. Le labo, l’ADN…`}
+  const e=hv(K.breakC.concat(['wbar','wscene','photo','recon']));return e?`Son alibi ne tient pas. Montre-lui ${T(e)}.`:`Son alibi me paraît trop propre. Cherche ce qui ${G(s,'le','la')} place sur les lieux : caméra, témoin, photo.`}
+ const cl={I1:[K.I1frame,'smsI1','locI1','perqI1'],I2:['trajet_'+K.a2,'wcine','locI2','perqI2'],I3:[K.I3frame,'locI3','perqI3']}[s.role]||[];const e=hv(cl);
+ return e?`À mon avis ${il} dit vrai. Montre-lui ${T(e)}, ça confirmera son alibi.`:`Son alibi, ça se vérifie : son téléphone, les caméras, une perquisition.`}
+function irBubble(){const b=ui.irBub;if(!b||!ui.irFold)return '';const col=b.who==='col',w=irWho();
+ return `<div class="irbub ${col?'col':''}"><div class="irwho">${col?'🪟 Lt. Morel · derrière la vitre':esc(w?w.name:'')}</div>${b.q?`<div class="irq">Vous : ${esc(b.q)}</div>`:''}<div class="irr" data-full="${esc(b.r)}"></div><div class="irbt"><button data-a="irfold">📄 Feuille d’audition</button>${col?'':`<button data-a="ircol">🪟 Collègue</button>`}</div></div>`}
+const EVK3={'TÉL':'flip',BANQ:'virement',CCTV:'photo',CARTE:'ticket',PERQ:'bloc',DOC:'lettre','TÉM':'lettre',FRISE:'bloc',PHOTO:'photo'};
+function irEvModel(eid){let k=null;try{if(/^S\d+$/.test(eid))k=evKey(eid);else{const c=K.Ev[eid].cat;k=c==='LABO'||c==='ADN'?evKey('S2'):EVK3[c]}}catch(e){}if(!k||!EV3D[k])k='lettre';const T=THREE,g=EV3D[k](T,TM(T));const bb=new T.Box3().setFromObject(g),sz=bb.getSize(new T.Vector3()),m=Math.max(sz.x,sz.y,sz.z)||1,sc=.42/m;g.scale.setScalar(sc);g.userData.y0=.835-bb.min.y*sc;return g}
+function irFxStep(H,dt){const C=H.irCH,now=performance.now(),a=ui.aud&&st.aud[ui.aud],stress=a?Math.max(0,1-a.ass/100):.15;
+ // pièce posée sur la table
+ const ev=ui.irEv;if(ev&&H.irEvK!==ev.eid+ev.t){if(H.irEvO)H.sc.remove(H.irEvO);let g=null;try{g=irEvModel(ev.eid)}catch(e){}H.irEvO=g;H.irEvK=ev.eid+ev.t;if(g){g.rotation.y=-.4;H.sc.add(g)}}
+ if(H.irEvO){const k=Math.min(1,(now-ev.t)/650),e=1-Math.pow(1-k,3);H.irEvO.position.set(15.25+e*.95,H.irEvO.userData.y0+(1-e)*.18,-2.12)}
+ // lampe
+ const L=H.sc.userData.irLamp;if(L){if(!L._f||now>L._f){L.intensity=stress>.5&&Math.random()<stress*.5?.35:1.1;L._f=now+(L.intensity<1?60+Math.random()*90:300+Math.random()*900)}}
+ if(!C)return;if(!C._b)C._b={hy:C.head.rotation.y,hz:C.head.rotation.z,ar:C.armR.rotation.x,arz:C.armR.rotation.z,al:C.armL.rotation.x,bx:C.body.rotation.x};const B=C._b,t=H.t;
+ const f=ui.irFx,fe=f?(now-f.t)/1000:99,env=d=>fe<0||fe>d?0:Math.sin(Math.PI*Math.min(1,fe/d));
+ let hy=B.hy+Math.sin(t*.7)*.12+Math.sin(t*3.1)*.07*stress,ar=B.ar,arz=B.arz+(stress>.4?Math.sin(t*14)*.07*stress:0),al=B.al,bx=B.bx;
+ if(f&&f.k==='tell'){const e=env(2.2);hy+=.6*e;ar-=1.7*e}
+ if(f&&f.k==='hit'){const e=env(.9);bx-=.22*e;ar-=1.3*e;al-=1.3*e}
+ if(f&&f.k==='relief'){const e=env(1.6);bx-=.12*e}
+ C.head.rotation.y=hy;C.armR.rotation.x=ar;C.armR.rotation.z=arz;C.armL.rotation.x=al;C.body.rotation.x=bx;
+ // gouttes de sueur
+ H.irDr=H.irDr||[];if(stress>.45&&(!H.irDn||now>H.irDn)){H.irDn=now+(1400-stress*1000);const d=new THREE.Mesh(new THREE.SphereGeometry(.035,8,6),new THREE.MeshBasicMaterial({color:'#bfe6ff',transparent:true,opacity:.9}));const p=new THREE.Vector3();C.head.getWorldPosition(p);d.position.set(p.x-.22,p.y+.12+Math.random()*.1,p.z+(Math.random()-.5)*.45);d.scale.y=1.4;H.sc.add(d);H.irDr.push({m:d,t:now})}
+ H.irDr=H.irDr.filter(o=>{const e=(now-o.t)/1000;o.m.position.y-=dt*.35;o.m.material.opacity=Math.max(0,.9-e*.8);if(e>1.1){H.sc.remove(o.m);return false}return true});
+ // bulle tapée
+ const el=document.querySelector('.irr');if(el&&ui.irBub){const full=el.dataset.full||'',n=Math.min(full.length,Math.floor((now-ui.irBub.t-(ui.irBub.who==='col'?0:900))/1000*55));const s=full.slice(0,Math.max(0,n));if(el.textContent!==s)el.textContent=s}}
+function irCam(H,P,dt){const now=performance.now(),S=ui.irShot,el=S?(now-S.t)/1000:99,pt=H.W<H.H,a=ui.aud&&st.aud[ui.aud],stress=a?1-a.ass/100:.2;let k,pos,look,fv;
+ if(ui.irFold&&S&&S.k==='q'&&el<.9){k='q';pos=[13.05,1.62,-1.3];look=[16.7,1.0,-2.15];fv=pt?58:44}
+ else if(ui.irFold&&S&&el<7){k='a';pos=[14.75,1.3,-1.8];look=[17.3,.9,-2];fv=pt?60:42}
+ else if(ui.irFold&&stress>.6&&Math.floor(now/5000)%3===2){k='w';pos=[13.3,2.6,-4.6];look=[17,.75,-1.8];fv=pt?64:50}
+ else if(ui.irFold){k='f';pos=[13.4,1.5,-2];look=[17.3,1.05,-2];fv=pt?62:48}
+ else{k='u';pos=[14.1,1.3,-2];look=[17.3,pt?-.12:.6,-2];fv=pt?58:48}
+ P.visible=k==='q';if(k==='q'){P.position.set(14.3,0,-2);P.rotation.y=Math.PI/2}
+ const want=new THREE.Vector3(...pos);if(H.irK!==k&&(k==='q'||k==='a'||k==='w'||H.irK==='w'||H.irK==='q'))H.cam.position.copy(want);else H.cam.position.lerp(want,Math.min(1,dt*5));H.irK=k;
+ H.irLk=H.irLk||new THREE.Vector3(...look);H.irLk.lerp(new THREE.Vector3(...look),k==='a'||k==='q'?1:Math.min(1,dt*5));H.cam.lookAt(H.irLk);if(H.cam.fov!==fv){H.cam.fov=fv;H.cam.updateProjectionMatrix()}
+ const C=H.irCH;if(C){const tg=a?(a.stage===2?.5:a.stage===1?.25:a.clear?-.08:a.ass>70?-.12:0):0;C.head.rotation.x+=(tg-C.head.rotation.x)*Math.min(1,dt*3);C.body.position.y=Math.sin(H.t*1.6)*.006}
+ try{irFxStep(H,dt)}catch(e){}}
+/* ---------- fils automatiques au tableau ---------- */
+const AUTC={LABO:'#b3261e',ADN:'#b3261e',PERQ:'#b3261e',PHOTO:'#b3261e','TÉL':'#2f5c9a',BANQ:'#2f5c9a',CCTV:'#c9971c',CARTE:'#c9971c',FRISE:'#c9971c',DOC:'#6d6258','TÉM':'#6d6258'};
+function autLab(e){const c=e.cat,h=e.time!=null?' '+hm(e.time):'';return {LABO:'empreinte',ADN:'ADN',PERQ:'perquisition',PHOTO:'photo','TÉL':'tél.'+h,BANQ:'paiement'+h,CCTV:'caméra'+h,CARTE:'trajet',FRISE:'horaire'+h,DOC:'témoignage','TÉM':'témoin'}[c]||''}
+function autoLinks(by,sp,pin){let o='',sh='',tx='';const man=st.links||[];(st.found||[]).forEach(id=>{const e=K.Ev[id];if(!e)return;let w=null;try{w=whoOf(id)}catch(_){}if(!w)return;const a='e_'+id,b='s_'+w,A=by[a],Bb=by[b];if(!A||!Bb)return;if(man.some(([x,y])=>(x===a&&y===b)||(x===b&&y===a)))return;
+ const P1=pin(A),P2=pin(Bb),d=sp(P1,P2),c=AUTC[e.cat]||'#6d6258',nw=(ui.fresh||[]).includes(id);sh+=`<path d="${d}" transform="translate(3,6)"/>`;o+=`<path d="${d}" stroke="${c}" pathLength="1" class="afil${nw?' nw':''}"/>`;
+ const mx=(P1[0]+P2[0])/2,my=(P1[1]+P2[1])/2+Math.min(60,Math.hypot(P1[0]-P2[0],P1[1]-P2[1])*.12+8)/2,l=autLab(e);if(l)tx+=`<text x="${mx.toFixed(0)}" y="${my.toFixed(0)}" text-anchor="middle" class="atx${nw?' nw':''}" fill="${c}">${esc(l)}</text>`});
+ return `<g fill="none" stroke="#3b230f" stroke-opacity=".2" stroke-width="2.6">${sh}</g><g fill="none" stroke-width="2.4" stroke-linecap="round" stroke-dasharray="7 5">${o}</g><g font-family="Manrope" font-size="15" font-weight="800" paint-order="stroke" stroke="#fffaf0" stroke-width="5">${tx}</g>`}
 
 function decoHub(T,sc,M,box,pot,obs,W){W=Object.assign({north:-7.8,horX:.6,medX:5.4,east:11.8,cartZ:1,west:-11.6,dossZ:-5,trophy:[-11.4,2.38,4.4]},W||{});let __k=null,__n=sc.children.length;const __G=[];const __fl=()=>{if(__k&&__k!=='chien'&&__k!=='chat'&&hasD(__k)&&sc.children.length>__n)__G.push([__k,sc.children.slice(__n)]);__k=null;__n=sc.children.length};const h=k=>{__fl();__k=k;__n=sc.children.length;return hasD(k)},o={};
  if(h('machine')){const tw=new T.Mesh(new T.BoxGeometry(.6,.2,.45),M('#3b4a44'));tw.position.set(3.1,.95,1);tw.castShadow=true;sc.add(tw);const pp=new T.Mesh(new T.BoxGeometry(.4,.22,.02),M('#f8f1e3'));pp.position.set(3.1,1.12,.85);sc.add(pp)}
@@ -3546,7 +3640,7 @@ function buildHub(){const T=THREE,sc=new T.Scene();
   chair(14.5,-Math.PI/2);chair(17.3,Math.PI/2);
   const rec=box(.4,.12,.28,M('#2a2a2e'),15.6,.89,-2.3);box(.12,.02,.12,M('#c23a34'),15.5,.96,-2.3);box(.42,.03,.3,M('#f3ead8'),16.2,.845,-1.8);
   const lc=new T.Mesh(new T.ConeGeometry(.45,.35,20,1,true),M('#2a2c2e',{side:2}));lc.position.set(15.9,2.6,-2);sc.add(lc);const cord=box(.02,.7,.02,M('#2a2c2e'),15.9,3.1,-2,false);IMM.push(cord);
-  const bl=new T.Mesh(new T.SphereGeometry(.12,12,8),new T.MeshBasicMaterial({color:'#fff4d0'}));bl.position.set(15.9,2.45,-2);sc.add(bl);const pl=new T.PointLight('#fff0cc',1.1,8,2);pl.position.set(15.9,2.3,-2);pl.castShadow=false;sc.add(pl);
+  const bl=new T.Mesh(new T.SphereGeometry(.12,12,8),new T.MeshBasicMaterial({color:'#fff4d0'}));bl.position.set(15.9,2.45,-2);sc.add(bl);const pl=new T.PointLight('#fff0cc',1.1,8,2);pl.position.set(15.9,2.3,-2);pl.castShadow=false;sc.userData.irLamp=pl;sc.add(pl);
   const ce2=new T.Mesh(new T.PlaneGeometry(7.6,7.4),M('#d8d8d2'));ce2.rotation.x=Math.PI/2;ce2.position.set(15.9,3.4,-2);sc.add(ce2);IMM.push(ce2);
   sc.userData.r2obs=[[15.9,-2,1.15,.65],[14.5,-2,.3,.3],[17.3,-2,.3,.3]]}
  const deskM=M('#6e4b32'),deskT=M('#7c5a40');
@@ -3670,7 +3764,7 @@ function openCases(){const L=offers();
 function openDay(){homeOv('Enquête du jour','La même affaire pour tout le monde',vDaily())}
 function openDos(){const ri=rankOf(prof.xp);homeOv('Mon dossier',RANKS[ri][1],`${vIdCard()}<div class="hmlist"><button data-a="wd"><i>👔</i><span><b>Vestiaire</b><small>Tenue, coiffure, couleurs</small></span></button><button data-a="hmed"><i>🏅</i><span><b>Distinctions</b><small>${prof.badges.length}/${BADGES.length} obtenues</small></span></button><button data-a="harch"><i>🗂️</i><span><b>Archives</b><small>${prof.arch.length} affaire${prof.arch.length>1?'s':''} classée${prof.arch.length>1?'s':''}</small></span></button></div>`)}
 function openSet(){ui.hs=1;const m={auto:'Auto (selon l’heure)',matin:'Matin',dore:'Fin de journée'}[prof.mood||'auto'];
- ov(`<div class="sh"><div class="grab"></div><h3>Réglages</h3><div class="hmlist"><button data-a="sndt"><i>${sndOn()?'🔊':'🔇'}</i><span><b>Son</b><small>${sndOn()?'Activé':'Coupé'}</small></span></button><button data-a="mood"><i>🌤️</i><span><b>Lumière du bureau</b><small>${m}</small></span></button><button data-a="devt"><i>🧪</i><span><b>Mode test</b><small>${prof.dev?'Activé · tout est débloqué':'Désactivé'}</small></span></button><button data-a="reset"><i>♻️</i><span><b>Recommencer ma carrière</b><small>Tout effacer et repartir à 500 €</small></span></button></div><p style="text-align:center;font:700 12px 'Courier Prime',monospace;color:#8b7a6c;margin:10px 0 0">Mise à jour n° 80</p><button class="btn g" data-a="x" style="margin-top:8px">Fermer</button></div>`)}
+ ov(`<div class="sh"><div class="grab"></div><h3>Réglages</h3><div class="hmlist"><button data-a="sndt"><i>${sndOn()?'🔊':'🔇'}</i><span><b>Son</b><small>${sndOn()?'Activé':'Coupé'}</small></span></button><button data-a="mood"><i>🌤️</i><span><b>Lumière du bureau</b><small>${m}</small></span></button><button data-a="devt"><i>🧪</i><span><b>Mode test</b><small>${prof.dev?'Activé · tout est débloqué':'Désactivé'}</small></span></button><button data-a="reset"><i>♻️</i><span><b>Recommencer ma carrière</b><small>Tout effacer et repartir à 500 €</small></span></button></div><p style="text-align:center;font:700 12px 'Courier Prime',monospace;color:#8b7a6c;margin:10px 0 0">Mise à jour n° 81</p><button class="btn g" data-a="x" style="margin-top:8px">Fermer</button></div>`)}
 function newCase(){
  if(!ui.nt||ui.nt==='random'||!TYPES[ui.nt])ui.nt=ALLT[0];if(!ui.nd)ui.nd='n';const T=ALLT.map(k=>[k,TYPES[k].lab]);
  ov(`<div class="sh"><div class="grab"></div><h3>Affaire sur mesure</h3><p class="lead" style="margin:-4px 0 10px">Choisissez le type d’affaire et la difficulté.</p><div class="lbl" style="margin-top:0">Type d’affaire</div><div class="hs wrapc">${T.map(([k,l])=>`<button class="chip ${ui.nt===k?'on':''}" data-a="nt" data-v="${k}">${l}</button>`).join('')}</div>
@@ -3686,7 +3780,7 @@ function vAud(){
   <div class="iroom" id="iroom"></div>
   <div class="doc inl"><div class="lh">${EMB}<div class="o">POLICE JUDICIAIRE<br><span>Brigade criminelle de Vallorne</span></div><div class="ref">Procédure n° ${K.no}<br>${nextDay(K.date)}</div></div><h2>Procès-verbal d’audition</h2><div class="sub">${gav?'Personne placée en garde à vue':'Audition libre'} · ${esc(s.name)}</div>
   <p>Devant nous, ${esc(OPJ())}, officier de police judiciaire, comparaît ${esc(s.name)}, ${s.age} ans, ${esc(s.rel)} de ${esc(K.V.name)}, qui, informé${E(s)} de ses droits, déclare :</p>
-  <div class="qa">${a.lines.map(([q,r],i)=>{const c=(a.contra||[]).includes(i)?null:contraOf(s,i,q);return `<div class="q">Question</div><div class="r qq">${esc(q)}</div><div class="q">Réponse</div><div class="r ${c?'lie':''}">${esc(r)}</div>${c?`<button class="contra" data-a="contra" data-v="${i}|${c}">Contradiction ! · ${esc(K.Ev[c].t)}</button>`:''}`}).join('')}</div>
+  <div class="qa">${a.lines.map(([q,r],i)=>{const c=(a.contra||[]).includes(i)?null:contraOf(s,i,q);return `<div class="q">Question</div><div class="r qq">${esc(q)}</div><div class="q">Réponse</div><div class="r ${c?'lie':''}">${esc(voice(s,r,i))}</div>${c?`<button class="contra" data-a="contra" data-v="${i}|${c}">Contradiction ! · ${esc(K.Ev[c].t)}</button>`:''}`}).join('')}</div>
   ${sa&&sa[0]!=='ALIBI BRISÉ'?`<div class="sig"><div><div class="n">${sa[0]==='AVEUX'?'Aveux circonstanciés recueillis':'Personne mise hors de cause'}</div><div class="h">${esc(OPJ())}</div></div><div class="tamp">${STAMP(sa[1]==='r'?'#a83a30':'#8a6a52')}</div></div>`:''}</div>
   ${a.clear?'':a.stage===2?(s.role==='C'?vPostQ(s,a):''):(()=>{const qs=susQ(s).map((q,i)=>(a.qa||[]).includes(i)||!q[2]||!q[0]?'':`<button class="opt" data-a="sq" data-v="${i}"><span class="x"><b>${esc(q[0])}</b></span><span class="pill m">Demander</span></button>`).join('');return `<div class="lbl" style="margin-top:6px">Poser une question</div>${qs||`<p class="lead qnone">Plus de questions pour l’instant. De nouvelles questions apparaissent quand vous trouvez des éléments : téléphone, perquisition, caméras, témoins. Vous pouvez aussi lui opposer une pièce du dossier.</p>`}`})()}
   <button class="btn g" data-a="seize" data-v="${s.id}" style="margin:10px 0 0">${(st.phones||{})[s.id]?'📱 Consulter son téléphone':'📱 Saisir son téléphone'}</button><button class="btn g" data-a="cfgo" data-v="${s.id}" style="margin:10px 0 0">⚖️ Organiser une confrontation</button><button class="btn g" data-a="pqgo" data-v="${s.id}" style="margin:10px 0 0">🏠 ${(st.perq||{})[s.id]?'Reprendre la perquisition':'Perquisitionner son domicile'}</button>
@@ -3697,10 +3791,10 @@ function vAud(){
 }
 function vWit(){const w=K.wits.find(x=>x.id===ui.wit),asked=st.wit[w.id]||[];
  return `<button class="chip" data-a="audb" style="margin-bottom:14px">← Personnes à entendre</button>
- <div class="card ah"><div class="m">${face(w,{warm:true})}</div><div style="flex:1"><div style="font-size:20px;font-weight:800;line-height:1.15">${esc(w.name)}</div><div style="color:var(--mute);font-size:13.5px;margin-top:3px">${esc(w.role)} · témoin</div></div></div>
+ <div class="card ah"><div class="m">${face(w,{warm:true})}</div><div style="flex:1"><div style="font-size:20px;font-weight:800;line-height:1.15">${esc(w.name)}</div><div style="color:var(--mute);font-size:13.5px;margin-top:3px">${esc(w.role)} · témoin · ${persLab(w)}</div></div></div>
  <div class="doc inl"><div class="lh">${EMB}<div class="o">POLICE JUDICIAIRE<br><span>Brigade criminelle de Vallorne</span></div><div class="ref">Procédure n° ${K.no}<br>${nextDay(K.date)}</div></div><h2>Procès-verbal d’audition de témoin</h2><div class="sub">${esc(w.name)}</div>
  <p>Devant nous, ${esc(OPJ())}, comparaît ${esc(w.name)}, ${esc(w.role)}, qui déclare :</p>
- <div class="qa">${asked.length?asked.map(i=>`<div class="q">Question</div><div class="r qq">${esc(w.qs[i][0])}</div><div class="q">Réponse</div><div class="r">${esc(w.qs[i][1])}</div>`).join(''):'<p style="color:#8b7a6c">Aucune question posée pour l’instant.</p>'}</div></div>
+ <div class="qa">${asked.length?asked.map(i=>`<div class="q">Question</div><div class="r qq">${esc(w.qs[i][0])}</div><div class="q">Réponse</div><div class="r">${esc(voice(w,w.qs[i][1],asked.indexOf(i)))}</div>`).join(''):'<p style="color:#8b7a6c">Aucune question posée pour l’instant.</p>'}</div></div>
  ${w.qs.map((q,i)=>asked.includes(i)?'':`<button class="opt" data-a="wq" data-v="${i}"><span class="x"><b>${esc(q[0])}</b></span><span class="pill m">Demander</span></button>`).join('')}`}
 function chef(more){if(!more)snd('ring');
  const C=K.C,aud=Object.keys(st.aud).length,a=st.aud[C.id],c1=K.cams[0],ex=st.ex;
@@ -3749,7 +3843,7 @@ function openAud(id){
  revealCheck();trAuto(id);save();ui.aud=id;ui.tab=ui.irOn?'hub':'aud';closeOv();render(false);
 }
 function present(id,eid){
- tick(30);const s=sOf(id),a=st.aud[id],e=K.Ev[eid];const q=`Nous vous présentons la pièce P${pNo(eid)} : ${e.t}. Qu’avez-vous à déclarer ?`;let r,p=0,msg='';
+ if(ui.irOn)ui.irEv={eid,t:performance.now()+700};tick(30);const s=sOf(id),a=st.aud[id],e=K.Ev[eid];const q=`Nous vous présentons la pièce P${pNo(eid)} : ${e.t}. Qu’avez-vous à déclarer ?`;let r,p=0,msg='';
  if(s.role==='C'&&a.stage<2&&(a.pres||[]).includes(eid)){a.lines.push([q,'Vous me l’avez déjà montrée. Je n’ai rien à ajouter.']);save();ui.aud=id;ui.tab=ui.irOn?'hub':'aud';render(false);scrollTo(0,document.body.scrollHeight);return}
  if(s.role==='C'&&a.stage===1&&PRL(s)[eid]){const L=PRL(s)[eid];a.ass=Math.max(0,a.ass-L[0]);r=L[1];if(a.ass<=20){r+=' '+confC(s,a);msg='Aveux obtenus'}}
  else if(s.role==='C'){
@@ -4036,7 +4130,7 @@ document.addEventListener('click',e=>{
  else if(a==='fpc'){const s=sOf(ui.fpS),tr=ui.fpT;st.fp[tr+s.id]=1;if(tr==='P1'&&s.role==='I3')found('fp_P1');else if(tr==='P2'&&s.role==='C')found('fp_P2');else toast('Exclusion');save();render()}
  else if(a==='ptab'){ui.phTab=v;if(ui.phOpen)openPhone(true);else render()}
  else if(a==='vplay'){ui.vplay=1;if(ui.phOpen)openPhone(true);else render()}
- else if(a==='sq'){tick(20);const s=sOf(ui.aud),A=st.aud[s.id],q=susQ(s)[+v];A.qa=A.qa||[];if(!A.qa.includes(+v)){A.qa.push(+v);A.lines.push([q[0],q[1]]);if(s.role==='C'&&+v>=5)A.ass=Math.max(5,A.ass-8)}save();render();toAns()}
+ else if(a==='sq'){tick(20);const s=sOf(ui.aud),A=st.aud[s.id],q=susQ(s)[+v];A.qa=A.qa||[];if(!A.qa.includes(+v)){A.qa.push(+v);A.lines.push([q[0],q[1]]);if(s.role==='C'&&+v>=5)A.ass=Math.max(5,A.ass-8);toneFx(s,A)}save();render();toAns()}
  else if(a==='seize')seize(v);
  else if(a==='dph'){ui.dr.ph=+v;openDroid(ui.drOpen,true)}
  else if(a==='dapp'){ui.dr.app=v;ui.dr.th=null;ui.dr.ph=null;openDroid(ui.drOpen,true)}
@@ -4060,7 +4154,9 @@ document.addEventListener('click',e=>{
  else if(a==='pqlab'){labStart('pq_'+v);render()}
  else if(a==='whogo'){closeOv();ui.tab='aud';ui.aud=null;ui.wit=null;ui.audSeg=K.wits.some(w=>!(st.wit[w.id]||[]).length)?'wit':'sus';render(false)}
  else if(a==='audseg'){ui.audSeg=v;render(false)}
- else if(a==='irfold'){ui.irFold=!ui.irFold;const p=$('.irp');if(p)p.classList.toggle('fold',ui.irFold);const t=$('.irt');if(t){t.querySelector('span').textContent=ui.irFold?'▴':'▾';t.querySelector('em').textContent=ui.irFold?'Déplier la feuille':'Replier'}snd('paper')}
+ else if(a==='irtone'){ui.irTone=v;snd('paper');document.querySelectorAll('.irtone button').forEach(x=>x.classList.toggle('on',x.dataset.v===v))}
+ else if(a==='ircol'){ui.irBub={who:'col',q:null,r:colHint(),t:performance.now()};ui.irFold=true;ui.irShot=null;snd('paper');render(false)}
+ else if(a==='irfold'){ui.irFold=!ui.irFold;render(false)}
  else if(a==='irexit')irExit();
  else if(a==='dogb')dogAct(v);
  else if(a==='catb')catAct(v);
