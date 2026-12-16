@@ -932,6 +932,32 @@ details.peg>summary.pegt::after{content:'▾';margin-left:auto;opacity:.6}detail
 .afil.nw{stroke-dasharray:1;stroke-dashoffset:1;animation:afil 1.4s ease forwards}
 @keyframes afil{to{stroke-dashoffset:0}}
 .atx.nw{animation:atx 1.6s ease}@keyframes atx{0%,60%{opacity:0}}
+
+.vroom{background:#1b1d20;border-radius:18px;padding:12px;color:#d8e0d8;margin:0 -4px}
+.vhd{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:10px}.vhd b{font-size:17px;color:#fff}.vhd span{font-size:12px;color:#8a948c}
+.vwall{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.vtile{position:relative;min-width:0;padding:0;border:2px solid #2c3034;border-radius:8px;overflow:hidden;background:#000}
+.vtile canvas{width:100%;height:auto;aspect-ratio:16/9;border-radius:0;display:block;filter:grayscale(.5) contrast(1.05)}
+.vtile.on{border-color:#e0b25a}.vtile.mv{box-shadow:0 0 0 2px #b3261e inset}
+.vtc{position:absolute;left:4px;top:3px;font:700 9px 'Courier Prime',monospace;color:#fff;text-shadow:0 1px 2px #000;display:flex;align-items:center;gap:3px}.vtc i{width:6px;height:6px;border-radius:50%;background:#e33}
+.vtile em{position:absolute;right:3px;bottom:3px;font:800 8px Manrope;font-style:normal;background:#b3261e;color:#fff;border-radius:4px;padding:1px 4px;animation:vbl 1s steps(2) infinite}
+@keyframes vbl{50%{opacity:.3}}
+.vscr{position:relative;margin-top:12px;border-radius:10px;overflow:hidden;background:#000;border:3px solid #2c3034}
+.vscr canvas{width:100%;height:auto;aspect-ratio:16/9;border-radius:0;display:block}
+.vscr::after{content:'';position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(0deg,#0000 0 2px,#0002 2px 3px),radial-gradient(ellipse at center,#0000 55%,#0007);mix-blend-mode:multiply}
+.vosd{position:absolute;left:8px;right:8px;top:6px;display:flex;justify-content:space-between;font:700 12px 'Courier Prime',monospace;color:#fff;text-shadow:0 1px 2px #000}.vosd i{display:inline-block;width:8px;height:8px;border-radius:50%;background:#e33;margin-right:4px;animation:vbl 1s steps(2) infinite}
+.vcam2{position:absolute;left:8px;bottom:6px;font:700 11px 'Courier Prime',monospace;color:#fff;text-shadow:0 1px 2px #000;opacity:.85}
+.vff{position:absolute;right:10px;bottom:6px;font:800 14px Manrope;color:#fff;text-shadow:0 1px 3px #000}
+.vtl{margin-top:10px;position:relative}
+.vtm{position:relative;height:14px;margin:0 9px}.vtm i{position:absolute;top:2px;width:4px;height:10px;margin-left:-2px;border-radius:2px;background:#e0b25a}.vtm i.id{background:#6fbf5a}.vtm b{position:absolute;top:-2px;width:2px;height:18px;background:#fff;margin-left:-1px}
+.vrg{width:100%;accent-color:#e0b25a;margin:2px 0}
+.vtt{display:flex;justify-content:space-between;font-size:11px;color:#8a948c}
+.vctl{display:flex;gap:5px;margin-top:8px}.vctl button{flex:1;border:0;border-radius:10px;background:#2c3034;color:#e6ebe6;font:700 13px Manrope;padding:10px 0}.vctl button.on,.vctl .pl{background:#e0b25a;color:#1b1d20}
+.vev{margin-top:10px;background:#262a2e;border-radius:12px;padding:10px 12px}.vev p{margin:0 0 8px;font-size:14px;line-height:1.4}
+.vbt{display:flex;gap:6px;flex-wrap:wrap;align-items:center}.vbt .btn{flex:1;margin:0;min-width:130px;font-size:13px;padding:10px 8px}
+.vnm{font-size:12px;color:#e0b25a;margin:-4px 0 8px}
+.vang{margin-top:8px;font-size:12.5px;color:#aab4ac;display:flex;gap:6px;align-items:center;flex-wrap:wrap}.vang button{border:1px solid #e0b25a;background:none;color:#e0b25a;border-radius:8px;padding:4px 8px;font:700 12px Manrope}
+.vnone{margin:12px 2px 2px;font-size:13.5px;color:#9aa49c;line-height:1.4}
 </style>
 <div id="app"><div class="page"><h1 style="font-size:40px;margin-top:30vh">Brigade criminelle</h1><p style="color:#6b7684">Ouverture du bureau…</p></div></div>
 <div class="ov" id="ov"></div>
@@ -2819,7 +2845,7 @@ function decorAct(a,v){if(a==='dcx'){if(DC&&DC.pk==='h'){hubDecor(false);return}
  else if(a==='dcshow'){if(prof.place&&prof.place[DC.pk])delete prof.place[DC.pk][v];save();if(DC.pk==='o'){OFC.key=null;decorOpen()}else{const pv=DC.prevView;hubDecor(false);HUB.key='!';hubMount();hubDecor(true);DC.prevView=pv}}}
 /* ---------- écran d'ouverture : dossier fermé ---------- */
 try{(()=>{const d=document.createElement('div');d.id='intro';const n=String(4000+((prof.arch||[]).length)).padStart(5,'0');
- d.innerHTML=`<div class="ifold"><div class="iback"><div class="ipaper"><b>PROCÈS-VERBAL</b><i></i><i></i><i style="width:70%"></i><i></i><i style="width:55%"></i></div></div><div class="ifront"><div class="iver">Mise à jour n° 81</div><div class="itab">AFFAIRES EN COURS</div><small>POLICE JUDICIAIRE · VALLORNE</small><h1>Brigade<br>criminelle</h1><div class="istamp">CONFIDENTIEL</div><div class="ilabel">Dossier n° VAL-${n}<br><span>${(RANKS.filter(r=>(prof.xp||0)>=r[0]).pop()||[0,'Inspecteur'])[1]}</span></div><div class="iclip"></div></div></div><div class="ihint">Touchez le dossier pour l’ouvrir</div>`;
+ d.innerHTML=`<div class="ifold"><div class="iback"><div class="ipaper"><b>PROCÈS-VERBAL</b><i></i><i></i><i style="width:70%"></i><i></i><i style="width:55%"></i></div></div><div class="ifront"><div class="iver">Mise à jour n° 82</div><div class="itab">AFFAIRES EN COURS</div><small>POLICE JUDICIAIRE · VALLORNE</small><h1>Brigade<br>criminelle</h1><div class="istamp">CONFIDENTIEL</div><div class="ilabel">Dossier n° VAL-${n}<br><span>${(RANKS.filter(r=>(prof.xp||0)>=r[0]).pop()||[0,'Inspecteur'])[1]}</span></div><div class="iclip"></div></div></div><div class="ihint">Touchez le dossier pour l’ouvrir</div>`;
  document.body.appendChild(d);let done=false;d.addEventListener('click',()=>{if(done)return;done=true;try{snd('pin')}catch(e){}d.classList.add('open');setTimeout(()=>d.classList.add('gone'),1150);setTimeout(()=>d.remove(),1700)})})()}catch(e){}
 
 /* ---------- miniatures des articles ---------- */
@@ -3322,6 +3348,26 @@ function autoLinks(by,sp,pin){let o='',sh='',tx='';const man=st.links||[];(st.fo
  const mx=(P1[0]+P2[0])/2,my=(P1[1]+P2[1])/2+Math.min(60,Math.hypot(P1[0]-P2[0],P1[1]-P2[1])*.12+8)/2,l=autLab(e);if(l)tx+=`<text x="${mx.toFixed(0)}" y="${my.toFixed(0)}" text-anchor="middle" class="atx${nw?' nw':''}" fill="${c}">${esc(l)}</text>`});
  return `<g fill="none" stroke="#3b230f" stroke-opacity=".2" stroke-width="2.6">${sh}</g><g fill="none" stroke-width="2.4" stroke-linecap="round" stroke-dasharray="7 5">${o}</g><g font-family="Manrope" font-size="15" font-weight="800" paint-order="stroke" stroke="#fffaf0" stroke-width="5">${tx}</g>`}
 
+/* ---------- v82 : salle vidéo ---------- */
+function vcRange(){const t0=Math.min(...K.trs),t1=Math.max(...K.trs)+15;return [t0,t1]}
+function vcFrames(cid){return K.frames.filter(f=>f.cam===cid).sort((a,b)=>a.t-b.t)}
+function vcAt(cid,t){const fs=vcFrames(cid).filter(f=>f.t<=t&&t-f.t<3);return fs.length?fs[fs.length-1]:null}
+function vcEv(cid){return vcFrames(cid).filter(f=>!f.empty)}
+function vcInit(){const[t0,t1]=vcRange();if(!ui.cam||!K.cams.find(c=>c.id===ui.cam))ui.cam=K.cams[0].id;if(ui.vt==null||ui.vt<t0||ui.vt>t1){const e=vcEv(ui.cam)[0];ui.vt=e?Math.max(t0,e.t-2):t0}}
+function vcStop(){clearInterval(ui.vpT);ui.vpT=0;ui.vplay=0}
+function vcPlay(sp){if(ui.vplay===sp){vcStop();render();return}vcStop();ui.vplay=sp;const[,t1]=vcRange();ui.vpT=setInterval(()=>{if(ui.tab!=='ter'||ui.terr==='rec'||ui.view!=='case'){vcStop();return}const pf=vcAt(ui.cam,ui.vt);ui.vt+=1;const nf=vcAt(ui.cam,ui.vt);if(ui.vt>=t1){ui.vt=t1;vcStop()}if(nf&&!nf.empty&&nf!==pf&&sp===1){vcStop();snd('pin')}render()},sp===1?420:140);render()}
+function vcJump(d){vcStop();const ev=vcEv(ui.cam);const f=d>0?ev.find(x=>x.t>ui.vt+.5):ev.slice().reverse().find(x=>x.t<ui.vt-.5);if(f){ui.vt=f.t;snd('paper')}else toast(d>0?'Plus aucun passage ensuite':'Aucun passage avant');render()}
+function vCam(){vcInit();const cam=K.cams.find(c=>c.id===ui.cam),[t0,t1]=vcRange(),t=ui.vt,f=vcAt(cam.id,t),ev=vcEv(cam.id),s=f&&!f.empty?st.frames[f.id]:null;
+ const tile=c=>{const ff=vcAt(c.id,t),has=vcEv(c.id).some(x=>Math.abs(x.t-t)<=1),df=ff?ff.id:'ve_'+c.id+'_'+Math.floor(t);return `<button class="vtile ${c.id===ui.cam?'on':''} ${has?'mv':''}" data-a="vcam" data-v="${c.id}"><canvas class="cctv" data-f="${df}"></canvas>${has?'<em>MOUVEMENT</em>':''}</button>`};
+ const other=f&&!f.empty?K.cams.filter(c=>c.id!==cam.id).map(c=>vcEv(c.id).find(x=>Math.abs(x.t-f.t)<=3)).filter(Boolean):[];
+ const marks=ev.map(x=>`<i style="left:${((x.t-t0)/(t1-t0)*100).toFixed(1)}%" class="${st.frames[x.id]&&st.frames[x.id]!=='none'?'id':''}"></i>`).join('');
+ return `<div class="vroom"><div class="vhd"><b>📹 Salle vidéo</b><span>${K.date} · ${K.cams.length} caméras</span></div><div class="vnm">${esc(cam.n)}</div>
+ <div class="vwall" style="grid-template-columns:repeat(${Math.min(4,K.cams.length)},minmax(0,1fr))">${K.cams.map(tile).join('')}</div>
+ <div class="vscr ${f&&!f.empty?'vact':''}"><canvas class="cctv" data-f="${f?f.id:'ve_'+cam.id+'_'+Math.floor(t)}"></canvas>${ui.vplay?`<div class="vff">${ui.vplay===4?'▶▶ ×4':'▶'}</div>`:''}</div>
+ <div class="vtl"><div class="vtm">${marks}<b style="left:${((t-t0)/(t1-t0)*100).toFixed(1)}%"></b></div><input type="range" min="${t0}" max="${t1}" step="1" value="${Math.floor(t)}" data-a="vseek" class="vrg"><div class="vtt"><span>${hm(t0)}</span><span>${ev.length} passage${ev.length>1?'s':''}</span><span>${hm(t1)}</span></div></div>
+ <div class="vctl"><button data-a="vjump" data-v="-1" aria-label="Passage précédent">⏮</button><button data-a="vstep" data-v="-1" aria-label="Minute précédente">−1 min</button><button class="pl ${ui.vplay===1?'on':''}" data-a="vplay" data-v="1">${ui.vplay===1?'❚❚':'▶'}</button><button class="${ui.vplay===4?'on':''}" data-a="vplay" data-v="4">▶▶</button><button data-a="vstep" data-v="1" aria-label="Minute suivante">+1 min</button><button data-a="vjump" data-v="1" aria-label="Passage suivant">⏭</button></div>
+ ${f&&!f.empty?`<div class="vev"><p><b>${hm(f.t)}</b> — ${esc(f.d)}</p><div class="vbt"><button class="btn g" data-a="clip" data-v="${f.id}">🔍 Améliorer l’image</button>${s?`<span class="pill ${s==='none'?'m':'b'}">${s==='none'?'Classée sans lien':'📸 Capturée · '+esc(sOf(s).name)}</span>`:`<button class="btn" data-a="ident" data-v="${f.id}">📸 Capturer et identifier</button>`}</div>${other.length?`<div class="vang">Autre angle : ${other.map(o=>`<button data-a="vang" data-v="${o.id}">${K.cams.find(c=>c.id===o.cam).code} · ${hm(o.t)}</button>`).join('')}</div>`:''}</div>`:`<p class="vnone">${ui.vplay?'Lecture en cours…':'Aucun mouvement à cette heure sur cette caméra. Lancez la lecture ou sautez au passage suivant ⏭'}</p>`}</div>`}
+
 function decoHub(T,sc,M,box,pot,obs,W){W=Object.assign({north:-7.8,horX:.6,medX:5.4,east:11.8,cartZ:1,west:-11.6,dossZ:-5,trophy:[-11.4,2.38,4.4]},W||{});let __k=null,__n=sc.children.length;const __G=[];const __fl=()=>{if(__k&&__k!=='chien'&&__k!=='chat'&&hasD(__k)&&sc.children.length>__n)__G.push([__k,sc.children.slice(__n)]);__k=null;__n=sc.children.length};const h=k=>{__fl();__k=k;__n=sc.children.length;return hasD(k)},o={};
  if(h('machine')){const tw=new T.Mesh(new T.BoxGeometry(.6,.2,.45),M('#3b4a44'));tw.position.set(3.1,.95,1);tw.castShadow=true;sc.add(tw);const pp=new T.Mesh(new T.BoxGeometry(.4,.22,.02),M('#f8f1e3'));pp.position.set(3.1,1.12,.85);sc.add(pp)}
  if(h('tel')){const t=new T.Mesh(new T.CylinderGeometry(.16,.2,.12,16),M('#1f1b18'));t.position.set(3.85,.92,.75);sc.add(t);const hs=new T.Mesh(new T.BoxGeometry(.38,.06,.08),M('#1f1b18'));hs.position.set(3.85,1.0,.75);sc.add(hs)}
@@ -3733,6 +3779,7 @@ function render(keep=true){
 function drawCanvases(root){requestAnimationFrame(()=>root.querySelectorAll('canvas[data-f]').forEach(cv=>{
  const f=cv.dataset.f;
  if(f.startsWith('sx_')){const s=f.slice(3),W=cv.clientWidth||200,H=cv.clientHeight||150,d=Math.min(2,devicePixelRatio||1);cv.width=W*d;cv.height=H*d;const x=cv.getContext('2d');x.setTransform(d,0,0,d,0,0);const pv=EX;EX={s};drawObj(x,W,H,objClass(s),0,R(K.seed+({S1:11,S2:22,S4:44,S5:55,S6:66,S8:88,S9:99,S10:110,S11:121,S12:132}[s])));EX=pv;return}
+ if(f.startsWith('ve_')){const p=f.split('_'),c=K.cams.find(z=>z.id===p[1]);if(c)drawCam(cv,{seed:K.seed+hash(c.id),t:+p[2],p:false},{code:c.code,k:c.k},K.date);return}
  if(f==='tcam'){drawCam(cv,{seed:K.seed,t:K.T0,p:false},{code:K.cams[0].code,k:K.cams[0].k},K.date);return}
  const fr=K.frames.find(z=>z.id===f);if(fr){const cm=K.cams.find(c=>c.id===fr.cam);if(!cctv3(cv,fr,cm,K.date))drawCam(cv,fr,cm,K.date)}}))}
 function pinch(el){let d0=0,z0=1,c0=null;
@@ -3764,7 +3811,7 @@ function openCases(){const L=offers();
 function openDay(){homeOv('Enquête du jour','La même affaire pour tout le monde',vDaily())}
 function openDos(){const ri=rankOf(prof.xp);homeOv('Mon dossier',RANKS[ri][1],`${vIdCard()}<div class="hmlist"><button data-a="wd"><i>👔</i><span><b>Vestiaire</b><small>Tenue, coiffure, couleurs</small></span></button><button data-a="hmed"><i>🏅</i><span><b>Distinctions</b><small>${prof.badges.length}/${BADGES.length} obtenues</small></span></button><button data-a="harch"><i>🗂️</i><span><b>Archives</b><small>${prof.arch.length} affaire${prof.arch.length>1?'s':''} classée${prof.arch.length>1?'s':''}</small></span></button></div>`)}
 function openSet(){ui.hs=1;const m={auto:'Auto (selon l’heure)',matin:'Matin',dore:'Fin de journée'}[prof.mood||'auto'];
- ov(`<div class="sh"><div class="grab"></div><h3>Réglages</h3><div class="hmlist"><button data-a="sndt"><i>${sndOn()?'🔊':'🔇'}</i><span><b>Son</b><small>${sndOn()?'Activé':'Coupé'}</small></span></button><button data-a="mood"><i>🌤️</i><span><b>Lumière du bureau</b><small>${m}</small></span></button><button data-a="devt"><i>🧪</i><span><b>Mode test</b><small>${prof.dev?'Activé · tout est débloqué':'Désactivé'}</small></span></button><button data-a="reset"><i>♻️</i><span><b>Recommencer ma carrière</b><small>Tout effacer et repartir à 500 €</small></span></button></div><p style="text-align:center;font:700 12px 'Courier Prime',monospace;color:#8b7a6c;margin:10px 0 0">Mise à jour n° 81</p><button class="btn g" data-a="x" style="margin-top:8px">Fermer</button></div>`)}
+ ov(`<div class="sh"><div class="grab"></div><h3>Réglages</h3><div class="hmlist"><button data-a="sndt"><i>${sndOn()?'🔊':'🔇'}</i><span><b>Son</b><small>${sndOn()?'Activé':'Coupé'}</small></span></button><button data-a="mood"><i>🌤️</i><span><b>Lumière du bureau</b><small>${m}</small></span></button><button data-a="devt"><i>🧪</i><span><b>Mode test</b><small>${prof.dev?'Activé · tout est débloqué':'Désactivé'}</small></span></button><button data-a="reset"><i>♻️</i><span><b>Recommencer ma carrière</b><small>Tout effacer et repartir à 500 €</small></span></button></div><p style="text-align:center;font:700 12px 'Courier Prime',monospace;color:#8b7a6c;margin:10px 0 0">Mise à jour n° 82</p><button class="btn g" data-a="x" style="margin-top:8px">Fermer</button></div>`)}
 function newCase(){
  if(!ui.nt||ui.nt==='random'||!TYPES[ui.nt])ui.nt=ALLT[0];if(!ui.nd)ui.nd='n';const T=ALLT.map(k=>[k,TYPES[k].lab]);
  ov(`<div class="sh"><div class="grab"></div><h3>Affaire sur mesure</h3><p class="lead" style="margin:-4px 0 10px">Choisissez le type d’affaire et la difficulté.</p><div class="lbl" style="margin-top:0">Type d’affaire</div><div class="hs wrapc">${T.map(([k,l])=>`<button class="chip ${ui.nt===k?'on':''}" data-a="nt" data-v="${k}">${l}</button>`).join('')}</div>
@@ -3868,7 +3915,7 @@ function present(id,eid){
 const CATC={PERQ:'#efe1d0',PHOTO:'#ebe0d5',DOC:'#efe5da','TÉM':'#efe5da',BANQ:'#f3e6cf',CCTV:'#ebe0d5',CARTE:'#ebe0d5',LABO:'#e9dfd8',ADN:'#e9dfd8','TÉL':'#e6e2d6',FRISE:'#f3ddd4'};
 
 /* ---------- terrain ---------- */
-function vTer(){return `<div class="seg"><button class="${ui.terr==='cam'?'on':''}" data-a="terr" data-v="cam">Caméras</button><button class="${ui.terr==='rec'?'on':''}" data-a="terr" data-v="rec">Trajet</button></div>`+(ui.terr==='rec'?vRec():vCam())}
+function vTer(){if(ui.terr!=='rec')return vCam();return `<div class="seg"><button class="${ui.terr==='cam'?'on':''}" data-a="terr" data-v="cam">Caméras</button><button class="${ui.terr==='rec'?'on':''}" data-a="terr" data-v="rec">Trajet</button></div>`+(ui.terr==='rec'?vRec():vCam())}
 function mapSVG(mini){
  const rr=R(K.seed+5),ry=150+rr()*150,sel=mini?[]:ui.sel;
  let s=`<svg class="map" viewBox="0 0 700 450" ${mini?'style="border-radius:0;box-shadow:none;height:100%;width:100%" preserveAspectRatio="xMidYMid slice"':''} role="img" aria-label="Plan de la ville"><rect width="700" height="450" fill="#f1efe8"/>`;
@@ -3888,16 +3935,6 @@ function vMap(){
 function mapSel(k){let s=ui.sel.filter(x=>x!==k);if(s.length===ui.sel.length)s=ui.sel.length>=2?[k]:[...ui.sel,k];ui.sel=s;
  if(s.length===2&&s.includes(K.sk)){const o=s.find(x=>x!==K.sk);if([K.ac,K.a1,K.a2,K.a3].includes(o))found('trajet_'+o)}
  save();render()}
-function vCam(){
- const cam=K.cams.find(c=>c.id===ui.cam),fr=K.frames.filter(f=>f.cam===cam.id);
- if(!ui.tr)ui.tr=cam.id+K.trs[0];const t0=+ui.tr.slice(2);
- const fs=fr.filter(f=>f.t>=t0&&f.t<t0+15).sort((a,b)=>a.t-b.t);
- const mark=t=>st.diff==='f'&&fr.some(f=>f.t>=t&&f.t<t+15&&f.who&&f.who!=='none');
- return `<div class="hs">${K.cams.map(c=>`<button class="camc ${c.id===ui.cam?'on':''}" data-a="cam" data-v="${c.id}"><b>${c.code}</b><span>${esc(c.n)}</span></button>`).join('')}</div>
- <div class="lbl" style="margin-top:12px">Tranche horaire</div><div class="hs">${K.trs.map(t=>`<button class="chip trc ${ui.tr===cam.id+t?'on':''}" data-a="tr" data-v="${cam.id+t}">${hm(t)}${mark(t)?'<i></i>':''}</button>`).join('')}</div>
- <div style="margin-top:8px">${fs.map(f=>{const s=st.frames[f.id];return `<div class="frame"><div class="ccw" ${f.empty?'':`data-a="clip" data-v="${f.id}"`}><canvas class="cctv" data-f="${f.id}"></canvas></div><p class="cap2"><b>${hm(f.t)}</b> — ${esc(f.d)}</p>${f.empty?'':s?`<span class="pill ${s==='none'?'m':'b'}">${s==='none'?'Classée sans lien':'Identifié'+E(sOf(s))+' : '+esc(sOf(s).name)}</span>`:`<button class="btn g" data-a="ident" data-v="${f.id}">Identifier la personne</button>`}</div>`}).join('')}</div>
- <div class="row2" style="margin-top:6px"><button class="btn g" data-a="trn" data-v="-1">← Plus tôt</button><button class="btn g" data-a="trn" data-v="1">Plus tard →</button></div>`;
-}
 function ident(fid){const f=K.frames.find(x=>x.id===fid);
  sheet('Identification',[...suspOpts().map(o=>({...o,s:o.s+' · '+sOf(o.v).tr})),{v:'none',l:'Personne sans lien avec l’affaire',s:'Classer l’image sans suite'}],v=>{
   if(v===f.who){st.frames[fid]=v;if(v!=='none'){prof.st.ids++;found('f_'+fid)}else toast('Image classée sans lien')}else pen(30,'identification erronée');
@@ -4116,6 +4153,11 @@ document.addEventListener('click',e=>{
  else if(a==='tr'){ui.tr=v;render()}
  else if(a==='trn'){const i=K.trs.indexOf(+ui.tr.slice(2))+(+v);if(i>=0&&i<K.trs.length){ui.tr=ui.cam+K.trs[i];render(false)}}
  else if(a==='ident')ident(v);
+ else if(a==='vcam'){ui.cam=v;snd('paper');render()}
+ else if(a==='vplay')vcPlay(+v);
+ else if(a==='vjump')vcJump(+v);
+ else if(a==='vstep'){vcStop();ui.vt=Math.max(vcRange()[0],Math.min(vcRange()[1],Math.floor(ui.vt)+(+v)));render()}
+ else if(a==='vang'){const f=K.frames.find(x=>x.id===v);if(f){vcStop();ui.cam=f.cam;ui.vt=f.t;snd('paper');render()}}
  else if(a==='clip')openClip(v);
  else if(['clipp','clipz','clipm','clipx'].includes(a))clipAct(a);
  else if(a==='lab'){ui.lab=v;render()}
@@ -4187,6 +4229,7 @@ document.addEventListener('click',e=>{
  else if(a==='twv')twShow();
  else if(a==='submit')submit();
 });
+document.addEventListener('input',e=>{const t=e.target;if(t&&t.dataset&&t.dataset.a==='vseek'){vcStop();ui.vt=+t.value;clearTimeout(ui.vsT);ui.vsT=setTimeout(()=>render(),60)}});
 let rt,lw=innerWidth;addEventListener('resize',()=>{if(innerWidth===lw)return;lw=innerWidth;clearTimeout(rt);rt=setTimeout(()=>render(),250)});
 const cur=LS.get('bc_cur');
 if(cur&&!cur.done&&TYPES[cur.type]){cur.diff=cur.diff||'n';cur.links=cur.links||[];cur.pos=cur.pos||{};cur.ex=cur.ex||{};cur.wit=cur.wit||{};if(cur.found.includes('banqC')||cur.found.includes('banqI2'))cur.seenX=cur.seenX||null;cur.hint=cur.hint||{};st=cur;K=gen(cur.seed,cur.type,cur.diff);augment();camExt();witExtra();assignPhotos();if(st.ex.p4&&!K.extra.includes('S4'))K.extra.unshift('S4')}
