@@ -994,6 +994,16 @@ details.peg>summary.pegt::after{content:'▾';margin-left:auto;opacity:.6}detail
 .ich.hot{background:#f4dcd6;color:#7a2c1e;font-weight:800}.ich.alt{background:#2c241e;color:#e0b25a;border:1px dashed #e0b25a}
 .ichn{color:#cdbfa8;font-size:13.5px;margin:8px 4px;line-height:1.4}
 .ift{display:flex;gap:5px;margin-top:6px}.ift button{border:0;border-radius:10px;padding:7px 9px;background:#2c241e;color:#e8dcc8;font:700 12.5px Manrope}.ift .ex{margin-left:auto;background:#7a2c1e;color:#fff}
+
+.lbw{position:relative;height:250px;border-radius:14px;overflow:hidden;margin:4px 0 4px;background:#1b2024}.lbw canvas{display:block;width:100%;height:100%;touch-action:none}
+.lbh{font-size:12px;color:var(--mute);margin:0 0 8px;text-align:center}
+.labseg{margin-bottom:10px}
+.mscope{width:220px;height:220px;margin:10px auto;border-radius:50%;overflow:hidden;border:10px solid #2a2a2a;box-shadow:inset 0 0 30px #0008,0 4px 12px #0004}.mscope svg{width:100%;height:100%;transition:filter .1s}
+.papz{min-height:54px;background:#f6efe0;border-radius:12px;padding:10px;display:flex;flex-wrap:wrap;gap:4px;margin:6px 0 10px;align-items:center}.papz em{color:#a8957a}
+.papp{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px}
+.pz{background:#fdfaf2;border:1px solid #d8c8a8;padding:8px 10px;font:700 14px 'Courier Prime',monospace;color:#2e2218;box-shadow:0 2px 4px #0002;clip-path:polygon(0 4%,8% 0,22% 6%,40% 0,60% 5%,80% 0,100% 6%,97% 50%,100% 96%,80% 100%,60% 94%,40% 100%,20% 95%,0 100%,3% 50%)}
+.pz.on{background:#fff;box-shadow:none}
+.chrg{width:100%;background:#f7f9fa;border-radius:10px;margin:6px 0}
 </style>
 <div id="app"><div class="page"><h1 style="font-size:40px;margin-top:30vh">Brigade criminelle</h1><p style="color:#6b7684">Ouverture du bureau…</p></div></div>
 <div class="ov" id="ov"></div>
@@ -2882,7 +2892,7 @@ function decorAct(a,v){if(a==='dcx'){if(DC&&DC.pk==='h'){hubDecor(false);return}
  else if(a==='dcshow'){if(prof.place&&prof.place[DC.pk])delete prof.place[DC.pk][v];save();if(DC.pk==='o'){OFC.key=null;decorOpen()}else{const pv=DC.prevView;hubDecor(false);HUB.key='!';hubMount();hubDecor(true);DC.prevView=pv}}}
 /* ---------- écran d'ouverture : dossier fermé ---------- */
 try{(()=>{const d=document.createElement('div');d.id='intro';const n=String(4000+((prof.arch||[]).length)).padStart(5,'0');
- d.innerHTML=`<div class="ifold"><div class="iback"><div class="ipaper"><b>PROCÈS-VERBAL</b><i></i><i></i><i style="width:70%"></i><i></i><i style="width:55%"></i></div></div><div class="ifront"><div class="iver">Mise à jour n° 88</div><div class="itab">AFFAIRES EN COURS</div><small>POLICE JUDICIAIRE · VALLORNE</small><h1>Brigade<br>criminelle</h1><div class="istamp">CONFIDENTIEL</div><div class="ilabel">Dossier n° VAL-${n}<br><span>${(RANKS.filter(r=>(prof.xp||0)>=r[0]).pop()||[0,'Inspecteur'])[1]}</span></div><div class="iclip"></div></div></div><div class="ihint">Touchez le dossier pour l’ouvrir</div>`;
+ d.innerHTML=`<div class="ifold"><div class="iback"><div class="ipaper"><b>PROCÈS-VERBAL</b><i></i><i></i><i style="width:70%"></i><i></i><i style="width:55%"></i></div></div><div class="ifront"><div class="iver">Mise à jour n° 89</div><div class="itab">AFFAIRES EN COURS</div><small>POLICE JUDICIAIRE · VALLORNE</small><h1>Brigade<br>criminelle</h1><div class="istamp">CONFIDENTIEL</div><div class="ilabel">Dossier n° VAL-${n}<br><span>${(RANKS.filter(r=>(prof.xp||0)>=r[0]).pop()||[0,'Inspecteur'])[1]}</span></div><div class="iclip"></div></div></div><div class="ihint">Touchez le dossier pour l’ouvrir</div>`;
  document.body.appendChild(d);let done=false;d.addEventListener('click',()=>{if(done)return;done=true;try{snd('pin')}catch(e){}d.classList.add('open');setTimeout(()=>d.classList.add('gone'),1150);setTimeout(()=>d.remove(),1700)})})()}catch(e){}
 
 /* ---------- miniatures des articles ---------- */
@@ -3420,7 +3430,7 @@ function wVary(){const r=R(K.seed+31337),C=K.C,T=K.T;
    [`Connaissez-vous le code de son téléphone ?`,pick(rp,[`Oui… c’est ${K.pin}. ${Il} mettait le même code partout, je lui disais toujours que c’était imprudent.`,`${K.pin}. ${Il} me l’avait donné au cas où il lui arriverait quelque chose…`])],
    [pick(rp,[`${Il} avait des ennemis ?`,`Quelqu’un lui en voulait ?`]),`${Il} ne se confiait pas beaucoup. Je sais que ça se passait mal avec ${two[0].name}, et ${G(V,'il','elle')} m’avait parlé d’une histoire d’argent avec ${two[1].name}. Mais de là à…`],
    [pick(rp,[`${Il} avait changé, ces derniers temps ?`,`Vous avez remarqué quelque chose d’inhabituel ?`]),pick(rp,[`${Il} sursautait quand son téléphone sonnait. ${Il} recevait des appels et sortait pour répondre.`,`${Il} avait changé ses horaires, ${il} rentrait tard. ${Il} m’a dit « je règle un problème », sans plus.`])]];
-  K.pro={name:nm,rel:o[0]};K.wits.push(w)}}
+  K.pro={name:nm,rel:o[0]};K.wits.push(w)}labEv()}
 function pinProche(){return K.pro||{name:'un proche',rel:'proche'}}
 function pinCard(){if(noVic())return '';const pn=st.pin,p=pinProche();
  return pn.code?`<div class="card pcall"><b>📞 Code donné par ${esc(p.name)} (${esc(p.rel)})</b><p>« ${K.pin} »</p></div>`:`<div class="card pcall"><b>Code inconnu</b><p style="font-size:14px">Un proche de la victime le connaît peut-être : faites entrer <b>${esc(p.name)}</b> (${esc(p.rel)} ${deV()}) en salle d’interrogatoire.</p></div>`}
@@ -3664,6 +3674,57 @@ function irDock(){const w=irWho();if(!w)return '';const t=ui.irTab||'q',ch=(a,v,
    if(t==='t')body=wq.filter(x=>x.th==='tem').map(x=>ch('irwq',x.k,x.q)).join('')||'<p class="ichn">Entendez d’abord les témoins : leurs déclarations débloquent des questions.</p>'}}
  return `<div class="idock">${ui.aud?irTone():''}${tabs}<div class="icl">${body}</div><div class="ift"><button data-a="irfold">📄 PV</button><button data-a="ircol">🪟 Collègue</button>${ui.aud?`<button data-a="seize" data-v="${ui.aud}">📱</button><button data-a="pqgo" data-v="${ui.aud}">🏠</button>`:''}<button class="ex" data-a="irexit">🚪 Faire sortir</button></div></div>`}
 function irWq(k){const s=sOf(ui.aud),A=st.aud[s.id],x=wQs(s).find(z=>z.k===k);if(!x)return;A.wq=A.wq||[];A.wq.push(k);A.lines.push([x.q,x.r]);tick(10);toneFx(s,A);save();render(false)}
+
+/* ---------- v89 : labo varié + salle de labo 3D ---------- */
+const FIBC={noire:'#26262a',grise:'#7d8288',bleu:'#2f4a7a',rouge:'#8a2a24',verte:'#3a5a3a',beige:'#c8b48a'};
+function labAn(){const L=['fib'];if(K.diff!=='f')L.push('pap');if(K.type==='empoisonnement')L.push('tox');if(K.type==='incendie')L.push('acc');return L}
+function labEv(){const C=K.C,T=K.T,r=R(K.seed+8181),cols=shuf(r,Object.keys(FIBC)),fc=cols[0],X=K.I1;
+ K.fib={c:fc,smp:Object.fromEntries(K.order.map((id,i)=>{const s=sOf(id);return [id,(s.role==='C'||id===X.id)?fc:cols[1+((i+1)%(cols.length-1))]]}))};
+ K.Ev.fibre={id:'fibre',cat:'LABO',t:`Fibres textiles ${fc}s`,x:`Fibres synthétiques ${fc}s relevées sur ${K.met.it}. Au microscope, elles sont compatibles avec les vêtements de ${C.name} et de ${X.name} : à départager avec d’autres éléments.`,lane:'scene'};
+ const msg=`RDV ${hm(T-10)} · ${K.S.sh} · rappeler le 06 •• •• ${C.phone.slice(-5)}`;K.pap={msg,parts:msg.match(/.{1,9}(\s|$)|.{1,9}/g).map(x=>x.trim()).filter(Boolean)};
+ K.Ev.papier={id:'papier',cat:'LABO',t:'Note déchirée reconstituée',x:`Fragments de papier retrouvés dans la corbeille ${K.S.loc}, reconstitués au labo : « ${msg} ».`,lane:'scene'};
+ const lib=K.type==='incendie'?[['Essence sans plomb 95',4.2],['White-spirit',6.8],['Alcool à brûler',2.1],['Gazole',8.9]]:[['Digoxine',3.4],['Cyanure',1.8],['Arsenic',5.6],['Barbituriques',7.3]];const tgt=K.type==='incendie'?0:pick(r,[0,1,2,3]);
+ K.chr={lib,tgt,rt:lib[tgt][1]};
+ if(K.type==='empoisonnement')K.Ev.toxi={id:'toxi',cat:'LABO',t:`Toxicologie — ${lib[tgt][0]}`,x:`L’analyse par chromatographie du sang de la victime révèle une dose mortelle de ${lib[tgt][0].toLowerCase()}, ingérée environ une heure avant le décès.`,lane:'scene'};
+ if(K.type==='incendie')K.Ev.accel={id:'accel',cat:'LABO',t:'Accélérant — essence sans plomb 95',x:`Les prélèvements de débris révèlent des résidus d’essence sans plomb 95 : l’incendie a été allumé volontairement.`,lane:'scene'}}
+function anSt(k){st.an=st.an||{};return st.an[k]=st.an[k]||{}}
+function vFib(){const A=anSt('fib'),f=K.fib,tg=37+(K.seed%40),v=A.v==null?5:A.v,d=Math.abs(v-tg),blur=Math.min(14,d/3),ok=d<6||A.foc;if(d<6&&!A.foc){A.foc=1;save()}
+ const fib=[...Array(9)].map((_,i)=>`<path d="M${20+i*17} ${30+(i*37)%90}c${30+i*3} ${-20+i*5},${50-i*2} ${40-i*3},${110-i*4} ${20+i*4}" stroke="${FIBC[f.c]}" stroke-width="${2+i%3}" fill="none" stroke-linecap="round"/>`).join('');
+ if(has('fibre'))return verd(1,'Verdict · fibres',`Compatibles avec ${esc(K.C.name.split(' ')[0])}… et ${esc(K.I1.name.split(' ')[0])}`)+`<p class="lead">${esc(K.Ev.fibre.x)}</p>`;
+ return `<div class="card"><div class="k2">MICROSCOPE · FIBRES PRÉLEVÉES SUR LE SCELLÉ N° 2</div><div class="mscope"><svg viewBox="0 0 200 160" style="filter:blur(${ok?0:blur.toFixed(1)}px)"><rect width="200" height="160" fill="#efe9da"/>${fib}</svg></div>
+ <label class="lbl">Mise au point ${ok?'· <b style="color:#3f8f3a">nette ✓</b>':''}</label><input type="range" min="0" max="100" value="${v}" data-a="fibfoc" class="vrg"></div>
+ ${ok?`<div class="card"><div class="k2">COMPARER AUX VÊTEMENTS SAISIS · touchez ceux qui correspondent</div>${K.order.map(id=>{const s=sOf(id),on=(A.pick||[]).includes(id);return `<button class="opt ${on?'on':''}" data-a="fibp" data-v="${id}"><span class="oi" style="background:${FIBC[f.smp[id]]};border-radius:10px"></span><span class="x"><b>${esc(s.name)}</b><small>Fibre ${f.smp[id]}</small></span>${on?'<span class="pill b">Compatible</span>':''}</button>`}).join('')}<button class="btn" data-a="fibok" style="margin-top:8px">Conclure l’analyse</button></div>`:'<p class="lead">Faites glisser le curseur jusqu’à ce que les fibres soient nettes.</p>'}`}
+function fibOk(){const A=anSt('fib'),f=K.fib,good=K.order.filter(id=>f.smp[id]===f.c),p=A.pick||[];if(good.length===p.length&&good.every(x=>p.includes(x))){found('fibre','Analyse des fibres versée au dossier');snd('ok')}else{snd('bad');toast('Pas tout à fait : sélectionnez tous les vêtements de la même couleur que la fibre, et seulement ceux-là')}save();render()}
+function vPap(){const A=anSt('pap'),P=K.pap,ord=A.ord||[],sh=shuf(R(K.seed+33),P.parts.map((_,i)=>i));
+ if(has('papier'))return verd(1,'Note reconstituée',`« ${esc(P.msg)} »`);
+ return `<div class="card"><div class="k2">PAPIER DÉCHIRÉ · FRAGMENTS DE LA CORBEILLE</div><p class="lead">Touchez les morceaux dans le bon ordre pour reconstituer la note.</p><div class="papz">${ord.map(i=>`<span class="pz on">${esc(P.parts[i])}</span>`).join('')||'<em>…</em>'}</div>
+ <div class="papp">${sh.filter(i=>!ord.includes(i)).map(i=>`<button class="pz" data-a="papp" data-v="${i}" style="transform:rotate(${((i*37)%14)-7}deg)">${esc(P.parts[i])}</button>`).join('')}</div>${ord.length?'<button class="btn g" data-a="pap0">Recommencer</button>':''}</div>`}
+function papPick(i){const A=anSt('pap');A.ord=A.ord||[];A.ord.push(+i);const P=K.pap;if(A.ord.length===P.parts.length){if(A.ord.every((x,j)=>x===j)){found('papier','Note reconstituée et versée au dossier');snd('ok')}else{snd('bad');toast('Le texte ne veut rien dire : recommencez');A.ord=[]}}else snd('paper');save();render()}
+function vChro(k){const A=anSt(k),C=K.chr,v=A.v==null?50:A.v,t=(v/100*10).toFixed(1),ev=k==='tox'?'toxi':'accel';
+ if(has(ev))return verd(1,k==='tox'?'Toxicologie':'Accélérant',esc(K.Ev[ev].t.split('— ')[1]))+`<p class="lead">${esc(K.Ev[ev].x)}</p>`;
+ const pk=[[C.rt,1],[1.2,.25],[6.1,.18],[9.1,.12]],pts=[...Array(101)].map((_,i)=>{const x=i/10;let y=0;pk.forEach(([c,h])=>y+=h*Math.exp(-((x-c)**2)/.05));return `${i*3},${120-y*100}`}).join(' ');
+ return `<div class="card"><div class="k2">CHROMATOGRAPHIE · ${k==='tox'?'SANG DE LA VICTIME':'DÉBRIS DE L’INCENDIE'}</div><svg viewBox="0 0 300 130" class="chrg"><polyline points="${pts}" fill="none" stroke="#2f5c9a" stroke-width="2"/><line x1="${v*3}" x2="${v*3}" y1="0" y2="125" stroke="#b3261e" stroke-dasharray="4 3"/></svg>
+ <input type="range" min="0" max="100" value="${v}" data-a="chrv" data-k="${k}" class="vrg"><p class="lead">Curseur : <b>${t} min</b>. Placez-le sur le plus grand pic, puis choisissez la substance au même temps de rétention.</p>
+ ${C.lib.map(([n,rt],i)=>`<button class="opt" data-a="chrk" data-v="${k}|${i}"><span class="x"><b>${n}</b><small>Temps de rétention ${rt.toFixed(1)} min</small></span></button>`).join('')}</div>`}
+function chrPick(k,i){const A=anSt(k),C=K.chr,cur=(A.v==null?50:A.v)/10;if(Math.abs(cur-C.rt)>.35){snd('bad');toast('Placez d’abord le curseur sur le plus grand pic');return}if(+i!==C.tgt){snd('bad');toast('Ce n’est pas le bon temps de rétention');return}found(k==='tox'?'toxi':'accel','Analyse versée au dossier');snd('ok');save();render()}
+/* salle de labo 3D */
+let LB3=null;
+function lb3Mount(){if(typeof window==='undefined'||!document.getElementById)return;const w=document.getElementById('lbw');if(!w||!loadThree())return;const T=THREE,key=K.seed+'|'+labAn().join();
+ if(LB3&&LB3.key!==key){cancelAnimationFrame(LB3.raf);LB3.r.dispose();LB3=null}
+ if(!LB3){const r=new T.WebGLRenderer({antialias:true});r.setPixelRatio(Math.min(devicePixelRatio,2));r.shadowMap.enabled=true;r.outputEncoding=T.sRGBEncoding;const sc=new T.Scene();sc.background=new T.Color('#1b2024');sc.add(new T.HemisphereLight('#f2f6ff','#2a3038',.85));const d=new T.DirectionalLight('#fff',.6);d.position.set(2,6,4);d.castShadow=true;sc.add(d);
+  sc3Box(sc,9,.1,5,'#c9ced2',0,-.05,0,{ns:1});sc3Box(sc,9,3,.12,'#e4e8ea',0,1.5,-2.5);sc3Box(sc,.12,3,5,'#e4e8ea',-4.5,1.5,0);
+  const hit=[],st3={},stn=(id,x,z,build,lab)=>{const g=new T.Group();sc3Box(sc,1.5,.08,.8,'#f2f4f5',0,.9,0,{p:g});sc3Box(sc,1.4,.86,.7,'#8a96a0',0,.43,0,{p:g});build(g);g.position.set(x,0,z);sc.add(g);g.traverse(o=>{o.userData.st=id;if(o.isMesh)hit.push(o)});const sp=new T.Sprite(new T.SpriteMaterial({map:sc3Tex((c,W,H)=>{c.fillStyle='#fffaf0';c.beginPath();c.roundRect?c.roundRect(4,8,W-8,H-16,18):c.rect(4,8,W-8,H-16);c.fill();c.fillStyle='#2e2218';c.font='bold 30px sans-serif';c.textAlign='center';c.fillText(lab,W/2,H*.62)},320,80),transparent:true,depthTest:false}));sp.scale.set(2.2,.55,1);sp.position.set(x,2.2,z);sc.add(sp);st3[id]={g,sp}};
+  stn('fp',-3.2,-1.7,g=>{sc3Box(sc,.5,.04,.4,'#3a3a3e',0,.94,0,{p:g});sc3Box(sc,.12,.25,.12,'#c9a86a',.4,1.05,0,{p:g})},'Empreintes');
+  stn('dna',-1.2,-1.7,g=>{sc3Box(sc,.7,.45,.5,'#e8ecef',0,1.16,0,{p:g});sc3Box(sc,.4,.12,.02,'#2f5c9a',0,1.2,.26,{p:g,em:'#4a7ab0',ei:.6})},'ADN');
+  stn('pin',.8,-1.7,g=>{sc3Box(sc,.3,.02,.5,'#1d1f24',-.2,.95,0,{p:g});sc3Box(sc,.6,.4,.04,'#2b2f36',.3,1.15,-.2,{p:g,em:'#4a7ab0',ei:.4})},'Téléphones');
+  stn('saisie',2.8,-1.7,g=>{for(let i=0;i<3;i++)sc3Box(sc,.35,.25,.3,'#c9a86a',-.45+i*.45,1.07,0,{p:g})},'Saisies');
+  const an=labAn();if(an.includes('fib'))stn('fib',-3,1,g=>{sc3Box(sc,.25,.06,.35,'#2a2a2a',0,.97,0,{p:g});sc3Box(sc,.08,.5,.08,'#2a2a2a',0,1.25,-.12,{p:g});sc3Box(sc,.1,.22,.1,'#555',0,1.42,.02,{p:g,me:.5})},'Microscope');
+  if(an.includes('pap'))stn('pap',-.8,1.2,g=>{for(let i=0;i<5;i++){const m=sc3Box(sc,.18,.01,.12,'#f4efe2',-.4+i*.2,.95,(i%2)*.1,{p:g});m.rotation.y=i}},'Papier déchiré');
+  if(an.includes('tox')||an.includes('acc'))stn(an.includes('tox')?'tox':'acc',1.6,1.2,g=>{sc3Box(sc,.7,.6,.5,'#dfe5ea',0,1.24,0,{p:g});sc3Box(sc,.5,.2,.02,'#1d1f24',0,1.3,.26,{p:g,em:'#3fbf6a',ei:.5})},'Chromatographe');
+  const cam=new T.PerspectiveCamera(50,1,.05,60);LB3={r,cam,sc,hit,st3,key,yaw:.2,pitch:.9,rad:8,tg:new T.Vector3(-.2,.8,-.2),t:0,ray:new T.Raycaster()};
+  orbitCtl(r.domElement,LB3,e=>{const S=LB3,rc=S.r.domElement.getBoundingClientRect(),v=new T.Vector2((e.clientX-rc.left)/rc.width*2-1,-((e.clientY-rc.top)/rc.height)*2+1);S.ray.setFromCamera(v,S.cam);const h=S.ray.intersectObjects(S.hit,false)[0];if(!h)return;ui.lab=h.object.userData.st;snd('paper');S.want={tg:S.st3[ui.lab].g.position.clone().setY(1),rad:4};render()},[3,13]);
+  const loop=()=>{if(!LB3)return;LB3.raf=requestAnimationFrame(loop);if(!LB3.r.domElement.isConnected)return;const S=LB3,dt=Math.min(.05,(performance.now()-(S.lt||performance.now()))/1000);S.lt=performance.now();const el=document.getElementById('lbw');if(el&&(el.clientWidth!==S.W||el.clientHeight!==S.H)){S.W=el.clientWidth;S.H=el.clientHeight;S.r.setSize(S.W,S.H,false);S.r.domElement.style.width='100%';S.r.domElement.style.height='100%';S.cam.aspect=S.W/Math.max(1,S.H);S.cam.updateProjectionMatrix()}orbitCam(S,dt);Object.entries(S.st3).forEach(([id,o])=>{o.sp.material.opacity=id===ui.lab?1:.7;o.sp.scale.set(id===ui.lab?2.6:2.1,id===ui.lab?.65:.52,1)});S.r.render(S.sc,S.cam)};loop()}
+ w.appendChild(LB3.r.domElement)}
 
 function decoHub(T,sc,M,box,pot,obs,W){W=Object.assign({north:-7.8,horX:.6,medX:5.4,east:11.8,cartZ:1,west:-11.6,dossZ:-5,trophy:[-11.4,2.38,4.4]},W||{});let __k=null,__n=sc.children.length;const __G=[];const __fl=()=>{if(__k&&__k!=='chien'&&__k!=='chat'&&hasD(__k)&&sc.children.length>__n)__G.push([__k,sc.children.slice(__n)]);__k=null;__n=sc.children.length};const h=k=>{__fl();__k=k;__n=sc.children.length;return hasD(k)},o={};
  if(h('machine')){const tw=new T.Mesh(new T.BoxGeometry(.6,.2,.45),M('#3b4a44'));tw.position.set(3.1,.95,1);tw.castShadow=true;sc.add(tw);const pp=new T.Mesh(new T.BoxGeometry(.4,.22,.02),M('#f8f1e3'));pp.position.set(3.1,1.12,.85);sc.add(pp)}
@@ -4066,7 +4127,7 @@ function render(keep=true){
   const F=ui.focus&&LAY.by[ui.focus];if(F){ui.bx=Math.max(0,(F.x+F.w/2)*ui.z-nb.clientWidth/2);ui.by=Math.max(0,(F.y+F.h/2)*ui.z-nb.clientHeight/2);const el=nb.querySelector(`.it[data-v="${F.id}"]`);if(el)el.classList.add('nw')}ui.focus=null;
   nb.scrollLeft=ui.bx;nb.scrollTop=ui.by;pinch(nb);boardEvents()}
  drawCanvases(app);
- if(ui.view==='case'&&ui.tab==='hub')hubMount();if(ui.view==='case'&&ui.tab==='scene')sc3Mount();
+ if(ui.view==='case'&&ui.tab==='hub')hubMount();if(ui.view==='case'&&ui.tab==='scene')sc3Mount();if(ui.view==='case'&&ui.tab==='lab')lb3Mount();
  if(ui.view==='home')officeMount();else if(ui.view==='case'&&ui.tab==='office')officeMount('ofc3',true);
  if(ui.view==='case'&&ui.tab==='aud'&&ui.aud&&!ui.wit)iroomMount();
  try{document.body.classList.toggle('hubv',ui.view==='case'&&(ui.tab==='hub'||ui.tab==='scene'));document.body.classList.toggle('irv',!!(ui.view==='case'&&ui.tab==='hub'&&ui.irOn));const n=document.querySelector('.irb');if(n&&window.__ipy)n.scrollTop=window.__ipy}catch(e){}
@@ -4108,7 +4169,7 @@ function openCases(){const L=offers();
 function openDay(){homeOv('Enquête du jour','La même affaire pour tout le monde',vDaily())}
 function openDos(){const ri=rankOf(prof.xp);homeOv('Mon dossier',RANKS[ri][1],`${vIdCard()}<div class="hmlist"><button data-a="wd"><i>👔</i><span><b>Vestiaire</b><small>Tenue, coiffure, couleurs</small></span></button><button data-a="hmed"><i>🏅</i><span><b>Distinctions</b><small>${prof.badges.length}/${BADGES.length} obtenues</small></span></button><button data-a="harch"><i>🗂️</i><span><b>Archives</b><small>${prof.arch.length} affaire${prof.arch.length>1?'s':''} classée${prof.arch.length>1?'s':''}</small></span></button></div>`)}
 function openSet(){ui.hs=1;const m={auto:'Auto (selon l’heure)',matin:'Matin',dore:'Fin de journée'}[prof.mood||'auto'];
- ov(`<div class="sh"><div class="grab"></div><h3>Réglages</h3><div class="hmlist"><button data-a="sndt"><i>${sndOn()?'🔊':'🔇'}</i><span><b>Son</b><small>${sndOn()?'Activé':'Coupé'}</small></span></button><button data-a="mood"><i>🌤️</i><span><b>Lumière du bureau</b><small>${m}</small></span></button><button data-a="devt"><i>🧪</i><span><b>Mode test</b><small>${prof.dev?'Activé · tout est débloqué':'Désactivé'}</small></span></button><button data-a="reset"><i>♻️</i><span><b>Recommencer ma carrière</b><small>Tout effacer et repartir à 500 €</small></span></button></div><p style="text-align:center;font:700 12px 'Courier Prime',monospace;color:#8b7a6c;margin:10px 0 0">Mise à jour n° 88</p><button class="btn g" data-a="x" style="margin-top:8px">Fermer</button></div>`)}
+ ov(`<div class="sh"><div class="grab"></div><h3>Réglages</h3><div class="hmlist"><button data-a="sndt"><i>${sndOn()?'🔊':'🔇'}</i><span><b>Son</b><small>${sndOn()?'Activé':'Coupé'}</small></span></button><button data-a="mood"><i>🌤️</i><span><b>Lumière du bureau</b><small>${m}</small></span></button><button data-a="devt"><i>🧪</i><span><b>Mode test</b><small>${prof.dev?'Activé · tout est débloqué':'Désactivé'}</small></span></button><button data-a="reset"><i>♻️</i><span><b>Recommencer ma carrière</b><small>Tout effacer et repartir à 500 €</small></span></button></div><p style="text-align:center;font:700 12px 'Courier Prime',monospace;color:#8b7a6c;margin:10px 0 0">Mise à jour n° 89</p><button class="btn g" data-a="x" style="margin-top:8px">Fermer</button></div>`)}
 function newCase(){
  if(!ui.nt||ui.nt==='random'||!TYPES[ui.nt])ui.nt=ALLT[0];if(!ui.nd)ui.nd='n';const T=ALLT.map(k=>[k,TYPES[k].lab]);
  ov(`<div class="sh"><div class="grab"></div><h3>Affaire sur mesure</h3><p class="lead" style="margin:-4px 0 10px">Choisissez le type d’affaire et la difficulté.</p><div class="lbl" style="margin-top:0">Type d’affaire</div><div class="hs wrapc">${T.map(([k,l])=>`<button class="chip ${ui.nt===k?'on':''}" data-a="nt" data-v="${k}">${l}</button>`).join('')}</div>
@@ -4239,7 +4300,8 @@ function ident(fid){const f=K.frames.find(x=>x.id===fid);
   save();render()},'Rapprochez le signalement de l’image des fiches de renseignements')}
 
 /* ---------- labo ---------- */
-function vLab(){if(ui.lab==='ex')ui.lab='fp';return vStage()+`<div class="seg"><button class="${ui.lab==='fp'?'on':''}" data-a="lab" data-v="fp">Empreintes</button><button class="${ui.lab==='dna'?'on':''}" data-a="lab" data-v="dna">ADN</button><button class="${ui.lab==='pin'?'on':''}" data-a="lab" data-v="pin">Tél.</button><button class="${ui.lab==='saisie'?'on':''}" data-a="lab" data-v="saisie">Saisies</button></div>`+({fp:vFp,dna:vDna,pin:vPhones,saisie:vSaisies}[ui.lab]||vFp)()}
+function vLab(){if(ui.lab==='ex')ui.lab='fp';const AN={fib:'Fibres',pap:'Papier',tox:'Toxico',acc:'Accélérant'},ex=labAn();if(!['fp','dna','pin','saisie',...ex].includes(ui.lab))ui.lab='fp';
+ return vStage()+(typeof window!=='undefined'&&loadThree()?'<div class="lbw" id="lbw"></div><p class="lbh">Touchez un poste du labo pour l’ouvrir.</p>':'')+`<div class="hs wrapc labseg">${[['fp','Empreintes'],['dna','ADN'],['pin','Tél.'],['saisie','Saisies'],...ex.map(k=>[k,AN[k]])].map(([k,l])=>`<button class="chip ${ui.lab===k?'on':''}" data-a="lab" data-v="${k}">${l}${ex.includes(k)&&!has({fib:'fibre',pap:'papier',tox:'toxi',acc:'accel'}[k])?' ●':''}</button>`).join('')}</div>`+({fp:vFp,dna:vDna,pin:vPhones,saisie:vSaisies,fib:vFib,pap:vPap,tox:()=>vChro('tox'),acc:()=>vChro('acc')}[ui.lab]||vFp)()}
 function sChips(key,act){return `<div class="hs">${K.order.map(id=>`<button class="chip ${ui[key]===id?'on':''}" data-a="${act}" data-v="${id}"><i style="width:9px;height:9px;border-radius:50%;background:${colOf(id)}"></i>${esc(sOf(id).name)}</button>`).join('')}</div>`}
 function vFp(){
  const g={P1:st.ex.p1,P2:st.ex.p2,P3:st.ex.p4,P4:st.ex.p10}[ui.fpT];const chips=`<div class="hs">${['P1','P2',...(K.extra.includes('S4')?['P3']:[]),...(K.extra.includes('S10')?['P4']:[])].map(t=>`<button class="chip ${ui.fpT===t?'on':''}" data-a="fpt" data-v="${t}">Trace ${t}${t==='P2'?' · partielle':''}</button>`).join('')}</div>`;const scN={P1:1,P2:2,P3:4,P4:10}[ui.fpT];
@@ -4516,6 +4578,11 @@ document.addEventListener('click',e=>{
  else if(a==='dnac'){const s=sOf(ui.dnaS);st.dna[s.id]=1;if(s.role==='C')found('dna');save();render()}
  else if(a==='key')key(v);
  else if(a==='fad')fadAct();
+ else if(a==='fibp'){const A=anSt('fib');A.pick=A.pick||[];const i=A.pick.indexOf(v);if(i<0)A.pick.push(v);else A.pick.splice(i,1);snd('paper');save();render()}
+ else if(a==='fibok')fibOk();
+ else if(a==='papp')papPick(v);
+ else if(a==='pap0'){anSt('pap').ord=[];save();render()}
+ else if(a==='chrk'){const[k,i]=v.split('|');chrPick(k,i)}
  else if(a==='irtab'){ui.irTab=v;render(false)}
  else if(a==='irwq')irWq(v);
  else if(a==='irpe'){present(ui.aud,v)}
@@ -4534,7 +4601,7 @@ document.addEventListener('click',e=>{
  else if(a==='twv')twShow();
  else if(a==='submit')submit();
 });
-document.addEventListener('input',e=>{const t=e.target;if(t&&t.dataset&&t.dataset.a==='vseek'){vcStop();ui.vt=+t.value;clearTimeout(ui.vsT);ui.vsT=setTimeout(()=>render(),60)}});
+document.addEventListener('input',e=>{const t=e.target;if(t&&t.dataset&&t.dataset.a==='fibfoc'){const A=anSt('fib');A.v=+t.value;const tg=37+(K.seed%40),d=Math.abs(A.v-tg),sv=document.querySelector('.mscope svg');if(sv)sv.style.filter=`blur(${Math.min(14,d/3).toFixed(1)}px)`;if(d<6&&!A.foc){snd('ok');render()}return}if(t&&t.dataset&&t.dataset.a==='chrv'){const A=anSt(t.dataset.k);A.v=+t.value;const l=document.querySelector('.chrg line');if(l){l.setAttribute('x1',A.v*3);l.setAttribute('x2',A.v*3)}const b=t.parentNode.querySelector('.lead b');if(b)b.textContent=(A.v/10).toFixed(1)+' min';return}if(t&&t.dataset&&t.dataset.a==='vseek'){vcStop();ui.vt=+t.value;clearTimeout(ui.vsT);ui.vsT=setTimeout(()=>render(),60)}});
 let rt,lw=innerWidth;addEventListener('resize',()=>{if(innerWidth===lw)return;lw=innerWidth;clearTimeout(rt);rt=setTimeout(()=>render(),250)});
 const cur=LS.get('bc_cur');
 if(cur&&!cur.done&&TYPES[cur.type]){cur.diff=cur.diff||'n';cur.links=cur.links||[];cur.pos=cur.pos||{};cur.ex=cur.ex||{};cur.wit=cur.wit||{};if(cur.found.includes('banqC')||cur.found.includes('banqI2'))cur.seenX=cur.seenX||null;cur.hint=cur.hint||{};st=cur;scnFix();K=gen(cur.seed,cur.type,cur.diff);augment();camExt();witExtra();wVary();assignPhotos();if(st.ex.p4&&!K.extra.includes('S4'))K.extra.unshift('S4')}
