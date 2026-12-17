@@ -921,9 +921,9 @@ details.peg>summary.pegt::after{content:'▾';margin-left:auto;opacity:.6}detail
 .irtone button.on{background:#4a3828;color:#fff;border-color:#4a3828}
 .irpers{font-size:13px;color:#7a6650;margin:0 0 10px;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
 .irpers button{border:0;background:#e6eef7;color:#2f5c9a;border-radius:10px;padding:5px 9px;font:inherit;font-size:12.5px;font-weight:700;margin-left:auto}
-.irbub{position:fixed;left:12px;right:12px;bottom:calc(64px + var(--safe-b) + 100px);z-index:7;max-width:640px;margin:0 auto;background:#fffdf6;border-radius:18px;padding:12px 14px 10px;box-shadow:0 8px 24px #0005;border:2px solid #3b2a1c;animation:irbIn .25s ease}
-.irbub::after{content:'';position:absolute;top:-12px;right:38%;border:12px solid transparent;border-top:0;border-bottom-color:#3b2a1c}
-.irbub.col{background:#eef4fb;border-color:#2f5c9a}.irbub.col::after{border-bottom-color:#2f5c9a;left:24px;right:auto}
+.irbub{position:fixed;left:12px;right:12px;top:calc(70px + var(--safe-t));bottom:auto;z-index:7;max-width:640px;margin:0 auto;background:#fffdf6;border-radius:18px;padding:12px 14px 10px;box-shadow:0 8px 24px #0005;border:2px solid #3b2a1c;animation:irbIn .25s ease}
+.irbub::after{content:'';position:absolute;bottom:-12px;right:38%;border:12px solid transparent;border-bottom:0;border-top-color:#3b2a1c}
+.irbub.col{background:#eef4fb;border-color:#2f5c9a}.irbub.col::after{border-top-color:#2f5c9a;left:24px;right:auto}
 .irwho{font-size:11.5px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:#8a6a44}.irbub.col .irwho{color:#2f5c9a}
 .irq{font-size:12.5px;color:#8a7a6c;font-style:italic;margin:3px 0 4px}
 .irr{font-size:15px;line-height:1.38;min-height:1.4em;max-height:8.3em;overflow:auto;color:#2e2218}
@@ -983,6 +983,17 @@ details.peg>summary.pegt::after{content:'▾';margin-left:auto;opacity:.6}detail
 
 .pqw{position:relative;height:340px;border-radius:14px;overflow:hidden;margin:10px 0;background:#1d1814}
 .pqw canvas{display:block;width:100%;height:100%;touch-action:none}
+
+.idock{position:fixed;left:0;right:0;bottom:calc(64px + var(--safe-b));z-index:7;background:linear-gradient(#1a1410e6,#1a1410f5);padding:8px 10px 8px;border-radius:18px 18px 0 0;max-width:680px;margin:0 auto;height:252px;display:flex;flex-direction:column;box-shadow:0 -6px 20px #0006}
+.idock .irtone{margin:0 0 6px}.idock .irtone button{padding:4px 2px;background:#2c241e;border-color:#4a3c30;color:#e8dcc8}.idock .irtone button.on{background:#e0b25a;color:#1a1410;border-color:#e0b25a}.idock .irtone small{display:none}
+.itb{display:flex;gap:4px;margin-bottom:6px}.itb button{flex:1;border:0;border-radius:10px;padding:6px 2px;background:#2c241e;color:#cdbfa8;font:700 12px Manrope;position:relative}.itb button.on{background:#fffaf0;color:#2e2218}
+.itb em{font-style:normal;background:#b3261e;color:#fff;border-radius:8px;padding:0 5px;margin-left:4px;font-size:10.5px}
+.icl{flex:1;overflow:auto;display:flex;flex-direction:column;gap:5px;padding:2px 0}
+.icg{font:800 10.5px Manrope;letter-spacing:.08em;text-transform:uppercase;color:#a8957a;margin:4px 2px 0}
+.ich{border:0;text-align:left;background:#fffaf0;color:#2e2218;border-radius:12px;padding:9px 12px;font:600 14px Manrope;line-height:1.3;box-shadow:0 2px 0 #0004}
+.ich.hot{background:#f4dcd6;color:#7a2c1e;font-weight:800}.ich.alt{background:#2c241e;color:#e0b25a;border:1px dashed #e0b25a}
+.ichn{color:#cdbfa8;font-size:13.5px;margin:8px 4px;line-height:1.4}
+.ift{display:flex;gap:5px;margin-top:6px}.ift button{border:0;border-radius:10px;padding:7px 9px;background:#2c241e;color:#e8dcc8;font:700 12.5px Manrope}.ift .ex{margin-left:auto;background:#7a2c1e;color:#fff}
 </style>
 <div id="app"><div class="page"><h1 style="font-size:40px;margin-top:30vh">Brigade criminelle</h1><p style="color:#6b7684">Ouverture du bureau…</p></div></div>
 <div class="ov" id="ov"></div>
@@ -2871,7 +2882,7 @@ function decorAct(a,v){if(a==='dcx'){if(DC&&DC.pk==='h'){hubDecor(false);return}
  else if(a==='dcshow'){if(prof.place&&prof.place[DC.pk])delete prof.place[DC.pk][v];save();if(DC.pk==='o'){OFC.key=null;decorOpen()}else{const pv=DC.prevView;hubDecor(false);HUB.key='!';hubMount();hubDecor(true);DC.prevView=pv}}}
 /* ---------- écran d'ouverture : dossier fermé ---------- */
 try{(()=>{const d=document.createElement('div');d.id='intro';const n=String(4000+((prof.arch||[]).length)).padStart(5,'0');
- d.innerHTML=`<div class="ifold"><div class="iback"><div class="ipaper"><b>PROCÈS-VERBAL</b><i></i><i></i><i style="width:70%"></i><i></i><i style="width:55%"></i></div></div><div class="ifront"><div class="iver">Mise à jour n° 87</div><div class="itab">AFFAIRES EN COURS</div><small>POLICE JUDICIAIRE · VALLORNE</small><h1>Brigade<br>criminelle</h1><div class="istamp">CONFIDENTIEL</div><div class="ilabel">Dossier n° VAL-${n}<br><span>${(RANKS.filter(r=>(prof.xp||0)>=r[0]).pop()||[0,'Inspecteur'])[1]}</span></div><div class="iclip"></div></div></div><div class="ihint">Touchez le dossier pour l’ouvrir</div>`;
+ d.innerHTML=`<div class="ifold"><div class="iback"><div class="ipaper"><b>PROCÈS-VERBAL</b><i></i><i></i><i style="width:70%"></i><i></i><i style="width:55%"></i></div></div><div class="ifront"><div class="iver">Mise à jour n° 88</div><div class="itab">AFFAIRES EN COURS</div><small>POLICE JUDICIAIRE · VALLORNE</small><h1>Brigade<br>criminelle</h1><div class="istamp">CONFIDENTIEL</div><div class="ilabel">Dossier n° VAL-${n}<br><span>${(RANKS.filter(r=>(prof.xp||0)>=r[0]).pop()||[0,'Inspecteur'])[1]}</span></div><div class="iclip"></div></div></div><div class="ihint">Touchez le dossier pour l’ouvrir</div>`;
  document.body.appendChild(d);let done=false;d.addEventListener('click',()=>{if(done)return;done=true;try{snd('pin')}catch(e){}d.classList.add('open');setTimeout(()=>d.classList.add('gone'),1150);setTimeout(()=>d.remove(),1700)})})()}catch(e){}
 
 /* ---------- miniatures des articles ---------- */
@@ -3259,10 +3270,11 @@ function witExtra(){if(!K||K.witX)return;K.witX=1;const vf=first(K.V);K.wits.for
 function irPick(){if(phaseOf()!=='enq'){toast('Les auditions s’ouvriront après le labo');snd('bad');return}
  const o=[...K.order.map(id=>{const s=sOf(id),a=st.aud[id];return {v:'s:'+id,l:s.name,s:s.rel+' · '+(a?a.stage===2?'a avoué':a.clear?'hors de cause':a.stage===1?'alibi brisé':'déjà entendu'+E(s):'pas encore entendu'+E(s)),img:face(s,{num:K.no})}}),...K.wits.map(w=>({v:'w:'+w.id,l:w.name,s:w.role+' · témoin'+((st.wit[w.id]||[]).length?'':' · pas encore entendu'+E(w)),img:face(w,{warm:true})}))];
  sheet('Qui faire entrer ?',o,v=>irStart(v),'La personne s’assoit en face de vous dans la salle d’interrogatoire')}
-function irStart(id){ui.irPrev=null;ui.irBub=null;ui.irEv=null;ui.irFx=null;ui.irShot=null;if(phaseOf()!=='enq'){toast('Les auditions s’ouvriront après le labo');snd('bad');return}closeOv();snd('door');ui.irOn=true;ui.irSel=id;ui.irFold=false;ui.tab='hub';
+function irStart(id){ui.irTab='q';ui.irPrev=null;ui.irBub=null;ui.irEv=null;ui.irFx=null;ui.irShot=null;if(phaseOf()!=='enq'){toast('Les auditions s’ouvriront après le labo');snd('bad');return}closeOv();snd('door');ui.irOn=true;ui.irSel=id;ui.irFold=true;ui.tab='hub';
  if(HUB&&HUB.P){HUB.P.position.set(14.2,0,-2);HUB.target=null}const[t,x]=id.split(':');if(t==='s'){openAud(x)}else{ui.wit=x;ui.aud=null;render(false)}}
 function irExit(){ui.irOn=false;ui.irSel=null;ui.aud=null;ui.wit=null;ui.irFold=false;snd('door');if(HUB&&HUB.P)HUB.P.visible=true;render(false)}
 function irPanel(){const who=ui.wit?K.wits.find(w=>w.id===ui.wit):ui.aud?sOf(ui.aud):null;if(!who)return '';irDetect();
+ if(ui.irFold)return irBubble()+irDock();
  return `<div class="irp ${ui.irFold?'fold':''}"><div class="irh"><button class="irt" data-a="irfold"><span>${ui.irFold?'▴':'▾'}</span><b>${esc(who.name)}</b><em>${ui.irFold?'Déplier la feuille':'Replier'}</em></button><button class="irx" data-a="irexit">Faire sortir</button></div><div class="irb">${irTone()}<div class="irpers">Caractère : <b>${persLab(who)}</b> · <button data-a="ircol">🪟 Demander au collègue</button></div>${vAud()}</div></div>`+irBubble()}
 
 /* ---------- v80 : victime, relevés, preuves lisibles, verdicts ---------- */
@@ -3296,7 +3308,7 @@ const VOX=[
  [['Alors, ','Ah, ça ! ','Bon, ',''],['',' Enfin, vous voyez ce que je veux dire.',' Ma voisine vous dirait pareil, d’ailleurs.','']]];
 const LOWW=/^(Je|J’|Non|Oui|On|Il|Elle|C’est|Ça|Pas|Vous|Rien|Ce|Ces|Une|Un|Le|La|Les|Mon|Ma|Mes|D’accord|Bon|Après|Quand|Si|Moi)\b/;
 function voice(p,t,i){if(!p||!t||t.length<3||/^[(…]/.test(t))return t;const k=persOf(p),V=VOX[k],r=R(hash(p.name+'#'+i)+K.seed);const hb=hash(p.name);let pre=V[0][(hb+i*3)%V[0].length],suf=V[1][(hb+i)%V[1].length];
- if(/c’est moi|J’avoue|pardon|Oui\. C’est moi/i.test(t)||t.length>230)suf='';if(/^(Euh|Je…|Écoutez|Attendez|Franchement|Sérieusement|Bien sûr|Oui, je|Aucun|Alors|Ah, ça|Bon,)/.test(t))pre='';
+ if(/c’est moi|J’avoue|pardon|Oui\. C’est moi/i.test(t)||t.length>230)suf='';if(/^(Euh|Je…|Écoutez|Attendez|Franchement|Sérieusement|Bien sûr|Oui|Non|Aucun|Alors|Ah, ça|Bon,)/.test(t))pre='';
  let b=t;if(pre&&/[, ]$/.test(pre)&&!/[.?!] $/.test(pre)&&LOWW.test(b))b=b.charAt(0).toLowerCase()+b.slice(1);
  if(k===0&&r()<.5)b=b.replace(/\. /,'… ');return pre+b+suf}
 function irWho(){return ui.wit?K.wits.find(w=>w.id===ui.wit):ui.aud?sOf(ui.aud):null}
@@ -3344,9 +3356,9 @@ function irFxStep(H,dt){const C=H.irCH,now=performance.now(),a=ui.aud&&st.aud[ui
  const el=document.querySelector('.irr');if(el&&ui.irBub){const full=el.dataset.full||'',n=Math.min(full.length,Math.floor((now-ui.irBub.t-(ui.irBub.who==='col'?0:900))/1000*55));const s=full.slice(0,Math.max(0,n));if(el.textContent!==s)el.textContent=s}}
 function irCam(H,P,dt){const now=performance.now(),S=ui.irShot,el=S?(now-S.t)/1000:99,pt=H.W<H.H,a=ui.aud&&st.aud[ui.aud],stress=a?1-a.ass/100:.2;let k,pos,look,fv;
  if(ui.irFold&&S&&S.k==='q'&&el<.9){k='q';pos=[13.05,1.62,-1.3];look=[16.7,1.0,-2.15];fv=pt?58:44}
- else if(ui.irFold&&S&&el<7){k='a';pos=[14.75,1.3,-1.8];look=[17.3,.9,-2];fv=pt?60:42}
+ else if(ui.irFold&&S&&el<7){k='a';pos=[14.2,1.38,-1.85];look=[17.3,1.55,-2];fv=pt?58:42}
  else if(ui.irFold&&stress>.6&&Math.floor(now/5000)%3===2){k='w';pos=[13.3,2.6,-4.6];look=[17,.75,-1.8];fv=pt?64:50}
- else if(ui.irFold){k='f';pos=[13.4,1.5,-2];look=[17.3,1.05,-2];fv=pt?62:48}
+ else if(ui.irFold){k='f';pos=[13.4,1.55,-2];look=[17.3,1.32,-2];fv=pt?62:48}
  else{k='u';pos=[14.1,1.3,-2];look=[17.3,pt?-.12:.6,-2];fv=pt?58:48}
  P.visible=k==='q';if(k==='q'){P.position.set(14.3,0,-2);P.rotation.y=Math.PI/2}
  const want=new THREE.Vector3(...pos);if(H.irK!==k&&(k==='q'||k==='a'||k==='w'||H.irK==='w'||H.irK==='q'))H.cam.position.copy(want);else H.cam.position.lerp(want,Math.min(1,dt*5));H.irK=k;
@@ -3617,6 +3629,41 @@ function pq3Mount(sid){const w=document.getElementById('pqw');if(!w||!loadThree(
   const loop=()=>{if(!PQ3)return;PQ3.raf=requestAnimationFrame(loop);if(!PQ3.r.domElement.isConnected)return;const S=PQ3,dt=Math.min(.05,(performance.now()-(S.lt||performance.now()))/1000);S.lt=performance.now();S.t+=dt;const el=document.getElementById('pqw');if(el&&(el.clientWidth!==S.W||el.clientHeight!==S.H)){S.W=el.clientWidth;S.H=el.clientHeight;S.r.setSize(S.W,S.H,false);S.r.domElement.style.width='100%';S.r.domElement.style.height='100%';S.cam.aspect=S.W/Math.max(1,S.H);S.cam.updateProjectionMatrix()}
    orbitCam(S,dt);const op=(st.perq||{})[S.s]||[];Object.entries(S.spots).forEach(([id,o])=>{const on=op.includes(id);S.k[id]=(S.k[id]||0)+((on?1:0)-(S.k[id]||0))*Math.min(1,dt*4);if(o.anim)o.anim(S.k[id]);o.gl.visible=!on;o.gl.material.opacity=.5+Math.sin(S.t*3+id.length)*.35});S.r.render(S.sc,S.cam)};loop()}
  w.appendChild(PQ3.r.domElement)}
+
+/* ---------- v88 : audition 100 % 3D ---------- */
+const QV={'Quand avez-vous vu VF pour la dernière fois ?':['Quand avez-vous vu VF pour la dernière fois ?','À quand remonte votre dernière rencontre avec VF ?','Vous avez croisé VF récemment ?'],
+ 'Comment vous êtes-vous déplacé ce soir-là ?':['Comment vous êtes-vous déplacé ce soir-là ?','Vous étiez en voiture, ce soir-là ?','Comment êtes-vous venu, ce soir-là ?'],
+ 'Quelqu’un peut-il confirmer votre emploi du temps ?':['Quelqu’un peut-il confirmer votre emploi du temps ?','Qui peut confirmer ce que vous me dites ?','Vous avez un témoin pour votre soirée ?'],
+ 'Comment étiez-vous habillé ce soir-là ?':['Comment étiez-vous habillé ce soir-là ?','Vous portiez quoi, ce soir-là ?','Décrivez-moi votre tenue de ce soir-là.'],
+ 'Parlez-nous des éléments que nous avons sur vous.':['Parlez-nous des éléments que nous avons sur vous.','On a trouvé des choses sur vous. Expliquez-vous.','Votre nom revient dans le dossier. Pourquoi ?']};
+const AV={seen:{C:['Pas depuis une bonne semaine. On ne se parlait plus vraiment.','Ça faisait un moment. On s’évitait, pour être honnête.','Je ne sais plus… dix jours, peut-être. On était en froid.'],I1:['Il y a quelques jours, en coup de vent.','Mardi, je crois. On a pris un café vite fait.','En début de semaine, deux minutes sur le trottoir.'],I2:['La semaine dernière, à un repas de famille… enfin, de connaissances.','À un dîner, il y a une semaine. On a à peine parlé.','Samedi dernier, chez des amis communs.'],I3:['Le jour même, le matin. J’y suis passé pour une affaire courante, c’est noté quelque part.','Le matin même, pour un rendez-vous de travail. Rien de spécial.','Ce jour-là, en fin de matinée. Un rendez-vous prévu depuis longtemps.']},
+ wear:{C:['Un pull, un jean. Rien de spécial.','Je ne sais plus… un jean, une veste. Comme d’habitude.','Des vêtements normaux. Pourquoi, c’est important ?'],I1:['Ma tenue de sport, j’en sortais.','Un jogging et des baskets, je sortais de la salle.','En sport, sac sur l’épaule.'],I2:['Un manteau, une écharpe. Il faisait froid.','Mon grand manteau gris, une écharpe rouge.','Un manteau long. Il gelait presque.'],I3:['Je ne sais plus… des vêtements de tous les jours.','Un pantalon, un pull. Je suis resté chez moi, alors…','Rien de particulier, je ne suis pas sorti.']}};
+function cloNoun(){const c=K.clo||'capuche relevée';return /^capuche/.test(c)?['un sweat à capuche','cette capuche']:/^casquette/.test(c)?['une casquette noire','cette casquette']:/^col/.test(c)?['un manteau à col montant','ce col remonté']:['un bonnet noir','ce bonnet']}
+function susQ(s){const L=susQ0(s),vf=first(K.V),h=hash(K.seed+'|'+s.id);return L.map((q,i)=>{if(!q||!q[0])return q;let t=q[0].replace(vf,'VF').replace(/déplacée/,'déplacé').replace(/habillée/,'habillé');const al=QV[t];let nq=q[0],nr=q[1];
+  if(al){nq=al[(h+i)%al.length].replace('VF',vf);if(s.sex==='f')nq=nq.replace(/déplacé /,'déplacée ').replace(/habillé /,'habillée ').replace(/venu,/,'venue,')}
+  if(i===0&&AV.seen[s.role])nr=AV.seen[s.role][(h>>2)%3];if(/habill|portiez|tenue/.test(q[0])&&AV.wear[s.role])nr=AV.wear[s.role][(h>>4)%3];
+  if(/capuche sur les images/.test(q[0])){const n=cloNoun();nq=`Pourquoi ${n[1]} sur les images ?`;nr=pick(R(h),[`Il pleuvait… enfin, il faisait froid. Je ne sais pas, c’est un réflexe.`,`J’avais froid, c’est tout. Ça ne fait pas de moi un criminel.`])}
+  return [nq,nr,...q.slice(2)]})}
+function wQs(s){const out=[],a=st.aud[s.id]||{},ws=(st.wit.w_scn||[]).length,col=K.C.car.col,r=R(hash(K.seed+'w'+s.id)),C=s.role==='C'&&a.stage<1;
+ if(ws){out.push({k:'car',th:'tem',q:`Vous roulez en berline ${col} ?`,r:s.car?(s.car.col===col?(C?`Oui, une ${s.car.model} ${col}. Et alors ? Il y en a plein en ville.`:`Oui, une ${s.car.model} ${col}. Elle n’a pas bougé ce soir-là.`):`Non, une ${s.car.model} ${s.car.col}.`):'Je n’ai pas de voiture.'});
+  const n=cloNoun(),yes=s.role==='I1'||(s.role!=='C'&&r()<.5);out.push({k:'clo',th:'tem',q:`Vous possédez ${n[0]} ?`,r:C?pick(r,['Non. Enfin… je ne crois pas.','Comme tout le monde, j’imagine. Pourquoi ?']):yes?pick(r,['Oui, j’en ai un. Et alors ?','Oui, comme la moitié de la ville.']):pick(r,['Non, ce n’est pas mon style.','Non, jamais.'])});
+  out.push({k:'taille',th:'tem',q:'Combien mesurez-vous ?',r:`${fH(s.h)} m. Pourquoi ?`})}
+ if((st.wit.w_pro||[]).length&&!noVic()&&K.pro)out.push({k:'pro',th:'vic',q:`${K.pro.name} dit que ça se passait mal entre vous et ${first(K.V)}. C’est vrai ?`,r:s.role==='C'?pick(r,['Mal… c’est un grand mot. On avait des désaccords.','Qui vous a dit ça ? On s’accrochait, comme tout le monde.']):pick(r,['On n’était pas toujours d’accord, mais de là à…','Des histoires d’argent, oui. Rien de grave.'])});
+ return out.filter(x=>!(a.wq||[]).includes(x.k))}
+function qTheme(q){return /où|emploi du temps|déplacé|déplacée|venu|soirée|habill|portiez|tenue|témoin pour|confirmer/i.test(q)?'ali':/VF|dernière fois|rencontre|croisé|relations|ennemis/.test(q)||q.includes(first(K.V))?'vic':'aut'}
+function irDock(){const w=irWho();if(!w)return '';const t=ui.irTab||'q',ch=(a,v,l,c)=>`<button class="ich ${c||''}" data-a="${a}" data-v="${v}">${esc(l)}</button>`;let body='',tabs='';
+ if(ui.wit){const asked=st.wit[w.id]||[],qs=w.qs.map((q,i)=>asked.includes(i)?'':ch('wq',i,q[0])).join('');body=qs||'<p class="ichn">Plus de questions pour ce témoin.</p>'}
+ else{const s=w,a=st.aud[s.id];
+  if(a.clear){body='<p class="ichn">'+esc(first(s))+' est hors de cause. Faites entrer quelqu’un d’autre.</p>'}
+  else if(a.stage===2&&s.role==='C'){const L=postQ(s),q2=a.qa2||[];body=L.map((q,i)=>q2.includes(i)?'':ch('sq2',i,q[0])).join('')||'<p class="ichn">Tout est consigné au procès-verbal.</p>'}
+  else{const qs=susQ(s).map((q,i)=>(a.qa||[]).includes(i)||!q[2]||!q[0]?null:{i,q:q[0],th:qTheme(q[0])}).filter(Boolean),wq=wQs(s),ctr=a.lines.map(([q,r],i)=>{const c=(a.contra||[]).includes(i)?null:contraOf(s,i,q);return c?{i,c}:null}).filter(Boolean);
+   const ev=st.found.filter(e=>K.Ev[e]&&evW(e)===s.id&&!(a.pres||[]).includes(e)).slice(-5);
+   tabs=`<div class="itb">${[['q','💬 Questions',qs.length+wq.filter(x=>x.th==='vic').length],['i','🧩 Indices',ev.length+ctr.length],['t','👁 Témoignages',wq.filter(x=>x.th==='tem').length]].map(([k,l,n])=>`<button class="${t===k?'on':''}" data-a="irtab" data-v="${k}">${l}${n?`<em>${n}</em>`:''}</button>`).join('')}</div>`;
+   if(t==='q'){const g=(th,l)=>{const xs=qs.filter(x=>x.th===th);return xs.length?`<div class="icg">${l}</div>`+xs.map(x=>ch('sq',x.i,x.q)).join(''):''};body=g('ali','Alibi')+g('vic','Victime')+wq.filter(x=>x.th==='vic').map(x=>ch('irwq',x.k,x.q)).join('')+g('aut','Autres')||'<p class="ichn">Plus de questions pour l’instant : cherchez de nouveaux éléments, ou montrez-lui une pièce.</p>'}
+   if(t==='i')body=ctr.map(x=>ch('contra',x.i+'|'+x.c,'⚡ Vous mentez : '+K.Ev[x.c].t,'hot')).join('')+ev.map(e=>ch('irpe',e,'Expliquez-moi ça : '+K.Ev[e].t)).join('')+`<button class="ich alt" data-a="present">📁 Montrer une autre pièce…</button>`;
+   if(t==='t')body=wq.filter(x=>x.th==='tem').map(x=>ch('irwq',x.k,x.q)).join('')||'<p class="ichn">Entendez d’abord les témoins : leurs déclarations débloquent des questions.</p>'}}
+ return `<div class="idock">${ui.aud?irTone():''}${tabs}<div class="icl">${body}</div><div class="ift"><button data-a="irfold">📄 PV</button><button data-a="ircol">🪟 Collègue</button>${ui.aud?`<button data-a="seize" data-v="${ui.aud}">📱</button><button data-a="pqgo" data-v="${ui.aud}">🏠</button>`:''}<button class="ex" data-a="irexit">🚪 Faire sortir</button></div></div>`}
+function irWq(k){const s=sOf(ui.aud),A=st.aud[s.id],x=wQs(s).find(z=>z.k===k);if(!x)return;A.wq=A.wq||[];A.wq.push(k);A.lines.push([x.q,x.r]);tick(10);toneFx(s,A);save();render(false)}
 
 function decoHub(T,sc,M,box,pot,obs,W){W=Object.assign({north:-7.8,horX:.6,medX:5.4,east:11.8,cartZ:1,west:-11.6,dossZ:-5,trophy:[-11.4,2.38,4.4]},W||{});let __k=null,__n=sc.children.length;const __G=[];const __fl=()=>{if(__k&&__k!=='chien'&&__k!=='chat'&&hasD(__k)&&sc.children.length>__n)__G.push([__k,sc.children.slice(__n)]);__k=null;__n=sc.children.length};const h=k=>{__fl();__k=k;__n=sc.children.length;return hasD(k)},o={};
  if(h('machine')){const tw=new T.Mesh(new T.BoxGeometry(.6,.2,.45),M('#3b4a44'));tw.position.set(3.1,.95,1);tw.castShadow=true;sc.add(tw);const pp=new T.Mesh(new T.BoxGeometry(.4,.22,.02),M('#f8f1e3'));pp.position.set(3.1,1.12,.85);sc.add(pp)}
@@ -4061,7 +4108,7 @@ function openCases(){const L=offers();
 function openDay(){homeOv('Enquête du jour','La même affaire pour tout le monde',vDaily())}
 function openDos(){const ri=rankOf(prof.xp);homeOv('Mon dossier',RANKS[ri][1],`${vIdCard()}<div class="hmlist"><button data-a="wd"><i>👔</i><span><b>Vestiaire</b><small>Tenue, coiffure, couleurs</small></span></button><button data-a="hmed"><i>🏅</i><span><b>Distinctions</b><small>${prof.badges.length}/${BADGES.length} obtenues</small></span></button><button data-a="harch"><i>🗂️</i><span><b>Archives</b><small>${prof.arch.length} affaire${prof.arch.length>1?'s':''} classée${prof.arch.length>1?'s':''}</small></span></button></div>`)}
 function openSet(){ui.hs=1;const m={auto:'Auto (selon l’heure)',matin:'Matin',dore:'Fin de journée'}[prof.mood||'auto'];
- ov(`<div class="sh"><div class="grab"></div><h3>Réglages</h3><div class="hmlist"><button data-a="sndt"><i>${sndOn()?'🔊':'🔇'}</i><span><b>Son</b><small>${sndOn()?'Activé':'Coupé'}</small></span></button><button data-a="mood"><i>🌤️</i><span><b>Lumière du bureau</b><small>${m}</small></span></button><button data-a="devt"><i>🧪</i><span><b>Mode test</b><small>${prof.dev?'Activé · tout est débloqué':'Désactivé'}</small></span></button><button data-a="reset"><i>♻️</i><span><b>Recommencer ma carrière</b><small>Tout effacer et repartir à 500 €</small></span></button></div><p style="text-align:center;font:700 12px 'Courier Prime',monospace;color:#8b7a6c;margin:10px 0 0">Mise à jour n° 87</p><button class="btn g" data-a="x" style="margin-top:8px">Fermer</button></div>`)}
+ ov(`<div class="sh"><div class="grab"></div><h3>Réglages</h3><div class="hmlist"><button data-a="sndt"><i>${sndOn()?'🔊':'🔇'}</i><span><b>Son</b><small>${sndOn()?'Activé':'Coupé'}</small></span></button><button data-a="mood"><i>🌤️</i><span><b>Lumière du bureau</b><small>${m}</small></span></button><button data-a="devt"><i>🧪</i><span><b>Mode test</b><small>${prof.dev?'Activé · tout est débloqué':'Désactivé'}</small></span></button><button data-a="reset"><i>♻️</i><span><b>Recommencer ma carrière</b><small>Tout effacer et repartir à 500 €</small></span></button></div><p style="text-align:center;font:700 12px 'Courier Prime',monospace;color:#8b7a6c;margin:10px 0 0">Mise à jour n° 88</p><button class="btn g" data-a="x" style="margin-top:8px">Fermer</button></div>`)}
 function newCase(){
  if(!ui.nt||ui.nt==='random'||!TYPES[ui.nt])ui.nt=ALLT[0];if(!ui.nd)ui.nd='n';const T=ALLT.map(k=>[k,TYPES[k].lab]);
  ov(`<div class="sh"><div class="grab"></div><h3>Affaire sur mesure</h3><p class="lead" style="margin:-4px 0 10px">Choisissez le type d’affaire et la difficulté.</p><div class="lbl" style="margin-top:0">Type d’affaire</div><div class="hs wrapc">${T.map(([k,l])=>`<button class="chip ${ui.nt===k?'on':''}" data-a="nt" data-v="${k}">${l}</button>`).join('')}</div>
@@ -4116,7 +4163,7 @@ function chef(more){if(!more)snd('ring');
  ${lvl?'':`<button class="btn" data-a="chef2">Demander un conseil précis (−${Math.round(40*DIFF[st.diff].m)} pts)</button>`}<button class="btn g" data-a="x" style="margin-top:8px">Merci, chef</button></div>`);
 }
 const CHEF={st:'ferracci',name:'Commissaire Agnès Ferracci',sex:'f',h:168,tr:'cheveux courts décolorés'};
-function susQ(s){const v=K.V,a=st.aud[s.id]||{},A=P(s.ali.p),C=s.role==='C',st1=a.stage>=1,vf=first(v),car=s.car?`${s.car.model} ${s.car.col}`:'';
+function susQ0(s){const v=K.V,a=st.aud[s.id]||{},A=P(s.ali.p),C=s.role==='C',st1=a.stage>=1,vf=first(v),car=s.car?`${s.car.model} ${s.car.col}`:'';
  const seen={C:`Pas depuis une bonne semaine. On ne se parlait plus vraiment.`,I1:`Il y a quelques jours, en coup de vent.`,I2:`La semaine dernière, à un repas de famille… enfin, de connaissances.`,I3:`Le jour même, le matin. J’y suis passé${E(s)} pour une affaire courante, c’est noté quelque part.`}[s.role];
  const conf={C:`Le serveur me connaît, demandez-lui. J’étais au comptoir toute la soirée.`,I1:`Les caméras de l’entrée. Et j’ai envoyé un message à ${vf} pendant la soirée, ça doit se voir sur son téléphone.`,I2:`Mon paiement par carte. Et l’employé${K.wits.some(w=>w.id==='w_cin')?' qui m’a servi':''} m’a forcément vu${E(s)}.`,I3:`Personne, j’étais seul${E(s)}. Mais l’entrée de la résidence est filmée et on badge pour entrer.`}[s.role];
  const move={C:`En voiture, une ${car}. Elle est restée garée devant ${A.n} toute la soirée.`,I1:s.car?`${s.mode==='scooter'?'En scooter':'En voiture'}, ma ${car}. Je me suis garé${E(s)} juste devant.`:`${MODES[s.mode].l}.`,I2:s.car?`Avec ma ${car}.`:`${MODES[s.mode].l}, comme toujours.`,I3:s.car?`Je n’ai pas pris ma voiture, je suis rentré${E(s)} directement.`:`À pied, j’habite tout près.`}[s.role];
@@ -4469,6 +4516,9 @@ document.addEventListener('click',e=>{
  else if(a==='dnac'){const s=sOf(ui.dnaS);st.dna[s.id]=1;if(s.role==='C')found('dna');save();render()}
  else if(a==='key')key(v);
  else if(a==='fad')fadAct();
+ else if(a==='irtab'){ui.irTab=v;render(false)}
+ else if(a==='irwq')irWq(v);
+ else if(a==='irpe'){present(ui.aud,v)}
  else if(a==='sctop'){ui.scTop=!ui.scTop;render()}
  else if(a==='scsel0'){ui.scSel=null;render()}
  else if(a==='scuv'){ui.uv=!ui.uv;snd('paper');if(ui.uv)toast('Lampe UV allumée : cherchez les traces qui brillent');render()}
