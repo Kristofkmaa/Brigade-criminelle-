@@ -24,7 +24,7 @@ button:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
 .ib{width:42px;height:42px;border-radius:13px;background:var(--s2);display:grid;place-items:center;flex:none}
 .ib svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .cta{background:var(--ink);color:#fff;font-weight:700;font-size:14px;border-radius:13px;padding:0 15px;height:42px;flex:none}
-.tabs{position:fixed;bottom:0;left:0;right:0;z-index:10;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));background:#fffaf4eb;backdrop-filter:blur(14px);border-top:1px solid var(--line);padding-bottom:var(--safe-b)}
+.tabs{position:fixed;bottom:0;left:0;right:0;z-index:10;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));background:#fffaf4eb;backdrop-filter:blur(14px);border-top:1px solid var(--line);padding-bottom:var(--safe-b)}
 .tabs button{padding:9px 2px 8px;font-size:11px;font-weight:700;color:#8a94a1;display:grid;justify-items:center;gap:3px;min-height:58px}
 .tabs button.on{color:#6b5444}
 .tabs svg{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
@@ -958,6 +958,14 @@ details.peg>summary.pegt::after{content:'▾';margin-left:auto;opacity:.6}detail
 .vnm{font-size:12px;color:#e0b25a;margin:-4px 0 8px}
 .vang{margin-top:8px;font-size:12.5px;color:#aab4ac;display:flex;gap:6px;align-items:center;flex-wrap:wrap}.vang button{border:1px solid #e0b25a;background:none;color:#e0b25a;border-radius:8px;padding:4px 8px;font:700 12px Manrope}
 .vnone{margin:12px 2px 2px;font-size:13.5px;color:#9aa49c;line-height:1.4}
+
+.ptabs{display:flex;gap:6px;overflow-x:auto;margin:8px -4px 4px;padding:2px 4px 6px}
+.ptabs button{flex:none;display:flex;flex-direction:column;align-items:center;gap:2px;border:2px solid #e4d6bc;background:#fffaf0;border-radius:12px;padding:5px 8px;font:700 12px Manrope;color:#4a3828;min-width:66px;position:relative}
+.ptabs button.on{border-color:#4a3828;background:#f3e6c9}
+.ptabs .pfc{width:38px;height:38px;border-radius:50%;overflow:hidden;display:grid;place-items:center;background:#efe5d2;font-style:normal;font-size:20px}
+.ptabs .pfc svg,.ptabs .pfc img{width:100%;height:100%}
+.ptabs em{position:absolute;top:2px;right:4px;font-style:normal;font-size:10px;background:#4a3828;color:#fff;border-radius:8px;padding:0 5px}
+.pet{font-style:normal;font-size:11.5px;background:#4a3828;color:#fff;border-radius:6px;padding:1px 5px;margin-right:2px;vertical-align:1px}
 </style>
 <div id="app"><div class="page"><h1 style="font-size:40px;margin-top:30vh">Brigade criminelle</h1><p style="color:#6b7684">Ouverture du bureau…</p></div></div>
 <div class="ov" id="ov"></div>
@@ -1436,7 +1444,7 @@ function found(id,msg){if(has(id))return false;st.found.push(id);snd('pin');(ui.
 function pen(n,why){snd('bad');n=Math.round(n*DIFF[st.diff].m);st.pen+=n;toast(`−${n} pts · ${why}`)}
 function startCase(seed,type,diff,camp){
  st={seed,type,diff,camp:!!camp,found:['saisine','constat','rapport','temoin','registre'],pen:0,aud:{},frames:{},placed:{},pin:{bad:0,lock:0,open:false,hint:diff==='f'},attrib:false,fp:{},dna:{},links:[],pos:{},ex:{},wit:{},hint:{},phones:{},done:false,phase:'scene',coll:[],scn:[]};
- scnFix();K=gen(seed,type,diff);prof.lastSc=[K.sk,...(prof.lastSc||[]).filter(x=>x!==K.sk)].slice(0,3);augment();camExt();witExtra();assignPhotos();Object.assign(ui,{view:'case',tab:'hub',scSel:null,cam:'c1',tr:null,aud:null,sel:[],form:{},z:null,bx:null,by:0,mode:'look',link:null});
+ scnFix();K=gen(seed,type,diff);prof.lastSc=[K.sk,...(prof.lastSc||[]).filter(x=>x!==K.sk)].slice(0,3);augment();camExt();witExtra();wVary();assignPhotos();Object.assign(ui,{view:'case',tab:'hub',scSel:null,cam:'c1',tr:null,aud:null,sel:[],form:{},z:null,bx:null,by:0,mode:'look',link:null});
  closeOv();save();render(false);
 }
 const rankOf=xp=>{let i=0;RANKS.forEach((r,j)=>{if(xp>=r[0])i=j});return i};
@@ -1543,16 +1551,17 @@ function layout(bd){bd=bd||ui.bd||'a';
   add({id:'presse',k:'presse',x:40,y:600,w:330,h:270,rot:-1.8});
   let n=0;evs.filter(e=>K.Ev[e].cat==='TÉM').forEach(e=>{const k=evKind(e),[w,h]=evSize(k),id='e_'+e;const c=n%4,rw=Math.floor(n/4);if(!P2[id])n++;add({id,k:'ev',ek:k,eid:e,x:30+c*244+(244-w)/2,y:910+rw*218,w,h,rot:((c+rw)%2?1.6:-1.3)})});
  }else{
-  const left=K.order.filter(id=>!st.aud[id]);if(left.length)add({id:'n_todo',k:'todo',x:36+K.order.indexOf(left[0])*244+20,y:90,w:170,h:150,rot:-4});
-  K.order.forEach((sid,i)=>{const x=36+i*244;if(!st.aud[sid])return;add({id:'s_'+sid,k:'sus',sid,x,y:60,w:192,h:300,rot:[-2,1.5,-1,2][i]});add({id:'n_'+sid,k:'note',sid,x:x+122,y:38,w:124,h:118,rot:7})});
-  let n=0;evs.filter(e=>!anc(e)&&K.Ev[e].cat!=='TÉM').forEach(e=>{const k=evKind(e),[w,h]=evSize(k),id='e_'+e;const c=n%4,rw=Math.floor(n/4);if(!P2[id])n++;add({id,k:'ev',ek:k,eid:e,x:30+c*244+(244-w)/2,y:420+rw*218,w,h,rot:((c+rw)%2?1.6:-1.3)})});
-  const ty=420+Math.ceil(n/4)*218+(n?20:0);
+  const left=K.order.filter(id=>!st.aud[id]);if(left.length)add({id:'n_todo',k:'todo',x:36+K.order.length*244,y:90,w:170,h:150,rot:-4});
+  K.order.forEach((sid,i)=>{const x=36+i*244;add({id:'s_'+sid,k:'sus',sid,x,y:60,w:192,h:300,rot:[-2,1.5,-1,2][i]});if(st.aud[sid])add({id:'n_'+sid,k:'note',sid,x:x+122,y:38,w:124,h:118,rot:7})});
+  const swho=e=>{const w=evW(e);return w&&K.order.includes(w)&&K.Ev[e].cat!=='TÉM'?w:null};let colB=380;K.order.forEach((sid,i)=>{let y=380;evSort(evs.filter(e=>swho(e)===sid)).forEach((e,j)=>{const k=evKind(e),[w,h]=evSize(k),id='e_'+e;add({id,k:'ev',ek:k,eid:e,x:36+i*244+(192-w)/2,y,w,h,rot:j%2?2.4:-2.2});y+=Math.round(h*.62)});colB=Math.max(colB,y+Math.round(240*.4))});
+  let n=0;const g0=colB+30;evs.filter(e=>!swho(e)&&!anc(e)&&K.Ev[e].cat!=='TÉM').forEach(e=>{const k=evKind(e),[w,h]=evSize(k),id='e_'+e;const c=n%4,rw=Math.floor(n/4);if(!P2[id])n++;add({id,k:'ev',ek:k,eid:e,x:30+c*244+(244-w)/2,y:g0+rw*218,w,h,rot:((c+rw)%2?1.6:-1.3)})});
+  const ty=g0+Math.ceil(n/4)*218+(n?20:0);
   add({id:'t_map',k:'tool',x:34,y:ty,w:300,h:220,rot:-1.5,go:['ter','rec'],lab:'Plan · trajets'});
   add({id:'t_cam',k:'tool',x:360,y:ty+16,w:280,h:214,rot:1.2,go:['ter','cam'],lab:'Vidéosurveillance'});
   add({id:'t_tel',k:'tool',x:680,y:ty,w:270,h:240,rot:-1,go:['lab','pin'],lab:''});
   ['S1','S2',...K.extra].forEach((s,i)=>{if(!scVis(s))return;const c=i%4,rw=Math.floor(i/4);add({id:'x_'+s,k:'scel',s,x:30+c*244,y:ty+262+rw*300,w:s==='S4'?190:222,h:s==='S4'?290:262,rot:[-2,1.8,-2.5,1.2][c]})});
   Object.keys(st.phones||{}).forEach((sid,i)=>add({id:'p_'+sid,k:'spho',sid,x:30+i*244,y:Math.max(...it.map(z=>z.y+z.h))+40,w:200,h:250,rot:i%2?2:-2}));
-  const cnt={},byA=Object.fromEntries(it.map(i=>[i.id,i]));evs.filter(e=>anc(e)&&byA[anc(e)]).forEach(e=>{const A=byA[anc(e)],j=cnt[A.id]=(cnt[A.id]||0)+1,k=evKind(e),[w,h]=evSize(k);add({id:'e_'+e,k:'ev',ek:k,eid:e,x:A.x+A.w*.38+(j-1)*26,y:A.y+A.h*.3+(j-1)*42,w,h,rot:j%2?4:-3.5})});
+  const cnt={},byA=Object.fromEntries(it.map(i=>[i.id,i]));evs.filter(e=>!swho(e)&&anc(e)&&byA[anc(e)]).forEach(e=>{const A=byA[anc(e)],j=cnt[A.id]=(cnt[A.id]||0)+1,k=evKind(e),[w,h]=evSize(k);add({id:'e_'+e,k:'ev',ek:k,eid:e,x:A.x+A.w*.38+(j-1)*26,y:A.y+A.h*.3+(j-1)*42,w,h,rot:j%2?4:-3.5})});
  }
  const H=Math.max(900,...it.map(i=>i.y+i.h))+120;
  LAY={it,by:Object.fromEntries(it.map(i=>[i.id,i])),H};return LAY;
@@ -1582,7 +1591,7 @@ function item(i){
  if(i.k==='title')h=`<div class="idx"><small>AFFAIRE N° ${K.no}</small><b>${esc(K.title)}</b><span>${K.TY.lab} · nuit du ${K.date}</span><span>${st.found.length} pièces · ${Object.keys(st.aud).length}/${K.order.length} auditions · ${DIFF[st.diff].l.toLowerCase()}</span></div>`;
  else if(i.k==='victim')h=`<div class="pol"><div class="tape"></div><div class="pic">${victimArt()}</div><div class="cap">${K.type==='vol'?'Le Golfe de Porto':K.type==='sabotage'?'Ligne n° 2':esc(K.V.name)}</div><div class="sub">${K.TY.sub?K.TY.sub:K.type==='meurtre'?'Victime':K.type==='disparition'?'Disparu'+E(K.V):K.type==='vol'?'Œuvre volée':'Cible du sabotage'}</div></div>`;
  else if(i.k==='doc'){const [t,ps]=docOf(i.id.slice(2));h=`<div class="pap"><i class="ear"></i>${i.id==='d_rapport'?'<i class="cof"></i>':''}${i.id==='d_saisine'||i.id==='d_rapport'?'<i class="clip"></i>':''}${i.id==='d_saisine'?'<i class="mst">P.J.<br>REÇU</i>':''}<div class="hdr">POLICE JUDICIAIRE · VALLORNE · ${K.no}</div><h5>${esc(t)}</h5><p>${esc(ps.join(' '))}</p></div>`}
- else if(i.k==='sus'){const s=sOf(i.sid),a=audState(s);h=`<div class="pol"><div class="tape"></div><div class="pic">${face(s,{num:K.no+' · '+(K.order.indexOf(s.id)+1)})}</div><div class="cap">${esc(s.name)}</div><div class="sub">${esc(s.rel)}</div>${a?`<div class="stp ${a[1]}">${a[0]}</div>`:''}</div>`}
+ else if(i.k==='sus'){const s=sOf(i.sid),a=audState(s);h=`<div class="pol"><div class="tape"></div><div class="pic">${face(s,{num:K.no+' · '+(K.order.indexOf(s.id)+1)})}</div><div class="cap">${esc(s.name)}</div><div class="sub">${esc(s.rel)}</div>${a?`<div class="stp ${a[1]}">${a[0]}</div>`:st.aud[s.id]?'':'<div class="stp">À ENTENDRE</div>'}</div>`}
  else if(i.k==='spho'){const s=sOf(i.sid);h=`<div class="bag"><svg width="96" height="150" viewBox="0 0 96 150"><rect x="8" y="4" width="80" height="142" rx="14" fill="#3d322b"/><rect x="14" y="16" width="68" height="114" rx="4" fill="#c9a98f"/>${[0,1,2].map(r=>[0,1,2].map(c=>`<rect x="${21+c*20}" y="${28+r*22}" width="14" height="14" rx="4" fill="#fff" opacity=".7"/>`).join('')).join('')}</svg><div class="lab">TÉLÉPHONE DE ${esc(s.name.toUpperCase())}</div></div>`}
  else if(i.k==='presse'){const p=pressData();h=`<div class="news"><div class="nm">Le Courrier de Vallorne</div><div class="nd">${p.d} · Faits divers</div><h6>${esc(p.H)}</h6><div class="nc"><i></i><p>${esc(p.L)}</p></div></div>`}
  else if(i.k==='carnet'){const t=(st.notes||'').trim(),br=K.order.filter(id=>st.aud[id]&&(st.aud[id].stage>=1)).length,cl=K.order.filter(id=>st.aud[id]&&st.aud[id].clear).length;h=`<div class="cnb"><div class="csp">${'<i></i>'.repeat(7)}</div><div class="cpg"><b style="font-size:15px">Carnet</b><br>${st.found.length} pièces<br>${Object.keys(st.aud).length}/${K.order.length} entendus<br>${cl?cl+' hors de cause<br>':''}${br?br+' alibi brisé<br>':''}${t?'<i>'+esc(t.split('\n')[0].slice(0,40))+'</i>':''}</div></div>`}
@@ -2845,7 +2854,7 @@ function decorAct(a,v){if(a==='dcx'){if(DC&&DC.pk==='h'){hubDecor(false);return}
  else if(a==='dcshow'){if(prof.place&&prof.place[DC.pk])delete prof.place[DC.pk][v];save();if(DC.pk==='o'){OFC.key=null;decorOpen()}else{const pv=DC.prevView;hubDecor(false);HUB.key='!';hubMount();hubDecor(true);DC.prevView=pv}}}
 /* ---------- écran d'ouverture : dossier fermé ---------- */
 try{(()=>{const d=document.createElement('div');d.id='intro';const n=String(4000+((prof.arch||[]).length)).padStart(5,'0');
- d.innerHTML=`<div class="ifold"><div class="iback"><div class="ipaper"><b>PROCÈS-VERBAL</b><i></i><i></i><i style="width:70%"></i><i></i><i style="width:55%"></i></div></div><div class="ifront"><div class="iver">Mise à jour n° 84</div><div class="itab">AFFAIRES EN COURS</div><small>POLICE JUDICIAIRE · VALLORNE</small><h1>Brigade<br>criminelle</h1><div class="istamp">CONFIDENTIEL</div><div class="ilabel">Dossier n° VAL-${n}<br><span>${(RANKS.filter(r=>(prof.xp||0)>=r[0]).pop()||[0,'Inspecteur'])[1]}</span></div><div class="iclip"></div></div></div><div class="ihint">Touchez le dossier pour l’ouvrir</div>`;
+ d.innerHTML=`<div class="ifold"><div class="iback"><div class="ipaper"><b>PROCÈS-VERBAL</b><i></i><i></i><i style="width:70%"></i><i></i><i style="width:55%"></i></div></div><div class="ifront"><div class="iver">Mise à jour n° 85</div><div class="itab">AFFAIRES EN COURS</div><small>POLICE JUDICIAIRE · VALLORNE</small><h1>Brigade<br>criminelle</h1><div class="istamp">CONFIDENTIEL</div><div class="ilabel">Dossier n° VAL-${n}<br><span>${(RANKS.filter(r=>(prof.xp||0)>=r[0]).pop()||[0,'Inspecteur'])[1]}</span></div><div class="iclip"></div></div></div><div class="ihint">Touchez le dossier pour l’ouvrir</div>`;
  document.body.appendChild(d);let done=false;d.addEventListener('click',()=>{if(done)return;done=true;try{snd('pin')}catch(e){}d.classList.add('open');setTimeout(()=>d.classList.add('gone'),1150);setTimeout(()=>d.remove(),1700)})})()}catch(e){}
 
 /* ---------- miniatures des articles ---------- */
@@ -2971,7 +2980,7 @@ function fpGame(tr,s,MT){const key=tr+s.id,res=(st.fpc||{})[key];const tp=fpPts(
 function fpAct(a,v){const tr=ui.fpT,s=sOf(ui.fpS),key=tr+s.id,g=ui.fpg,need=tr==='P2'?4:6;st.fpc=st.fpc||{};
  const MT=x=>(tr==='P1'&&x.role==='I3')||(tr==='P4'&&x.role==='I1')||(!['P1','P4'].includes(tr)&&x.role==='C');
  if(a==='fpex'){if(MT(s)){toast('Regardez mieux : plusieurs points semblent concorder');snd('bad');return}st.fpc[key]='ex';snd('paper');toast(`${s.name} exclu${E(s)} pour la trace ${tr}`);save();render();return}
- if(+v===g.step){g.ok.push(+v);g.step++;snd('pin');if(g.step>=need){st.fpc[key]='id';snd('ok');found('fp_'+tr,tr==='P2'?`Trace P2 : ${need} points concordants avec ${s.name}`:`Trace ${tr} identifiée : ${s.name}`)}save();render()}
+ if(+v===g.step){g.ok.push(+v);g.step++;snd('pin');if(g.step>=need){st.fpc[key]='id';snd('ok');if(tr!=='P2')K.order.forEach(o=>{if(!st.fpc[tr+o])st.fpc[tr+o]='ex'});found('fp_'+tr,tr==='P2'?`Trace P2 : ${need} points concordants avec ${s.name}`:`Trace ${tr} identifiée : ${s.name}`)}save();render()}
  else{snd('bad');const b=document.querySelector(`.fpd[data-v="${v}"]`);if(b){b.classList.remove('nope');void b.offsetWidth;b.classList.add('nope')}toast('Ce point ne correspond pas')}}
 /* ---------- plan de travail en 3D ---------- */
 const EVB={};var EXB=null;
@@ -3243,10 +3252,6 @@ function irPanel(){const who=ui.wit?K.wits.find(w=>w.id===ui.wit):ui.aud?sOf(ui.
 function noVic(){return ['vol','incendie','sabotage'].includes(K.type)}
 function fSil(id){if(!K.Ev[id]||has(id))return false;st.found.push(id);(ui.fresh=ui.fresh||[]).push(id);return true}
 function vPh(){const r=R(K.seed+5151);return '06 '+[0,0,0,0].map(()=>String(10+Math.floor(r()*90))).join(' ')}
-function pinProche(){const r=R(K.seed+4242),v=K.V,ln=v.name.split(' ').slice(1).join(' ');const o=pick(r,[['sa sœur','f',1],['son frère','h',1],['sa mère','f',1],['son meilleur ami','h',0],['sa meilleure amie','f',0]]);const fn=pick(r,o[1]==='h'?PH:PF);return {rel:o[0],name:fn+' '+(o[2]?ln:pick(r,NOMS))}}
-function pinCard(){if(noVic())return '';const pn=st.pin,p=pinProche();
- return pn.code?`<div class="card pcall"><b>📞 ${esc(p.name)}, ${esc(p.rel)} ${deV()}</b><p>« Son code ? C’est <strong>${K.pin}</strong>. ${G(K.V,'Il','Elle')} mettait toujours le même partout… »</p></div>`:`<button class="btn" data-a="pincall" style="margin-top:6px">📞 Appeler ${esc(p.rel)} ${deV()} pour le code</button>`}
-function pinCall(){st.pin.code=1;tick(20);try{snd('ring')}catch(e){}save();rerender()}
 function trAuto(id){const s=sOf(id),p=s&&s.ali&&s.ali.p;if(p)fSil('trajet_'+p)}
 function fadAct(){tick(20);const n=['vocal','smsI1'].filter(x=>fSil(x));st.fad=1;save();snd('paper');toast(n.length?`Relevés reçus · ${n.length} pièce${n.length>1?'s':''} versée${n.length>1?'s':''} au dossier`:'Relevés reçus de l’opérateur');openFad()}
 function openFad(){const T=K.T,d=K.date,r=R(K.seed+77),num=()=>'06 '+[0,0,0,0].map(()=>String(10+Math.floor(r()*90))).join(' ');const fam=num(),fr=num();
@@ -3255,15 +3260,6 @@ function openFad(){const T=K.T,d=K.date,r=R(K.seed+77),num=()=>'06 '+[0,0,0,0].m
 const EVI={PERQ:'🏠',PHOTO:'📷',DOC:'📄','TÉM':'👁️',BANQ:'💳',CCTV:'📹',CARTE:'🗺️',LABO:'🖐️',ADN:'🧬','TÉL':'📱',FRISE:'🕒'};
 const EVG=[['Objets et traces',['LABO','ADN','PERQ','PHOTO']],['Téléphone et banque',['TÉL','BANQ']],['Caméras',['CCTV']],['Trajets et horaires',['CARTE','FRISE']],['Procès-verbaux',['DOC','TÉM']]];
 function evLine(e){let t=String(e.x||'').replace(/\s+/g,' ');const i=t.search(/[.!?](\s|$)/);if(i>20&&i<110)t=t.slice(0,i+1);else if(t.length>110)t=t.slice(0,104).replace(/\s\S*$/,'')+'…';return t}
-function presSheet(id){const s=sOf(id),a=st.aud[id]||{},shown=a.pres||[],base=['saisine','constat','rapport','temoin','registre'];
- const ids=st.found.filter(x=>K.Ev[x]),mine=ids.filter(x=>{try{return whoOf(x)===id}catch(e){return false}}),rest=ids.filter(x=>!mine.includes(x));const opts=[];
- const card=x=>{const e=K.Ev[x],i=opts.length;opts.push({v:x});const u=shown.includes(x);let img='';try{const ph=/^S\d+$/.test(x)?evPhoto(x):null;if(ph)img=`<img src="${ph}" alt="">`}catch(_){}
-  return `<button class="pev ${u?'used':''}" data-a="pick" data-i="${i}"><span class="pei">${img||EVI[e.cat]||'📌'}</span><span class="pex"><b>${esc(e.t)}</b><small>${esc(evLine(e))}</small></span><span class="pen">${u?'✓ montrée':'P'+pNo(x)}</span></button>`};
- let h=`<div class="sh pes"><div class="grab"></div><h3>Montrer une pièce à ${esc(first(s))}</h3><p class="shs">Touchez la pièce à lui présenter</p>`;
- if(mine.length)h+=`<div class="peg on"><div class="pegt">⭐ Concerne ${esc(first(s))} <em>${mine.length}</em></div>${mine.map(card).join('')}</div>`;
- EVG.forEach(([l,c],gi)=>{const xs=rest.filter(x=>c.includes(K.Ev[x].cat)&&!base.includes(x));if(!xs.length)return;h+=`<details class="peg" ${!mine.length&&gi===0?'open':''}><summary class="pegt">${l} <em>${xs.length}</em></summary>${xs.map(card).join('')}</details>`});
- const bx=rest.filter(x=>base.includes(x)||!EVG.some(g=>g[1].includes(K.Ev[x].cat)));if(bx.length)h+=`<details class="peg"><summary class="pegt">Dossier de départ <em>${bx.length}</em></summary>${bx.map(card).join('')}</details>`;
- pickCb=v=>present(id,v);pickCb.opts=opts;ov(h+`<button class="btn g" data-a="x" style="margin-top:10px">Annuler</button></div>`)}
 function verd(ok,lab,txt){return `<div class="verd ${ok===1?'ok':ok===0?'no':'wt'}"><small>${lab}</small><b>${txt}</b></div>`}
 function dnaVerdict(cnt){const m=K.order.filter(id=>cnt(id)===0);return verd(m.length?1:0,'Verdict ADN',m.length?'Le profil correspond à '+esc(sOf(m[0]).name):'Aucune correspondance parmi les personnes entendues')}
 function fpVerdict(tr,R1){const f=st.fpc||{},m=K.order.filter(id=>f[tr+id]==='id'),done=K.order.filter(id=>f[tr+id]).length;
@@ -3282,7 +3278,7 @@ const VOX=[
  [['','',''],['','',' C’est tout.']],
  [['Alors, ','Ah, ça ! ','Bon, ',''],['',' Enfin, vous voyez ce que je veux dire.',' Ma voisine vous dirait pareil, d’ailleurs.','']]];
 const LOWW=/^(Je|J’|Non|Oui|On|Il|Elle|C’est|Ça|Pas|Vous|Rien|Ce|Ces|Une|Un|Le|La|Les|Mon|Ma|Mes|D’accord|Bon|Après|Quand|Si|Moi)\b/;
-function voice(p,t,i){if(!p||!t||t.length<3||/^[(…]/.test(t))return t;const k=persOf(p),V=VOX[k],r=R(hash(p.name+'#'+i)+K.seed);let pre=pick(r,V[0]),suf=pick(r,V[1]);
+function voice(p,t,i){if(!p||!t||t.length<3||/^[(…]/.test(t))return t;const k=persOf(p),V=VOX[k],r=R(hash(p.name+'#'+i)+K.seed);const hb=hash(p.name);let pre=V[0][(hb+i*3)%V[0].length],suf=V[1][(hb+i)%V[1].length];
  if(/c’est moi|J’avoue|pardon|Oui\. C’est moi/i.test(t)||t.length>230)suf='';if(/^(Euh|Je…|Écoutez|Attendez|Franchement|Sérieusement|Bien sûr|Oui, je|Aucun|Alors|Ah, ça|Bon,)/.test(t))pre='';
  let b=t;if(pre&&/[, ]$/.test(pre)&&!/[.?!] $/.test(pre)&&LOWW.test(b))b=b.charAt(0).toLowerCase()+b.slice(1);
  if(k===0&&r()<.5)b=b.replace(/\. /,'… ');return pre+b+suf}
@@ -3344,8 +3340,8 @@ function irCam(H,P,dt){const now=performance.now(),S=ui.irShot,el=S?(now-S.t)/10
 const AUTC={LABO:'#b3261e',ADN:'#b3261e',PERQ:'#b3261e',PHOTO:'#b3261e','TÉL':'#2f5c9a',BANQ:'#2f5c9a',CCTV:'#c9971c',CARTE:'#c9971c',FRISE:'#c9971c',DOC:'#6d6258','TÉM':'#6d6258'};
 function autLab(e){const c=e.cat,h=e.time!=null?' '+hm(e.time):'';return {LABO:'empreinte',ADN:'ADN',PERQ:'perquisition',PHOTO:'photo','TÉL':'tél.'+h,BANQ:'paiement'+h,CCTV:'caméra'+h,CARTE:'trajet',FRISE:'horaire'+h,DOC:'témoignage','TÉM':'témoin'}[c]||''}
 function autoLinks(by,sp,pin){let o='',sh='',tx='';const man=st.links||[];(st.found||[]).forEach(id=>{const e=K.Ev[id];if(!e)return;let w=null;try{w=whoOf(id)}catch(_){}if(!w)return;const a='e_'+id,b='s_'+w,A=by[a],Bb=by[b];if(!A||!Bb)return;if(man.some(([x,y])=>(x===a&&y===b)||(x===b&&y===a)))return;
- const P1=pin(A),P2=pin(Bb),d=sp(P1,P2),c=AUTC[e.cat]||'#6d6258',nw=(ui.fresh||[]).includes(id);sh+=`<path d="${d}" transform="translate(3,6)"/>`;o+=`<path d="${d}" stroke="${c}" pathLength="1" class="afil${nw?' nw':''}"/>`;
- const mx=(P1[0]+P2[0])/2,my=(P1[1]+P2[1])/2+Math.min(60,Math.hypot(P1[0]-P2[0],P1[1]-P2[1])*.12+8)/2,l=autLab(e);if(l)tx+=`<text x="${mx.toFixed(0)}" y="${my.toFixed(0)}" text-anchor="middle" class="atx${nw?' nw':''}" fill="${c}">${esc(l)}</text>`});
+ const P1=pin(A),P2=pin(Bb),d=sp(P1,P2),c=(st.aud[w]&&st.aud[w].clear)?'#3f8f3a':AUTC[e.cat]||'#6d6258',nw=(ui.fresh||[]).includes(id);sh+=`<path d="${d}" transform="translate(3,6)"/>`;o+=`<path d="${d}" stroke="${c}" pathLength="1" class="afil${nw?' nw':''}"/>`;
+ const mx=P1[0]+(P2[0]-P1[0])*.15,my=P1[1]+(P2[1]-P1[1])*.15-14,l=Math.abs(P1[0]-P2[0])<80?'':autLab(e);if(l)tx+=`<text x="${mx.toFixed(0)}" y="${my.toFixed(0)}" text-anchor="middle" class="atx${nw?' nw':''}" fill="${c}">${esc(l)}</text>`});
  return `<g fill="none" stroke="#3b230f" stroke-opacity=".2" stroke-width="2.6">${sh}</g><g fill="none" stroke-width="2.4" stroke-linecap="round" stroke-dasharray="7 5">${o}</g><g font-family="Manrope" font-size="15" font-weight="800" paint-order="stroke" stroke="#fffaf0" stroke-width="5">${tx}</g>`}
 
 /* ---------- v82 : salle vidéo ---------- */
@@ -3372,6 +3368,50 @@ function vCam(){vcInit();const cam=K.cams.find(c=>c.id===ui.cam),[t0,t1]=vcRange
 const SCX={meurtre:['galerie','bureaux','port','clinique','mairie'],vol:['musee','galerie','mairie'],sabotage:['usine','entrepot'],disparition:['parking','gare','port'],incendie:['entrepot','bureaux','usine','lycee','galerie'],empoisonnement:['bureaux','port','clinique','mairie'],chantage:['parking','gare','port'],escroquerie:['bureaux','galerie','mairie','clinique']};
 function scnFix(){if(scnFix.d)return;scnFix.d=1;['clinique','mairie','lycee'].forEach(k=>{if(PL[k])PL[k][2]='int'});Object.entries(SCX).forEach(([k,v])=>{if(TYPES[k])TYPES[k].scenes=v})}
 function offPick(d,used){const ty=Object.keys(TYPES),last=prof.lastSc||[];let best=null;for(let i=0;i<20;i++){const c={seed:Math.floor(Math.random()*1e9),type:pick(Math.random,ty),diff:d};let sk=null;try{sk=gen(c.seed,c.type,c.diff).sk}catch(e){}best=best||c;if(sk&&!last.includes(sk)&&!used.includes(sk)){used.push(sk);return c}}return best}
+
+/* ---------- v85 : proche, témoignages variés, preuves par personne ---------- */
+function wVary(){const r=R(K.seed+31337),C=K.C,T=K.T;
+ const clo=pick(r,['capuche relevée','casquette enfoncée sur les yeux','col de manteau remonté jusqu’au nez','bonnet noir enfoncé jusqu’aux sourcils','capuche relevée']);K.clo=clo;
+ const rep=s=>typeof s==='string'?s.replace(/capuche relevée/g,clo):s;Object.values(K.Ev).forEach(e=>{e.x=rep(e.x)});const nn=/^capuche/.test(clo)?'la capuche':/^casquette/.test(clo)?'la casquette':/^col/.test(clo)?'le col remonté':'le bonnet';K.wits.forEach(w=>(w.qs||[]).forEach(q=>{q[1]=q[1].replace(/il y avait la capuche/g,'il y avait '+nn).replace(/capuche relevée/g,clo)}));(K.frames||[]).forEach(f=>{f.d=rep(f.d)});
+ const ws=K.wits.find(w=>w.id==='w_scn');if(ws&&ws.qs.length>=3){const col=C.car.col;
+  const other=pick(r,['un livreur à vélo','une joggeuse avec son chien','un couple qui sortait du restaurant','un agent de nettoyage avec son chariot','un taxi qui attendait, moteur allumé','un ado en trottinette','un monsieur qui promenait son chien','une infirmière qui rentrait de garde','deux étudiants qui chahutaient','un livreur de pizzas en scooter']);
+  const act=pick(r,['quelqu’un est sorti en courant','une silhouette a filé à toute vitesse','j’ai vu quelqu’un partir précipitamment','une personne est sortie, l’air paniqué']);
+  ws.qs[0][0]=pick(r,['Qu’avez-vous vu ce soir-là ?','Racontez-moi ce que vous avez vu.','Qu’est-ce qui a attiré votre attention ?']);
+  ws.qs[0][1]=`Vers ${hm(T+10)}, ${act}. Environ ${fH(C.h)} m, ${clo}. `+pick(r,[`La personne est montée dans une berline ${col} et a démarré sans allumer ses phares.`,`Une berline ${col} l’attendait, elle est partie phares éteints.`,`Ça a démarré en trombe dans une berline ${col}, sans les phares.`]);
+  ws.qs[1][0]=pick(r,['Avez-vous relevé la plaque ?','Vous avez vu la plaque d’immatriculation ?','Et la voiture, un détail ?']);
+  ws.qs[1][1]=pick(r,[`Non, j’étais trop loin. Juste la couleur, ${col}, j’en suis sûr${E(ws)}.`,`La plaque, non. Mais ${col}, ça oui, aucun doute.`,`Impossible, il faisait trop sombre. La couleur par contre : ${col}.`]);
+  ws.qs[2][0]=pick(r,['Avez-vous vu quelqu’un d’autre ?','Il y avait d’autres personnes dans la rue ?','Quelqu’un d’autre est passé ?']);
+  ws.qs[2][1]=pick(r,[`Plus tôt, vers ${hm(T-50)}, ${other}. Personne d’autre.`,`Juste ${other}, vers ${hm(T-50)}. C’est tout.`,`Seulement ${other}, vers ${hm(T-50)}. Sinon, rien.`])}
+ const wb=K.wits.find(w=>w.id==='w_bar');if(wb&&wb.qs[1])wb.qs[1][1]='Oui : '+pick(r,['le match reprenait à la télé à ce moment-là.','c’était l’heure de la tournée de digestifs.','je venais de changer le fût de bière.','la musique venait de s’arrêter pour la pause.']);
+ // proche de la victime
+ if(!noVic()&&!K.wits.find(w=>w.id==='w_pro')){const rp=R(K.seed+4242),V=K.V,ln=V.name.split(' ').slice(1).join(' ');const o=pick(rp,[['sœur','f',1],['frère','h',1],['mère','f',1],['meilleur ami','h',0],['meilleure amie','f',0],['père','h',1]]);
+  const nm=pick(rp,o[1]==='h'?PH:PF)+' '+(o[2]?ln:pick(rp,NOMS)),vf=first(V),il=G(V,'il','elle'),Il=G(V,'Il','Elle');const inn=pick(rp,[K.I1,K.I2,K.I3].filter(Boolean));const two=shuf(rp,[C,inn]);
+  const w={id:'w_pro',sex:o[1],name:nm,h:o[1]==='h'?168+Math.floor(rp()*20):156+Math.floor(rp()*18),tr:'',role:`${o[0]} ${deV()}`};
+  w.qs=[[pick(rp,[`Quand avez-vous vu ${vf} pour la dernière fois ?`,`Vous étiez proche de ${vf} ?`]),pick(rp,[`Dimanche, au déjeuner. ${Il} avait l’air fatigué${E(V)}, préoccupé${E(V)}. Je n’ai pas insisté… je m’en veux, maintenant.`,`On se parlait tous les jours. Ces derniers temps, ${il} répondait moins. Je pensais que c’était le travail.`])],
+   [`Connaissez-vous le code de son téléphone ?`,pick(rp,[`Oui… c’est ${K.pin}. ${Il} mettait le même code partout, je lui disais toujours que c’était imprudent.`,`${K.pin}. ${Il} me l’avait donné au cas où il lui arriverait quelque chose…`])],
+   [pick(rp,[`${Il} avait des ennemis ?`,`Quelqu’un lui en voulait ?`]),`${Il} ne se confiait pas beaucoup. Je sais que ça se passait mal avec ${two[0].name}, et ${G(V,'il','elle')} m’avait parlé d’une histoire d’argent avec ${two[1].name}. Mais de là à…`],
+   [pick(rp,[`${Il} avait changé, ces derniers temps ?`,`Vous avez remarqué quelque chose d’inhabituel ?`]),pick(rp,[`${Il} sursautait quand son téléphone sonnait. ${Il} recevait des appels et sortait pour répondre.`,`${Il} avait changé ses horaires, ${il} rentrait tard. ${Il} m’a dit « je règle un problème », sans plus.`])]];
+  K.pro={name:nm,rel:o[0]};K.wits.push(w)}}
+function pinProche(){return K.pro||{name:'un proche',rel:'proche'}}
+function pinCard(){if(noVic())return '';const pn=st.pin,p=pinProche();
+ return pn.code?`<div class="card pcall"><b>📞 Code donné par ${esc(p.name)} (${esc(p.rel)})</b><p>« ${K.pin} »</p></div>`:`<div class="card pcall"><b>Code inconnu</b><p style="font-size:14px">Un proche de la victime le connaît peut-être : faites entrer <b>${esc(p.name)}</b> (${esc(p.rel)} ${deV()}) en salle d’interrogatoire.</p></div>`}
+/* preuves par personne */
+function evW(e){try{return whoOf(e)}catch(_){return null}}
+function evSort(xs){return xs.slice().sort((a,b)=>(K.Ev[a].time??9e9)-(K.Ev[b].time??9e9))}
+function evMark(sid,e){const a=st.aud[sid];if(a&&a.clear)return '🟢';if((st.hits||{})[sid+'|'+e])return '🔴';return ''}
+function presSheet(id){ui.presId=id;const base=['saisine','constat','rapport','temoin','registre'],ids=st.found.filter(x=>K.Ev[x]&&!base.includes(x));
+ const tab=ui.pesT&&(ui.pesT==='scene'||K.order.includes(ui.pesT))?ui.pesT:id,s=sOf(id),a=st.aud[id]||{},shown=a.pres||[],opts=[];
+ const xs=evSort(ids.filter(x=>tab==='scene'?!K.order.includes(evW(x)):evW(x)===tab));
+ const card=x=>{const e=K.Ev[x],i=opts.length;opts.push({v:x});const u=shown.includes(x),m=tab!=='scene'?evMark(tab,x):'';
+  return `<button class="pev ${u?'used':''}" data-a="pick" data-i="${i}"><span class="pei">${EVI[e.cat]||'📌'}</span><span class="pex"><b>${e.time!=null?`<em class="pet">${hm(e.time)}</em> `:''}${esc(e.t)}</b><small>${esc(evLine(e))}</small></span><span class="pen">${m?m+' ':''}${u?'✓ montrée':'P'+pNo(x)}</span></button>`};
+ const tb=(k,l,ic)=>{const n=ids.filter(x=>k==='scene'?!K.order.includes(evW(x)):evW(x)===k).length;return `<button class="${tab===k?'on':''}" data-a="pest" data-v="${k}">${ic}<span>${esc(l)}</span><em>${n}</em></button>`};
+ const h=`<div class="sh pes"><div class="grab"></div><h3>Montrer une pièce à ${esc(first(s))}</h3><div class="ptabs">${K.order.map(k=>tb(k,first(sOf(k)),`<i class="pfc">${face(sOf(k),{num:''})}</i>`)).join('')}${tb('scene','Scène','<i class="pfc sc">📍</i>')}</div>
+ <p class="shs">${tab==='scene'?'Pièces de la scène et de la victime':'Pièces concernant '+esc(sOf(tab).name)} · dans l’ordre de la soirée</p>${xs.length?xs.map(card).join(''):'<p class="lead" style="text-align:center;padding:18px 0">Aucune pièce pour le moment.</p>'}`;
+ pickCb=v=>present(id,v);pickCb.opts=opts;ov(h+`<button class="btn g" data-a="x" style="margin-top:12px">Annuler</button></div>`)}
+function cloEv(f){const base=['saisine','constat','rapport','temoin','registre'],ids=st.found.filter(x=>K.Ev[x]&&!base.includes(x)),cul=f.cul;
+ const row=id=>{const e=K.Ev[id],on=String(f.pr)===id;return `<button class="opt ${on?'on':''}" data-a="fsel" data-n="pr" data-v="${id}"><span class="x"><b>${e.time!=null?hm(e.time)+' · ':''}${esc(e.t)}</b><small>${esc(evLine(e))}</small></span>${on?'<span class="pill b">✓</span>':''}</button>`};
+ const grp=(k,l,open)=>{const xs=evSort(ids.filter(x=>k==='scene'?!K.order.includes(evW(x)):evW(x)===k));if(!xs.length)return '';return `<details class="peg" ${open?'open':''}><summary class="pegt">${l} <em>${xs.length}</em></summary>${xs.map(row).join('')}</details>`};
+ return (cul?grp(cul,'⭐ '+esc(sOf(cul).name),true):'<p class="lead">Choisissez d’abord le coupable (étape 1) : ses pièces s’afficheront en premier.</p>')+K.order.filter(k=>k!==cul).map(k=>grp(k,esc(sOf(k).name),!cul)).join('')+grp('scene','📍 Scène et victime',false)}
 
 function decoHub(T,sc,M,box,pot,obs,W){W=Object.assign({north:-7.8,horX:.6,medX:5.4,east:11.8,cartZ:1,west:-11.6,dossZ:-5,trophy:[-11.4,2.38,4.4]},W||{});let __k=null,__n=sc.children.length;const __G=[];const __fl=()=>{if(__k&&__k!=='chien'&&__k!=='chat'&&hasD(__k)&&sc.children.length>__n)__G.push([__k,sc.children.slice(__n)]);__k=null;__n=sc.children.length};const h=k=>{__fl();__k=k;__n=sc.children.length;return hasD(k)},o={};
  if(h('machine')){const tw=new T.Mesh(new T.BoxGeometry(.6,.2,.45),M('#3b4a44'));tw.position.set(3.1,.95,1);tw.castShadow=true;sc.add(tw);const pp=new T.Mesh(new T.BoxGeometry(.4,.22,.02),M('#f8f1e3'));pp.position.set(3.1,1.12,.85);sc.add(pp)}
@@ -3816,7 +3856,7 @@ function openCases(){const L=offers();
 function openDay(){homeOv('Enquête du jour','La même affaire pour tout le monde',vDaily())}
 function openDos(){const ri=rankOf(prof.xp);homeOv('Mon dossier',RANKS[ri][1],`${vIdCard()}<div class="hmlist"><button data-a="wd"><i>👔</i><span><b>Vestiaire</b><small>Tenue, coiffure, couleurs</small></span></button><button data-a="hmed"><i>🏅</i><span><b>Distinctions</b><small>${prof.badges.length}/${BADGES.length} obtenues</small></span></button><button data-a="harch"><i>🗂️</i><span><b>Archives</b><small>${prof.arch.length} affaire${prof.arch.length>1?'s':''} classée${prof.arch.length>1?'s':''}</small></span></button></div>`)}
 function openSet(){ui.hs=1;const m={auto:'Auto (selon l’heure)',matin:'Matin',dore:'Fin de journée'}[prof.mood||'auto'];
- ov(`<div class="sh"><div class="grab"></div><h3>Réglages</h3><div class="hmlist"><button data-a="sndt"><i>${sndOn()?'🔊':'🔇'}</i><span><b>Son</b><small>${sndOn()?'Activé':'Coupé'}</small></span></button><button data-a="mood"><i>🌤️</i><span><b>Lumière du bureau</b><small>${m}</small></span></button><button data-a="devt"><i>🧪</i><span><b>Mode test</b><small>${prof.dev?'Activé · tout est débloqué':'Désactivé'}</small></span></button><button data-a="reset"><i>♻️</i><span><b>Recommencer ma carrière</b><small>Tout effacer et repartir à 500 €</small></span></button></div><p style="text-align:center;font:700 12px 'Courier Prime',monospace;color:#8b7a6c;margin:10px 0 0">Mise à jour n° 84</p><button class="btn g" data-a="x" style="margin-top:8px">Fermer</button></div>`)}
+ ov(`<div class="sh"><div class="grab"></div><h3>Réglages</h3><div class="hmlist"><button data-a="sndt"><i>${sndOn()?'🔊':'🔇'}</i><span><b>Son</b><small>${sndOn()?'Activé':'Coupé'}</small></span></button><button data-a="mood"><i>🌤️</i><span><b>Lumière du bureau</b><small>${m}</small></span></button><button data-a="devt"><i>🧪</i><span><b>Mode test</b><small>${prof.dev?'Activé · tout est débloqué':'Désactivé'}</small></span></button><button data-a="reset"><i>♻️</i><span><b>Recommencer ma carrière</b><small>Tout effacer et repartir à 500 €</small></span></button></div><p style="text-align:center;font:700 12px 'Courier Prime',monospace;color:#8b7a6c;margin:10px 0 0">Mise à jour n° 85</p><button class="btn g" data-a="x" style="margin-top:8px">Fermer</button></div>`)}
 function newCase(){
  if(!ui.nt||ui.nt==='random'||!TYPES[ui.nt])ui.nt=ALLT[0];if(!ui.nd)ui.nd='n';const T=ALLT.map(k=>[k,TYPES[k].lab]);
  ov(`<div class="sh"><div class="grab"></div><h3>Affaire sur mesure</h3><p class="lead" style="margin:-4px 0 10px">Choisissez le type d’affaire et la difficulté.</p><div class="lbl" style="margin-top:0">Type d’affaire</div><div class="hs wrapc">${T.map(([k,l])=>`<button class="chip ${ui.nt===k?'on':''}" data-a="nt" data-v="${k}">${l}</button>`).join('')}</div>
@@ -3894,7 +3934,8 @@ function openAud(id){
   st.aud[id]={stage:0,clear:false,ass:100,lines:[[`Pouvez-vous nous indiquer votre emploi du temps le ${K.date}, entre 20 heures et 23 heures ?`,base],[`Quelle était la nature de vos relations avec ${v.name} ?`,mo]]};chkOv();save()}
  revealCheck();trAuto(id);save();ui.aud=id;ui.tab=ui.irOn?'hub':'aud';closeOv();render(false);
 }
-function present(id,eid){
+function present(id,eid){const a0=st.aud[id],b0=a0?a0.ass:0,s0=a0?a0.stage:0;present0(id,eid);const a1=st.aud[id];if(a1&&(a1.ass<b0||a1.stage>s0)){st.hits=st.hits||{};st.hits[id+'|'+eid]=1;save()}}
+function present0(id,eid){
  if(ui.irOn)ui.irEv={eid,t:performance.now()+700};tick(30);const s=sOf(id),a=st.aud[id],e=K.Ev[eid];const q=`Nous vous présentons la pièce P${pNo(eid)} : ${e.t}. Qu’avez-vous à déclarer ?`;let r,p=0,msg='';
  if(s.role==='C'&&a.stage<2&&(a.pres||[]).includes(eid)){a.lines.push([q,'Vous me l’avez déjà montrée. Je n’ai rien à ajouter.']);save();ui.aud=id;ui.tab=ui.irOn?'hub':'aud';render(false);scrollTo(0,document.body.scrollHeight);return}
  if(s.role==='C'&&a.stage===1&&PRL(s)[eid]){const L=PRL(s)[eid];a.ass=Math.max(0,a.ass-L[0]);r=L[1];if(a.ass<=20){r+=' '+confC(s,a);msg='Aveux obtenus'}}
@@ -3955,7 +3996,7 @@ function vFp(){
  const tr=ui.fpT,s=ui.fpS?sOf(ui.fpS):null;
  const MT=x=>(tr==='P1'&&x.role==='I3')||(tr==='P4'&&x.role==='I1')||(!['P1','P4'].includes(tr)&&x.role==='C');const R1=id=>{const x=sOf(id);return MT(x)?(tr==='P1'?['Identification · 16 pts','b']:tr==='P3'?['Identification · 14 pts','b']:tr==='P4'?['Identification · 15 pts','b']:['Non concluant · 8 pts','m']):['Exclusion','r']};
  return chips+fpVerdict(tr,R1)+`<div class="card"><div class="k2">RAPPORT DACTYLOSCOPIQUE · TRACE ${tr}</div><p class="lead" style="margin:4px 0 12px">Relevée sur ${tr==='P1'?esc(K.TY.surf):tr==='P2'?esc(K.met.it):tr==='P4'?'la lettre anonyme':'le verso du ticket de stationnement'}, comparée aux empreintes des quatre personnes entendues. Seuil d’identification : 12 points.</p>
- ${K.order.map(id=>{const fr=(st.fpc||{})[tr+id];const[l,c]=fr==='id'?R1(id):fr==='ex'?['Exclusion','r']:['À comparer','m'];return `<button class="opt ${ui.fpS===id?'on':''}" data-a="fps" data-v="${id}"><span class="oi">${face(sOf(id),{num:''})}</span><span class="x"><b>${esc(sOf(id).name)}</b><small>Voir la comparaison</small></span><span class="pill ${c}">${l}</span></button>`}).join('')}</div>
+ ${K.order.map(id=>{const fr=(st.fpc||{})[tr+id];const[l,c]=fr==='id'?R1(id):fr==='ex'?['Exclusion','r']:['À comparer','m'];return `<button class="opt ${ui.fpS===id?'on':''}" data-a="fps" data-v="${id}"><span class="oi">${face(sOf(id),{num:''})}</span><span class="x"><b>${esc(sOf(id).name)}</b><small>${fr?'Voir la comparaison':'Touchez pour comparer'}</small></span><span class="pill ${c}">${l}</span></button>`}).join('')}</div>
  ${s&&!(st.fpc||{})[tr+s.id]?fpGame(tr,s,MT):s?`<div class="fpw"><figure>${tr==='P1'?fpSVG(K.I3.fp,K.I3.pat,false):tr==='P4'?fpSVG(K.I1.fp,K.I1.pat,false):fpSVG(K.C.fp,K.C.pat,tr==='P2')}Trace ${tr}</figure><figure>${fpSVG(s.fp,s.pat,false)}${esc(s.name)}</figure></div><div class="card"><span class="pill ${R1(s.id)[1]}">${R1(s.id)[0]}</span><p style="margin:10px 0 0">${MT(s)?esc(K.Ev['fp_'+tr].x):`Discordances majeures : la trace ${tr} n’appartient pas à ${esc(s.name)}.`}</p></div>`:''}`;
 }
 function vDna(){
@@ -4047,7 +4088,7 @@ function vClo(){const f=ui.form,stp=ui.cst||0,slots=[];for(let t=K.T0-45;t<=K.T0
  if(stp===1)body=K.TY.methods.map((m,i)=>sel('met',i,m.s)).join('');
  if(stp===2)body=motO.map(([i,l])=>sel('mot',i,l)).join('');
  if(stp===3)body=`<div class="hs wrapc">${slots.map(t=>`<button class="chip ${String(f.slot)===String(t)?'on':''}" data-a="fsel" data-n="slot" data-v="${t}">${hm(t)} – ${hm(t+15)}</button>`).join('')}</div>`;
- if(stp===4)body=st.found.map(id=>sel('pr',id,K.Ev[id].t,K.Ev[id].cat)).join('');
+ if(stp===4)body=cloEv(f);
  if(stp===5){const miss=CST.filter(([n])=>f[n]===undefined);const s=f.cul?sOf(f.cul):null,v=K.V;
   const part=(n,txt)=>f[n]===undefined?`<button class="cgap" data-a="cstep" data-v="${CST.findIndex(x=>x[0]===n)}">à compléter</button>`:`<button class="cfil" data-a="cstep" data-v="${CST.findIndex(x=>x[0]===n)}">${esc(txt)}</button>`;
   body=`<div class="paper crec"><p>${part('cul',s?s.name:'')} a commis les faits sur ${esc(v.name)} entre ${part('slot',f.slot!==undefined?hm(+f.slot)+' et '+hm(+f.slot+15):'')}.</p><p>Mode opératoire : ${part('met',f.met!==undefined?K.TY.methods[+f.met].s:'')}.</p><p>Mobile : ${part('mot',f.mot!==undefined?K.mot[+f.mot].s:'')}.</p><p>Preuve maîtresse : ${part('pr',f.pr!==undefined?K.Ev[f.pr].t:'')}.</p></div><p class="lead" style="margin-top:10px">Touchez un élément pour le modifier.${st.tw?' N’oubliez pas le rebondissement : les preuves comptent plus que les déclarations.':''}</p>${miss.length?`<button class="btn g" data-a="cstep" data-v="${CST.indexOf(miss[0])}">Compléter : ${CST[CST.indexOf(miss[0])][2].toLowerCase()}</button>`:`<button class="btn d" data-a="submit">Transmettre au parquet</button>`}`}
@@ -4150,7 +4191,7 @@ document.addEventListener('click',e=>{
  else if(a==='zoom')setZ(Math.min(1.3,Math.max(.35,ui.z*(v==='+'?1.2:1/1.2))));
  else if(a==='audgo'){ui.wit=null;openAud(v)}
  else if(a==='audb'){ui.aud=null;ui.wit=null;render(false)}
- else if(a==='present')presSheet(ui.aud);
+ else if(a==='present'){ui.pesT=null;presSheet(ui.aud)}
  else if(a==='pres1'){const eid=v;closeOv();sheet('Confronter qui ?',suspOpts(),sid=>{openAud(sid);present(sid,eid)},'Choisissez la personne à confronter à la pièce P'+pNo(eid))}
  else if(a==='terr'){ui.terr=v;render()}
  else if(a==='msel')mapSel(v);
@@ -4217,13 +4258,13 @@ document.addEventListener('click',e=>{
  else if(a==='chef2')chef(true);
  else if(a==='evopen')openEv(v);
  else if(a==='witgo'){ui.wit=v;ui.aud=null;ui.tab='aud';closeOv();render(false)}
- else if(a==='wq'){tick(15);const w=K.wits.find(x=>x.id===ui.wit),i=+v;st.wit[w.id]=st.wit[w.id]||[];if(!st.wit[w.id].includes(i)){st.wit[w.id].push(i);const q=w.qs[i];if(q[2])found(q[2],'Témoignage versé au dossier')}revealCheck();save();render();toAns()}
+ else if(a==='wq'){tick(15);const w=K.wits.find(x=>x.id===ui.wit),i=+v;st.wit[w.id]=st.wit[w.id]||[];if(!st.wit[w.id].includes(i)){st.wit[w.id].push(i);const q=w.qs[i];if(q[2])found(q[2],'Témoignage versé au dossier');if(w.id==='w_pro'&&/code/.test(q[0])){st.pin.code=1;setTimeout(()=>toast('🔓 Code du téléphone noté : '+K.pin),400)}}revealCheck();save();render();toAns()}
  else if(a==='dnat'){ui.dnaT=v;ui.dnaS=null;render()}
  else if(a==='dnas'){ui.dnaS=v;render()}
  else if(a==='dnac'){const s=sOf(ui.dnaS);st.dna[s.id]=1;if(s.role==='C')found('dna');save();render()}
  else if(a==='key')key(v);
- else if(a==='pincall')pinCall();
  else if(a==='fad')fadAct();
+ else if(a==='pest'){ui.pesT=v;closeOv();presSheet(ui.presId)}
  else if(a==='fadv')openFad();
  else if(a==='torec'){ui.tab='ter';ui.terr='rec';render(false)}
  else if(a==='hint'){st.pin.hint=true;pen(50,'indice');save();rerender()}
@@ -4237,7 +4278,7 @@ document.addEventListener('click',e=>{
 document.addEventListener('input',e=>{const t=e.target;if(t&&t.dataset&&t.dataset.a==='vseek'){vcStop();ui.vt=+t.value;clearTimeout(ui.vsT);ui.vsT=setTimeout(()=>render(),60)}});
 let rt,lw=innerWidth;addEventListener('resize',()=>{if(innerWidth===lw)return;lw=innerWidth;clearTimeout(rt);rt=setTimeout(()=>render(),250)});
 const cur=LS.get('bc_cur');
-if(cur&&!cur.done&&TYPES[cur.type]){cur.diff=cur.diff||'n';cur.links=cur.links||[];cur.pos=cur.pos||{};cur.ex=cur.ex||{};cur.wit=cur.wit||{};if(cur.found.includes('banqC')||cur.found.includes('banqI2'))cur.seenX=cur.seenX||null;cur.hint=cur.hint||{};st=cur;K=gen(cur.seed,cur.type,cur.diff);augment();camExt();witExtra();assignPhotos();if(st.ex.p4&&!K.extra.includes('S4'))K.extra.unshift('S4')}
+if(cur&&!cur.done&&TYPES[cur.type]){cur.diff=cur.diff||'n';cur.links=cur.links||[];cur.pos=cur.pos||{};cur.ex=cur.ex||{};cur.wit=cur.wit||{};if(cur.found.includes('banqC')||cur.found.includes('banqI2'))cur.seenX=cur.seenX||null;cur.hint=cur.hint||{};st=cur;scnFix();K=gen(cur.seed,cur.type,cur.diff);augment();camExt();witExtra();wVary();assignPhotos();if(st.ex.p4&&!K.extra.includes('S4'))K.extra.unshift('S4')}
 render(false);
 document.fonts&&document.fonts.ready.then(()=>render());
 
