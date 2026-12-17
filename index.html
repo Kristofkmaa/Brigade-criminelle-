@@ -1018,6 +1018,14 @@ details.peg>summary.pegt::after{content:'▾';margin-left:auto;opacity:.6}detail
 .rcw{height:260px;border-radius:14px;overflow:hidden;margin:10px 0;background:#cfd8d0}
 
 .ift .sw{margin-left:auto;background:#e0b25a;color:#1a1410}.ift .sw+.ex{margin-left:0}
+
+.it.evc::before{content:'';position:absolute;left:6px;right:6px;top:-2px;height:9px;background:var(--ec);border-radius:3px;z-index:3;box-shadow:0 1px 2px #0003}
+.it.dim{opacity:.16;filter:grayscale(.8)}
+.bfl{position:fixed;left:0;right:0;top:calc(118px + var(--safe-t));z-index:9;display:flex;gap:5px;overflow-x:auto;padding:0 10px 6px;scrollbar-width:none}
+.bfl button{flex:none;display:flex;align-items:center;gap:5px;border:0;border-radius:14px;padding:5px 10px;background:#fbf5e8;color:#3b2a1c;font:700 12px Manrope;box-shadow:0 2px 6px #3a281430}
+.bfl button i{width:10px;height:10px;border-radius:50%;background:var(--c)}.bfl button em{font-style:normal;opacity:.6;font-size:11px}
+.bfl button.on{background:var(--c);color:#fff}.bfl button.on i{background:#fff}.bfl .lg{width:28px;justify-content:center}
+.lgr{display:flex;align-items:center;gap:10px;padding:8px 2px;border-bottom:1px solid #0001}.lgr i{width:18px;height:18px;border-radius:5px}
 </style>
 <div id="app"><div class="page"><h1 style="font-size:40px;margin-top:30vh">Brigade criminelle</h1><p style="color:#6b7684">Ouverture du bureau…</p></div></div>
 <div class="ov" id="ov"></div>
@@ -1635,7 +1643,7 @@ function vBoard(){
  const L=layout();if(!ui.z)ui.z=fitZ();const z=ui.z;
  const D=(id,l,ic)=>`<button class="${ui.mode===id?'on':''}" data-a="mode" data-v="${id}"><svg viewBox="0 0 24 24">${ic}</svg>${l}</button>`;
  return `<div class="bwrap" id="bw"><div class="bsz" id="bs" style="width:${BW*z}px;height:${L.H*z}px"><div class="board ${bcls()} ${ui.mode==='move'?'mv':ui.mode==='link'?'lk':''}" id="bd" style="height:${L.H}px;transform:scale(${z})">${L.it.map(item).join('')}<svg id="strs" width="${BW}" height="${L.H}">${strSVG()}</svg></div></div></div>
- <div class="bsw"><button class="${(ui.bd||'a')==='a'?'on':''}" data-a="bsw" data-v="a">L’affaire</button><button class="${ui.bd==='p'?'on':''}" data-a="bsw" data-v="p">Suspects &amp; preuves</button></div>
+ <div class="bsw"><button class="${(ui.bd||'a')==='a'?'on':''}" data-a="bsw" data-v="a">L’affaire</button><button class="${ui.bd==='p'?'on':''}" data-a="bsw" data-v="p">Suspects &amp; preuves</button></div>${bFilt()}
  ${ui.mode==='link'?`<div class="hint">${ui.link?'Touchez la pièce à relier':'Glissez d’une pièce à l’autre pour tendre un fil'}</div>`:ui.mode==='move'?'<div class="hint">Faites glisser les pièces où vous voulez</div>':''}
  <div class="dock">${D('look','Voir','<circle cx="12" cy="12" r="3"/><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/>')}${D('move','Déplacer','<path d="M12 3v18M3 12h18M8 7l4-4 4 4M8 17l4 4 4-4M7 8l-4 4 4 4M17 8l4 4-4 4"/>')}${D('link','Relier','<circle cx="6" cy="6" r="2.5"/><circle cx="18" cy="18" r="2.5"/><path d="M8 8q2 9 8 8"/>')}<i class="sep"></i><button data-a="unlink" aria-label="Retirer le dernier fil" ${(st.links||[]).length?'':'disabled style="opacity:.35"'}><svg viewBox="0 0 24 24"><path d="M9 14L4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 0 12h-3"/></svg></button></div><div class="zc"><button data-a="zoom" data-v="+" aria-label="Zoomer">+</button><button data-a="zoom" data-v="-" aria-label="Dézoomer">−</button></div>`;
 }
@@ -1656,7 +1664,8 @@ function item(i){
   if(false){}
   else if(i.id==='t_tel')h=`<div class="bag"><svg width="96" height="150" viewBox="0 0 96 150"><rect x="8" y="4" width="80" height="142" rx="14" fill="#23282f"/><rect x="14" y="16" width="68" height="114" rx="4" fill="${st.pin.open?'#6f9cc6':'#0f1216'}"/>${st.pin.open?'<rect x="20" y="30" width="40" height="10" rx="5" fill="#fff" opacity=".7"/><rect x="36" y="48" width="40" height="10" rx="5" fill="#fff" opacity=".9"/><rect x="20" y="66" width="34" height="10" rx="5" fill="#fff" opacity=".7"/>':'<path d="M38 70v-9a10 10 0 0 1 20 0v9" stroke="#aab" stroke-width="4" fill="none"/><rect x="33" y="69" width="30" height="22" rx="3" fill="#aab"/>'}</svg><div class="lab">SCELLÉ N° 7 · ${st.pin.open?'EXPLOITÉ':'À EXPLOITER'}</div></div>`;
   else h=`<div class="tool"><div class="ph">${i.id==='t_map'?mapSVG(true):`<canvas class="cctv" data-f="tcam" style="border-radius:0;height:100%;aspect-ratio:auto"></canvas>`}</div><div class="cap">${esc(i.lab)}</div></div>`}
- return `<button class="it ${ui.link===i.id?'sel':''} ${((i.eid&&(ui.fresh||[]).includes(i.eid))||(ui.fresh||[]).includes(i.id))&&ui.tab==='board'&&!ui.exOpen?'nw':''}" data-a="it" data-v="${i.id}" style="${sty}">${h}</button>`;
+ const ec=i.eid&&K.Ev[i.eid]?evCol(i.eid):null,dim=ui.bf&&(!i.eid||evGrp(i.eid)!==ui.bf)&&!['sus'].includes(i.k);
+ return `<button class="it ${dim?'dim':''} ${ec?'evc':''} ${ui.link===i.id?'sel':''} ${((i.eid&&(ui.fresh||[]).includes(i.eid))||(ui.fresh||[]).includes(i.id))&&ui.tab==='board'&&!ui.exOpen?'nw':''}" data-a="it" data-v="${i.id}" style="${sty}${ec?';--ec:'+ec:''}">${h}</button>`;
 }
 function rcpHTML(e){const s=sOf(e.who),pl=P(e.pl),amt=(e.x.match(/[\d,]+ €/)||[''])[0].replace(' €',''),r=R(hash(pl.n));
  return `<div class="rcp"><div class="rh">${esc(pl.n.toUpperCase())}</div><div>${10+Math.floor(r()*80)} ${pick(r,['RUE DES HALLES','QUAI SUD','AV. DE LA GARE','PLACE DU MARCHE','COURS NAPOLEON'])}</div><div>VALLORNE</div><div class="rd">********************</div><div>CARTE BANCAIRE</div><div>SANS CONTACT</div><div>VISA XXXX XXXX ${hash(s.name)%9000+1000}</div><div>LE ${K.date.slice(0,6)}${K.date.slice(8)} A ${hm(e.time).replace('h',':')}:${String(hash(e.id)%60).padStart(2,'0')}</div><div class="rt">MONTANT ${amt} EUR</div><div>DEBIT</div><div class="rd">********************</div><div>TICKET CLIENT</div><div>A CONSERVER</div><div class="bc"></div></div>`}
@@ -2907,7 +2916,7 @@ function decorAct(a,v){if(a==='dcx'){if(DC&&DC.pk==='h'){hubDecor(false);return}
  else if(a==='dcshow'){if(prof.place&&prof.place[DC.pk])delete prof.place[DC.pk][v];save();if(DC.pk==='o'){OFC.key=null;decorOpen()}else{const pv=DC.prevView;hubDecor(false);HUB.key='!';hubMount();hubDecor(true);DC.prevView=pv}}}
 /* ---------- écran d'ouverture : dossier fermé ---------- */
 try{(()=>{const d=document.createElement('div');d.id='intro';const n=String(4000+((prof.arch||[]).length)).padStart(5,'0');
- d.innerHTML=`<div class="ifold"><div class="iback"><div class="ipaper"><b>PROCÈS-VERBAL</b><i></i><i></i><i style="width:70%"></i><i></i><i style="width:55%"></i></div></div><div class="ifront"><div class="iver">Mise à jour n° 92</div><div class="itab">AFFAIRES EN COURS</div><small>POLICE JUDICIAIRE · VALLORNE</small><h1>Brigade<br>criminelle</h1><div class="istamp">CONFIDENTIEL</div><div class="ilabel">Dossier n° VAL-${n}<br><span>${(RANKS.filter(r=>(prof.xp||0)>=r[0]).pop()||[0,'Inspecteur'])[1]}</span></div><div class="iclip"></div></div></div><div class="ihint">Touchez le dossier pour l’ouvrir</div>`;
+ d.innerHTML=`<div class="ifold"><div class="iback"><div class="ipaper"><b>PROCÈS-VERBAL</b><i></i><i></i><i style="width:70%"></i><i></i><i style="width:55%"></i></div></div><div class="ifront"><div class="iver">Mise à jour n° 93</div><div class="itab">AFFAIRES EN COURS</div><small>POLICE JUDICIAIRE · VALLORNE</small><h1>Brigade<br>criminelle</h1><div class="istamp">CONFIDENTIEL</div><div class="ilabel">Dossier n° VAL-${n}<br><span>${(RANKS.filter(r=>(prof.xp||0)>=r[0]).pop()||[0,'Inspecteur'])[1]}</span></div><div class="iclip"></div></div></div><div class="ihint">Touchez le dossier pour l’ouvrir</div>`;
  document.body.appendChild(d);let done=false;d.addEventListener('click',()=>{if(done)return;done=true;try{snd('pin')}catch(e){}d.classList.add('open');setTimeout(()=>d.classList.add('gone'),1150);setTimeout(()=>d.remove(),1700)})})()}catch(e){}
 
 /* ---------- miniatures des articles ---------- */
@@ -3394,7 +3403,7 @@ function irCam(H,P,dt){const now=performance.now(),S=ui.irShot,el=S?(now-S.t)/10
 const AUTC={LABO:'#b3261e',ADN:'#b3261e',PERQ:'#b3261e',PHOTO:'#b3261e','TÉL':'#2f5c9a',BANQ:'#2f5c9a',CCTV:'#c9971c',CARTE:'#c9971c',FRISE:'#c9971c',DOC:'#6d6258','TÉM':'#6d6258'};
 function autLab(e){const c=e.cat,h=e.time!=null?' '+hm(e.time):'';return {LABO:'empreinte',ADN:'ADN',PERQ:'perquisition',PHOTO:'photo','TÉL':'tél.'+h,BANQ:'paiement'+h,CCTV:'caméra'+h,CARTE:'trajet',FRISE:'horaire'+h,DOC:'témoignage','TÉM':'témoin'}[c]||''}
 function autoLinks(by,sp,pin){let o='',sh='',tx='';const man=st.links||[];(st.found||[]).forEach(id=>{const e=K.Ev[id];if(!e)return;let w=null;try{w=whoOf(id)}catch(_){}if(!w)return;const a='e_'+id,b='s_'+w,A=by[a],Bb=by[b];if(!A||!Bb)return;if(man.some(([x,y])=>(x===a&&y===b)||(x===b&&y===a)))return;
- const P1=pin(A),P2=pin(Bb),d=sp(P1,P2),c=(st.aud[w]&&st.aud[w].clear)?'#3f8f3a':AUTC[e.cat]||'#6d6258',nw=(ui.fresh||[]).includes(id);sh+=`<path d="${d}" transform="translate(3,6)"/>`;o+=`<path d="${d}" stroke="${c}" pathLength="1" class="afil${nw?' nw':''}"/>`;
+ const P1=pin(A),P2=pin(Bb),d=sp(P1,P2),c=(st.aud[w]&&st.aud[w].clear)?'#3f8f3a':evCol(id),nw=(ui.fresh||[]).includes(id);sh+=`<path d="${d}" transform="translate(3,6)"/>`;o+=`<path d="${d}" stroke="${c}" pathLength="1" class="afil${nw?' nw':''}"/>`;
  const mx=P1[0]+(P2[0]-P1[0])*.15,my=P1[1]+(P2[1]-P1[1])*.15-14,l=Math.abs(P1[0]-P2[0])<80?'':autLab(e);if(l)tx+=`<text x="${mx.toFixed(0)}" y="${my.toFixed(0)}" text-anchor="middle" class="atx${nw?' nw':''}" fill="${c}">${esc(l)}</text>`});
  return `<g fill="none" stroke="#3b230f" stroke-opacity=".2" stroke-width="2.6">${sh}</g><g fill="none" stroke-width="2.4" stroke-linecap="round" stroke-dasharray="7 5">${o}</g><g font-family="Manrope" font-size="15" font-weight="800" paint-order="stroke" stroke="#fffaf0" stroke-width="5">${tx}</g>`}
 
@@ -3457,13 +3466,13 @@ function presSheet(id){ui.presId=id;const base=['saisine','constat','rapport','t
  const tab=ui.pesT&&(ui.pesT==='scene'||K.order.includes(ui.pesT))?ui.pesT:id,s=sOf(id),a=st.aud[id]||{},shown=a.pres||[],opts=[];
  const xs=evSort(ids.filter(x=>tab==='scene'?!K.order.includes(evW(x)):evW(x)===tab));
  const card=x=>{const e=K.Ev[x],i=opts.length;opts.push({v:x});const u=shown.includes(x),m=tab!=='scene'?evMark(tab,x):'';
-  return `<button class="pev ${u?'used':''}" data-a="pick" data-i="${i}"><span class="pei">${EVI[e.cat]||'📌'}</span><span class="pex"><b>${e.time!=null?`<em class="pet">${hm(e.time)}</em> `:''}${esc(e.t)}</b><small>${esc(evLine(e))}</small></span><span class="pen">${m?m+' ':''}${u?'✓ montrée':'P'+pNo(x)}</span></button>`};
+  return `<button class="pev ${u?'used':''}" data-a="pick" data-i="${i}"><span class="pei" style="background:${evCol(x)}22;box-shadow:inset 4px 0 0 ${evCol(x)}">${EVI[e.cat]||'📌'}</span><span class="pex"><b>${e.time!=null?`<em class="pet">${hm(e.time)}</em> `:''}${esc(e.t)}</b><small>${esc(evLine(e))}</small></span><span class="pen">${m?m+' ':''}${u?'✓ montrée':'P'+pNo(x)}</span></button>`};
  const tb=(k,l,ic)=>{const n=ids.filter(x=>k==='scene'?!K.order.includes(evW(x)):evW(x)===k).length;return `<button class="${tab===k?'on':''}" data-a="pest" data-v="${k}">${ic}<span>${esc(l)}</span><em>${n}</em></button>`};
  const h=`<div class="sh pes"><div class="grab"></div><h3>Montrer une pièce à ${esc(first(s))}</h3><div class="ptabs">${K.order.map(k=>tb(k,first(sOf(k)),`<i class="pfc">${face(sOf(k),{num:''})}</i>`)).join('')}${tb('scene','Scène','<i class="pfc sc">📍</i>')}</div>
  <p class="shs">${tab==='scene'?'Pièces de la scène et de la victime':'Pièces concernant '+esc(sOf(tab).name)} · dans l’ordre de la soirée</p>${xs.length?xs.map(card).join(''):'<p class="lead" style="text-align:center;padding:18px 0">Aucune pièce pour le moment.</p>'}`;
  pickCb=v=>present(id,v);pickCb.opts=opts;ov(h+`<button class="btn g" data-a="x" style="margin-top:12px">Annuler</button></div>`)}
 function cloEv(f){const base=['saisine','constat','rapport','temoin','registre'],ids=st.found.filter(x=>K.Ev[x]&&!base.includes(x)),cul=f.cul;
- const row=id=>{const e=K.Ev[id],on=String(f.pr)===id;return `<button class="opt ${on?'on':''}" data-a="fsel" data-n="pr" data-v="${id}"><span class="x"><b>${e.time!=null?hm(e.time)+' · ':''}${esc(e.t)}</b><small>${esc(evLine(e))}</small></span>${on?'<span class="pill b">✓</span>':''}</button>`};
+ const row=id=>{const e=K.Ev[id],on=String(f.pr)===id;return `<button class="opt ${on?'on':''}" data-a="fsel" data-n="pr" data-v="${id}" style="box-shadow:inset 5px 0 0 ${evCol(id)}"><span class="x"><b>${e.time!=null?hm(e.time)+' · ':''}${esc(e.t)}</b><small>${esc(evLine(e))}</small></span>${on?'<span class="pill b">✓</span>':''}</button>`};
  const grp=(k,l,open)=>{const xs=evSort(ids.filter(x=>k==='scene'?!K.order.includes(evW(x)):evW(x)===k));if(!xs.length)return '';return `<details class="peg" ${open?'open':''}><summary class="pegt">${l} <em>${xs.length}</em></summary>${xs.map(row).join('')}</details>`};
  return (cul?grp(cul,'⭐ '+esc(sOf(cul).name),true):'<p class="lead">Choisissez d’abord le coupable (étape 1) : ses pièces s’afficheront en premier.</p>')+K.order.filter(k=>k!==cul).map(k=>grp(k,esc(sOf(k).name),!cul)).join('')+grp('scene','📍 Scène et victime',false)}
 
@@ -3805,6 +3814,13 @@ function rc3Mount(){if(typeof window==='undefined'||!document.getElementById)ret
   RC3.tick=()=>{const S=RC3,rec=st.rec||{st:[]},steps=rec.st.slice().sort((a,b)=>a.t-b.t),sig=JSON.stringify(steps.map(s=>s.p));if(sig!==S.sig){S.sig=sig;if(S.line){S.sc.remove(S.line);S.line=null}if(steps.length>1){const pts=steps.map(s=>{const p=P(s.p);return new T.Vector3(S.ox+p.x,.12,S.oz+p.y)});const cu=new T.CatmullRomCurve3(pts,false,'catmullrom',.1);S.line=new T.Mesh(new T.TubeGeometry(cu,80,.04,6,false),new T.MeshStandardMaterial({color:'#a5574a',emissive:'#5a1a10',emissiveIntensity:.4}));S.sc.add(S.line);S.cu=cu;S.ct=0}else S.cu=null}
    if(S.cu){S.car.visible=true;S.ct=(S.ct+.003)%1;const p=S.cu.getPointAt(S.ct),q=S.cu.getPointAt(Math.min(1,S.ct+.01));S.car.position.copy(p);S.car.lookAt(q);S.car.rotateY(-Math.PI/2)}else S.car.visible=false};v3Loop(RC3,'rcw')}
  w.appendChild(RC3.r.domElement)}
+
+/* ---------- v93 : code couleur des preuves ---------- */
+const EVCG=[['cam','Caméras','#d9a520','🟡'],['fp','Empreintes','#c0392b','🔴'],['lab','ADN et labo','#7b4bb3','🟣'],['tel','Téléphone et banque','#2f6cb3','🔵'],['tem','Témoignages','#3f8f3a','🟢'],['obj','Perquisition et objets','#d9772a','🟠'],['tra','Trajets et horaires','#7d8790','⚪'],['doc','Documents','#7a5a3a','🟤']];
+function evGrp(id){const e=K.Ev[id];if(!e)return 'doc';if(/^fp_/.test(id))return 'fp';const c=e.cat;return c==='CCTV'?'cam':c==='ADN'||c==='LABO'?'lab':c==='TÉL'||c==='BANQ'?'tel':c==='TÉM'?'tem':c==='PERQ'||c==='PHOTO'?'obj':c==='CARTE'||c==='FRISE'?'tra':'doc'}
+function evCol(id){const g=EVCG.find(x=>x[0]===evGrp(id));return g?g[2]:'#7a5a3a'}
+function bFilt(){const fs=ui.bf;const n={};st.found.forEach(id=>{if(K.Ev[id]){const g=evGrp(id);n[g]=(n[g]||0)+1}});return `<div class="bfl">${EVCG.filter(g=>n[g[0]]).map(g=>`<button class="${fs===g[0]?'on':''}" data-a="bf" data-v="${g[0]}" style="--c:${g[2]}"><i></i>${g[1].split(' ')[0]}<em>${n[g[0]]}</em></button>`).join('')}<button data-a="bleg" class="lg">?</button></div>`}
+function bLeg(){ov(`<div class="sh"><div class="grab"></div><h3>Code couleur des preuves</h3><p class="shs">Le même partout : tableau, fils, listes de pièces.</p>${EVCG.map(g=>`<div class="lgr"><i style="background:${g[2]}"></i><b>${g[1]}</b></div>`).join('')}<button class="btn g" data-a="x" style="margin-top:12px">Fermer</button></div>`)}
 
 function decoHub(T,sc,M,box,pot,obs,W){W=Object.assign({north:-7.8,horX:.6,medX:5.4,east:11.8,cartZ:1,west:-11.6,dossZ:-5,trophy:[-11.4,2.38,4.4]},W||{});let __k=null,__n=sc.children.length;const __G=[];const __fl=()=>{if(__k&&__k!=='chien'&&__k!=='chat'&&hasD(__k)&&sc.children.length>__n)__G.push([__k,sc.children.slice(__n)]);__k=null;__n=sc.children.length};const h=k=>{__fl();__k=k;__n=sc.children.length;return hasD(k)},o={};
  if(h('machine')){const tw=new T.Mesh(new T.BoxGeometry(.6,.2,.45),M('#3b4a44'));tw.position.set(3.1,.95,1);tw.castShadow=true;sc.add(tw);const pp=new T.Mesh(new T.BoxGeometry(.4,.22,.02),M('#f8f1e3'));pp.position.set(3.1,1.12,.85);sc.add(pp)}
@@ -4249,7 +4265,7 @@ function openCases(){const L=offers();
 function openDay(){homeOv('Enquête du jour','La même affaire pour tout le monde',vDaily())}
 function openDos(){const ri=rankOf(prof.xp);homeOv('Mon dossier',RANKS[ri][1],`${vIdCard()}<div class="hmlist"><button data-a="wd"><i>👔</i><span><b>Vestiaire</b><small>Tenue, coiffure, couleurs</small></span></button><button data-a="hmed"><i>🏅</i><span><b>Distinctions</b><small>${prof.badges.length}/${BADGES.length} obtenues</small></span></button><button data-a="harch"><i>🗂️</i><span><b>Archives</b><small>${prof.arch.length} affaire${prof.arch.length>1?'s':''} classée${prof.arch.length>1?'s':''}</small></span></button></div>`)}
 function openSet(){ui.hs=1;const m={auto:'Auto (selon l’heure)',matin:'Matin',dore:'Fin de journée'}[prof.mood||'auto'];
- ov(`<div class="sh"><div class="grab"></div><h3>Réglages</h3><div class="hmlist"><button data-a="sndt"><i>${sndOn()?'🔊':'🔇'}</i><span><b>Son</b><small>${sndOn()?'Activé':'Coupé'}</small></span></button><button data-a="mood"><i>🌤️</i><span><b>Lumière du bureau</b><small>${m}</small></span></button><button data-a="devt"><i>🧪</i><span><b>Mode test</b><small>${prof.dev?'Activé · tout est débloqué':'Désactivé'}</small></span></button><button data-a="reset"><i>♻️</i><span><b>Recommencer ma carrière</b><small>Tout effacer et repartir à 500 €</small></span></button></div><p style="text-align:center;font:700 12px 'Courier Prime',monospace;color:#8b7a6c;margin:10px 0 0">Mise à jour n° 92</p><button class="btn g" data-a="x" style="margin-top:8px">Fermer</button></div>`)}
+ ov(`<div class="sh"><div class="grab"></div><h3>Réglages</h3><div class="hmlist"><button data-a="sndt"><i>${sndOn()?'🔊':'🔇'}</i><span><b>Son</b><small>${sndOn()?'Activé':'Coupé'}</small></span></button><button data-a="mood"><i>🌤️</i><span><b>Lumière du bureau</b><small>${m}</small></span></button><button data-a="devt"><i>🧪</i><span><b>Mode test</b><small>${prof.dev?'Activé · tout est débloqué':'Désactivé'}</small></span></button><button data-a="reset"><i>♻️</i><span><b>Recommencer ma carrière</b><small>Tout effacer et repartir à 500 €</small></span></button></div><p style="text-align:center;font:700 12px 'Courier Prime',monospace;color:#8b7a6c;margin:10px 0 0">Mise à jour n° 93</p><button class="btn g" data-a="x" style="margin-top:8px">Fermer</button></div>`)}
 function newCase(){
  if(!ui.nt||ui.nt==='random'||!TYPES[ui.nt])ui.nt=ALLT[0];if(!ui.nd)ui.nd='n';const T=ALLT.map(k=>[k,TYPES[k].lab]);
  ov(`<div class="sh"><div class="grab"></div><h3>Affaire sur mesure</h3><p class="lead" style="margin:-4px 0 10px">Choisissez le type d’affaire et la difficulté.</p><div class="lbl" style="margin-top:0">Type d’affaire</div><div class="hs wrapc">${T.map(([k,l])=>`<button class="chip ${ui.nt===k?'on':''}" data-a="nt" data-v="${k}">${l}</button>`).join('')}</div>
@@ -4659,6 +4675,8 @@ document.addEventListener('click',e=>{
  else if(a==='dnac'){const s=sOf(ui.dnaS);st.dna[s.id]=1;if(s.role==='C')found('dna');save();render()}
  else if(a==='key')key(v);
  else if(a==='fad')fadAct();
+ else if(a==='bf'){ui.bf=ui.bf===v?null:v;snd('paper');render()}
+ else if(a==='bleg')bLeg();
  else if(a==='fibp'){const A=anSt('fib');A.pick=A.pick||[];const i=A.pick.indexOf(v);if(i<0)A.pick.push(v);else A.pick.splice(i,1);snd('paper');save();render()}
  else if(a==='fibok')fibOk();
  else if(a==='papp')papPick(v);
